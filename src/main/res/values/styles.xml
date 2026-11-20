@@ -3,6 +3,7 @@
     <style
         name="AppCompatAlertDialogStyleLight"
         parent="Theme.AppCompat.Light.Dialog.Alert">
+      <item name="android:windowBackground">@drawable/alert_dialog_background</item>
         <item name="buttonBarPositiveButtonStyle">@style/AlertDialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/AlertDialogButton</item>
         <item name="buttonBarNeutralButtonStyle">@style/AlertDialogButton</item>
@@ -11,6 +12,7 @@
     <style
         name="AppCompatAlertDialogStyleDark"
         parent="Theme.AppCompat.Dialog.Alert">
+      <item name="android:windowBackground">@drawable/alert_dialog_background</item>
         <item name="buttonBarPositiveButtonStyle">@style/AlertDialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/AlertDialogButton</item>
         <item name="buttonBarNeutralButtonStyle">@style/AlertDialogButton</item>
@@ -25,11 +27,13 @@
     <style
         name="AppCompatDialogStyleLight"
         parent="Theme.AppCompat.Light.Dialog">
+      <item name="android:windowBackground">@drawable/alert_dialog_background</item>
     </style>
 
     <style
         name="AppCompatDialogStyleDark"
         parent="Theme.AppCompat.Dialog">
+      <item name="android:windowBackground">@drawable/alert_dialog_background</item>
     </style>
 
     <!-- ActionBar styles -->
