@@ -588,7 +588,7 @@ public class DcHelper {
         Log.w(TAG, "Opening account failed, trying to share error: " + lastError);
 
         String subject = "ArcaneChat failed to update";
-        String email = "adb@arcanechat.me";
+        String email = "contact@arcanechat.me";
 
         new AlertDialog.Builder(context)
             .setMessage(context.getString(R.string.error_x, lastError))
