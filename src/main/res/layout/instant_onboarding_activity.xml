@@ -15,46 +15,36 @@
             android:id="@+id/container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="16dp"
-            android:paddingTop="20dp"
+            android:padding="16dp"
+            android:gravity="center_vertical"
             android:orientation="vertical">
 
-            <LinearLayout
+            <ImageView
+                android:id="@+id/avatar"
+                android:layout_width="128dp"
+                android:layout_height="128dp"
+                android:layout_marginBottom="10dp"
+                android:layout_gravity="center_horizontal"
+                android:contentDescription="@string/pref_profile_photo"
+                android:transitionName="avatar" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/name"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:layout_height="wrap_content">
 
-                <ImageView
-                    android:id="@+id/avatar"
-                    android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:contentDescription="@string/pref_profile_photo"
-                    android:transitionName="avatar" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/name"
+                <androidx.appcompat.widget.AppCompatEditText
+                    android:id="@+id/name_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp">
-
-                    <androidx.appcompat.widget.AppCompatEditText
-                        android:id="@+id/name_text"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/pref_your_name"
-                        android:inputType="textCapWords" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-            </LinearLayout>
+                    android:hint="@string/pref_your_name"
+                    android:inputType="textCapWords" />
+            </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 android:id="@+id/provider_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
                 android:layout_marginTop="16dp"
                 android:gravity="start"
                 android:visibility="gone"
@@ -64,8 +54,6 @@
                 android:id="@+id/invitation_label"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="16dp"
-                android:layout_marginRight="16dp"
                 android:layout_marginTop="16dp"
                 android:gravity="start"
                 android:visibility="gone"
@@ -95,8 +83,6 @@
                 android:id="@+id/signup_button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
                 android:layout_marginTop="20dp"
                 android:text="@string/instant_onboarding_create" />
 
@@ -105,8 +91,6 @@
                 android:id="@+id/scan_qr_button"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingLeft="16dp"
-                android:paddingRight="16dp"
                 android:layout_marginTop="16dp"
                 android:text="@string/scan_invitation_code" />
 
