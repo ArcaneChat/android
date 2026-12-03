@@ -1011,6 +1011,11 @@ public class WebxdcActivity extends WebViewActivity implements DcEventCenter.DcE
     }
   }
 
+  @Override
+  protected boolean isScreenshotProtectionRequired() {
+    return dcContext != null && chatId > 0 && dcContext.getChatEphemeralTimer(chatId) != 0;
+  }
+
   private void updateTitleAndMenu(WebxdcMessageInfo info, DcChat chat) {
     final String title;
     if (dcAppMsg.getState() == DcMsg.DC_STATE_OUT_DRAFT) {

@@ -259,6 +259,7 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
     super.onNewIntent(intent);
     setIntent(intent);
     initializeResources();
+    initializeScreenshotSecurity();
   }
 
   private void initializeViews() {
@@ -893,5 +894,12 @@ public class MediaPreviewActivity extends PassphraseRequiredActionBarActivity
     MediaView getMediaViewFor(int position);
 
     void pause(int position);
+  }
+
+  @Override
+  protected boolean isScreenshotProtectionRequired() {
+    return dcContext != null
+        && messageRecord != null
+        && dcContext.getChatEphemeralTimer(messageRecord.getChatId()) != 0;
   }
 }

@@ -26,6 +26,7 @@ public class FullMsgActivity extends WebViewActivity {
   public static final String BLOCK_LOADING_REMOTE = "block_loading_remote";
   private String imageUrl;
   private int msgId;
+  private int chatId;
   private DcContext dcContext;
   private Rpc rpc;
   private boolean loadRemoteContent = false;
@@ -73,6 +74,7 @@ public class FullMsgActivity extends WebViewActivity {
     rpc = DcHelper.getRpc(this);
     msgId = getIntent().getIntExtra(MSG_ID_EXTRA, 0);
     String title = dcContext.getMsg(msgId).getSubject();
+    chatId = dcContext.getMsg(msgId).getChatId();
     if (title.isEmpty()) title = getString(R.string.chat_input_placeholder);
     getSupportActionBar().setTitle(title);
 
@@ -261,5 +263,10 @@ public class FullMsgActivity extends WebViewActivity {
   @Override
   protected boolean shouldAskToOpenLink() {
     return true;
+  }
+
+  @Override
+  protected boolean isScreenshotProtectionRequired() {
+    return dcContext != null && chatId > 0 && dcContext.getChatEphemeralTimer(chatId) != 0;
   }
 }

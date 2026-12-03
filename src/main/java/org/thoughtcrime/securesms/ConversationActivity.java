@@ -344,6 +344,7 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
 
     setIntent(intent);
     initializeResources();
+    initializeScreenshotSecurity();
     initializeSecurity(false, isDefaultSms);
 
     AssertedSuccessListener<Integer> futureListener =
@@ -428,6 +429,12 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
 
     VideoRecodeManager.getInstance(context).removeListener(recodeListener);
     dismissRecodeDialog();
+  }
+
+  @Override
+  protected boolean isScreenshotProtectionRequired() {
+    if (chatId <= DcChat.DC_CHAT_NO_CHAT || context == null) return false;
+    return DcHelper.getContext(context).getChatEphemeralTimer(chatId) != 0;
   }
 
   @Override
@@ -1940,6 +1947,7 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
         || eventId == DcContext.DC_EVENT_CONTACTS_CHANGED) {
       dcChat = dcContext.getChat(chatId);
       titleView.setTitle(glideRequests, dcChat);
+      initializeScreenshotSecurity();
       initializeSecurity(isSecureText, isDefaultSms);
       setInputPanelVisibility(false);
       initializeContactRequest();

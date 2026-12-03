@@ -59,10 +59,21 @@ public abstract class BaseActionBarActivity extends AppCompatActivity {
     dynamicTheme.onResume(this);
   }
 
-  private void initializeScreenshotSecurity() {
-    if (Prefs.isScreenSecurityEnabled(this)) {
+  protected void initializeScreenshotSecurity() {
+    if (Prefs.isScreenSecurityEnabled(this) || isScreenshotProtectionRequired()) {
       getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    } else {
+      getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
+  }
+
+  /**
+   * Override in subclasses to force FLAG_SECURE on the window in addition to the global
+   * "screen security" preference, e.g. when showing the content of a chat with disappearing
+   * messages.
+   */
+  protected boolean isScreenshotProtectionRequired() {
+    return false;
   }
 
   /** Modified from: http://stackoverflow.com/a/13098824 */
