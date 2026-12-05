@@ -131,7 +131,7 @@ public class LogViewFragment extends Fragment {
     return logFile;
   }
 
-  public static String grabLogcat() {
+  private static String grabLogcat(LogViewFragment fragment) {
     String command = "logcat -v threadtime -d -t 10000 *:I";
     try {
       final Process process = Runtime.getRuntime().exec(command);
@@ -171,7 +171,7 @@ public class LogViewFragment extends Fragment {
       return "**This log may contain sensitive information. If you want to post it publicly you may examine and edit it beforehand.**\n\n"
           + buildDescription(fragment)
           + "\n"
-          + grabLogcat();
+          + grabLogcat(fragment);
     }
 
     @Override

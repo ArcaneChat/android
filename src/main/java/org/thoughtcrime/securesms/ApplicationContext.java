@@ -27,8 +27,6 @@ import com.b44t.messenger.DcEventChannel;
 import com.b44t.messenger.DcEventEmitter;
 import com.b44t.messenger.FFITransport;
 import java.io.File;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.util.concurrent.TimeUnit;
 import org.thoughtcrime.securesms.calls.CallCoordinator;
 import org.thoughtcrime.securesms.connect.AccountManager;
@@ -147,31 +145,6 @@ public class ApplicationContext extends Application {
   @Override
   public void onCreate() {
     super.onCreate();
-
-    Thread.setDefaultUncaughtExceptionHandler(
-        (thread, throwable) -> {
-          StringWriter stringWriter = new StringWriter();
-          throwable.printStackTrace(new PrintWriter(stringWriter, true));
-          String errorMsg =
-              "Android " + Build.VERSION.RELEASE + ":\n" + stringWriter.getBuffer().toString();
-          errorMsg += "\n" + LogViewFragment.grabLogcat();
-          String subject =
-              "ArcaneChat " + BuildConfig.VERSION_NAME + "-" + BuildConfig.FLAVOR + " Crash Report";
-          Intent intent = new Intent(android.content.Intent.ACTION_SEND);
-          intent.setType("text/plain");
-          intent.putExtra(android.content.Intent.EXTRA_SUBJECT, subject);
-          intent.putExtra(android.content.Intent.EXTRA_TEXT, subject + "\n\n" + errorMsg);
-          intent.putExtra(Intent.EXTRA_EMAIL, "adb@merlinux.eu");
-          Intent chooser = Intent.createChooser(intent, subject);
-          chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-          chooser.addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-          startActivity(chooser);
-
-          try {
-            ApplicationContext.this.finalize();
-          } catch (Throwable e) {
-          }
-        });
 
     // if (LeakCanary.isInAnalyzerProcess(this)) {
     //   // This process is dedicated to LeakCanary for heap analysis.
