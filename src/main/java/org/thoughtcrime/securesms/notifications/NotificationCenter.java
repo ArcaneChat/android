@@ -260,6 +260,8 @@ public class NotificationCenter {
    */
   public static final String CH_GENERIC = "ch_generic";
 
+  public static final String CH_SENDING = "ch_sending";
+
   /**
    * General information
    *
@@ -270,7 +272,6 @@ public class NotificationCenter {
    */
   public static final String CH_INFO = "ch_info";
 
-  public static final String CH_SENDING = "ch_sending";
   public static final String CH_CALLS_PREFIX = "call_chan";
 
   private boolean notificationChannelsSupported() {
