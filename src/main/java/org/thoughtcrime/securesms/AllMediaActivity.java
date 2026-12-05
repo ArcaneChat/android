@@ -171,9 +171,7 @@ public class AllMediaActivity extends PassphraseRequiredActionBarActivity
 
   @Override
   protected boolean isScreenshotProtectionRequired() {
-    return chatId > 0
-        && dcContext != null
-        && dcContext.getChatEphemeralTimer(chatId) != 0;
+    return chatId > 0 && dcContext != null && dcContext.getChatEphemeralTimer(chatId) != 0;
   }
 
   @Override

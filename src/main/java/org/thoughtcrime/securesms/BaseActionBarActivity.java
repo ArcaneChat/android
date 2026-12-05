@@ -68,9 +68,8 @@ public abstract class BaseActionBarActivity extends AppCompatActivity {
   }
 
   /**
-   * Override in subclasses to force FLAG_SECURE on the window in addition to the global
-   * "screen security" preference, e.g. when showing the content of a chat with disappearing
-   * messages.
+   * Override in subclasses to force FLAG_SECURE on the window in addition to the global "screen
+   * security" preference, e.g. when showing the content of a chat with disappearing messages.
    */
   protected boolean isScreenshotProtectionRequired() {
     return false;
