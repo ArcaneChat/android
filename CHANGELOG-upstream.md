@@ -4,8 +4,10 @@
 
 * Enable screen security by default to protect against leaking messages to AI assistants
 * Scan and show QR codes on one screen; QR codes now open directly in profiles
+* Screen brightness goes to max on QR code screens for easier scans
 * Improve registration screen
 * Improve display of mini-apps in pinned messages banner
+* Improve chat list appearance: remove list divider
 * Replace "Me" with "You" for self-contact in chat summary, media viewer, contact list, etc
 * Disable high-pitch "BEEP!!!" sound when scanning QR
 * Fix: avoid crashes for some notifications if the contact is unnamed
