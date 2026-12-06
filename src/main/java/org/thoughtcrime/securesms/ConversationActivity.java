@@ -965,7 +965,6 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
 
     if (!draft.isOk()) {
       if (TextUtils.isEmpty(sharedText)) {
-        composeText.setText("");
         future.set(false);
       } else {
         composeText.setText(sharedText);
@@ -979,8 +978,6 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
     if (!text.isEmpty()) {
       composeText.setText(text);
       composeText.setSelection(composeText.getText().length());
-    } else {
-      composeText.setText("");
     }
 
     DcMsg quote = draft.getQuotedMsg();
