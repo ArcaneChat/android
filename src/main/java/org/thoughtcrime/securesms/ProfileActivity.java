@@ -327,18 +327,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     return 0;
   }
 
-  private int badgeTierLabelResource(String tier) {
-    if ("bronze".equals(tier)) return R.string.badge_tier_bronze;
-    if ("silver".equals(tier)) return R.string.badge_tier_silver;
-    if ("gold".equals(tier)) return R.string.badge_tier_gold;
-    if ("purple".equals(tier)) return R.string.badge_tier_purple;
-    if ("rainbow".equals(tier)) return R.string.badge_tier_rainbow;
-    if ("transgender".equals(tier)) return R.string.badge_tier_transgender;
-    if ("black".equals(tier)) return R.string.badge_tier_black;
-    if ("green".equals(tier)) return R.string.badge_tier_green;
-    return R.string.badge_tier_bronze;
-  }
-
   private View createBadgeTierRow(String tier, boolean dropdown) {
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
@@ -355,7 +343,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
 
     TextView label = new TextView(this);
-    label.setText(badgeTierLabelResource(tier));
+    label.setText(tier);
     int labelMargin = Math.round(8 * getResources().getDisplayMetrics().density);
     LinearLayout.LayoutParams labelParams =
         new LinearLayout.LayoutParams(
