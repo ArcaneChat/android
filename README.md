@@ -19,7 +19,6 @@ Main differences with Delta Chat client:
 * You can keep reading and navigating the chats while you have a mini-app open
 * Support for some markdown styles in text messages (bold, italic, strike, etc.)
 * Support for displaying Telegram's animated stickers (.tgs files)
-* Support for SVG images previews
 * Multiple color themes/skins
 * It is possible to disable profiles to completely disconnect them saving data/bandwidth
 * Clicking on a message with a POI location, will open the POI on the map
@@ -29,6 +28,7 @@ Main differences with Delta Chat client:
 * Automatic download of messages limited to 640KB by default
 * Profile's display name is always shown in the app's title bar instead of the name of the app
 * Better settings organization with additional "Privacy" section
+* Support for clicking mumble, geo and gemini links in messages bubbles
 
 ## WebXDC
 
