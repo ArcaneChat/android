@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.Nullable;
@@ -11,400 +12,170 @@ import androidx.core.content.ContextCompat;
 import chat.delta.rpc.Rpc;
 import chat.delta.rpc.types.Contact;
 import com.b44t.messenger.DcContact;
-import com.b44t.messenger.DcContext;
-import com.b44t.messenger.DcEvent;
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
-import org.thoughtcrime.securesms.connect.DcEventCenter;
+import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.util.Util;
 
-/** Loads supporter badge tiers once per contact and updates visible avatar and name views. */
+/** Loads badge objects from contact JSON and keeps only those parsed objects in memory. */
 public final class SupporterBadgeCache {
   private static final String TAG = "SupporterBadgeCache";
-  private static final long CACHE_MILLIS = 20_000;
-
-  private static final Map<String, Entry> CACHE = new ConcurrentHashMap<>();
-  private static final Map<String, List<WeakReference<ImageView>>> WATCHERS =
-      new ConcurrentHashMap<>();
-  private static final Map<ImageView, String> IMAGE_VIEW_KEYS = new WeakHashMap<>();
-  private static final Map<String, Boolean> PENDING = new ConcurrentHashMap<>();
-  private static final Map<String, List<WeakReference<TextView>>> NAME_WATCHERS =
-      new ConcurrentHashMap<>();
-  private static final Map<TextView, String> NAME_VIEW_KEYS = new WeakHashMap<>();
-  private static final AtomicBoolean OBSERVER_REGISTERED = new AtomicBoolean();
-  private static volatile Context applicationContext;
-  private static final DcEventCenter.DcEventDelegate CONTACTS_CHANGED_OBSERVER =
-      new DcEventCenter.DcEventDelegate() {
-        @Override
-        public void handleEvent(DcEvent event) {
-          refreshVisibleBadges();
-        }
-
-        @Override
-        public boolean runOnMain() {
-          return false;
-        }
-      };
+  private static final Map<String, Badge> CACHE = new ConcurrentHashMap<>();
 
   private SupporterBadgeCache() {}
 
   public static void request(Context context, int accountId, int contactId, ImageView view) {
-    ensureObserver(context);
-    String key = key(accountId, contactId);
-    register(key, view);
+    final Object binding = new Object();
+    view.setTag(R.id.supporter_badge_binding, binding);
     applyImageBadge(view, accountId, contactId, null);
 
-    if (!isSelfBadgeVisible(context, accountId, contactId)) {
-      CACHE.put(key, new Entry(null, System.currentTimeMillis()));
-      notifyWatchers(key, accountId, contactId, null);
-      return;
-    }
-    Entry entry = CACHE.get(key);
-    if (entry != null && System.currentTimeMillis() - entry.loadedAt < CACHE_MILLIS) {
-      applyImageBadge(view, accountId, contactId, entry.tier);
-      return;
-    }
-    CACHE.remove(key);
-    load(context.getApplicationContext(), accountId, contactId, key);
+    load(context, accountId, contactId, badge -> {
+      if (view.getTag(R.id.supporter_badge_binding) != binding) return;
+      applyImageBadge(view, accountId, contactId, badge);
+      scheduleImageExpiry(view, accountId, contactId, binding, badge);
+    });
   }
 
   public static void requestNameBadge(
       Context context, int accountId, int contactId, TextView nameView, boolean verifiedAccount) {
     forgetNameBadge(nameView);
-    if (verifiedAccount || contactId < 0) {
-      return;
-    }
-    ensureObserver(context);
-    String key = key(accountId, contactId);
-    synchronized (NAME_VIEW_KEYS) {
-      NAME_VIEW_KEYS.put(nameView, key);
-    }
-    List<WeakReference<TextView>> views = NAME_WATCHERS.get(key);
-    if (views == null) {
-      List<WeakReference<TextView>> newViews = new ArrayList<>();
-      List<WeakReference<TextView>> existing = NAME_WATCHERS.putIfAbsent(key, newViews);
-      views = existing == null ? newViews : existing;
-    }
-    synchronized (views) {
-      views.add(new WeakReference<>(nameView));
-    }
+    if (verifiedAccount || contactId < 0) return;
 
-    if (!isSelfBadgeVisible(context, accountId, contactId)) {
-      CACHE.put(key, new Entry(null, System.currentTimeMillis()));
-      applyNameBadge(nameView, null);
-      return;
-    }
-    Entry entry = CACHE.get(key);
-    if (entry != null && System.currentTimeMillis() - entry.loadedAt < CACHE_MILLIS) {
-      applyNameBadge(nameView, entry.tier);
-      return;
-    }
+    final Object binding = new Object();
+    nameView.setTag(R.id.supporter_badge_binding, binding);
     applyNameBadge(nameView, null);
-    CACHE.remove(key);
-    load(context.getApplicationContext(), accountId, contactId, key);
+
+    load(context, accountId, contactId, badge -> {
+      if (nameView.getTag(R.id.supporter_badge_binding) != binding) return;
+      applyNameBadge(nameView, badge);
+      scheduleNameExpiry(nameView, binding, badge);
+    });
   }
 
-  public static void forgetNameBadge(TextView nameView) {
-    String key;
-    synchronized (NAME_VIEW_KEYS) {
-      key = NAME_VIEW_KEYS.remove(nameView);
-    }
-    if (key == null) {
-      return;
-    }
-    List<WeakReference<TextView>> views = NAME_WATCHERS.get(key);
-    if (views == null) {
-      return;
-    }
-    synchronized (views) {
-      for (int i = views.size() - 1; i >= 0; i--) {
-        TextView watched = views.get(i).get();
-        if (watched == null || watched == nameView) {
-          views.remove(i);
-        }
-      }
-      if (views.isEmpty()) {
-        NAME_WATCHERS.remove(key, views);
-      }
-    }
-  }
-
+  /** Invalidates a contact's parsed badge after its profile JSON or visibility changes. */
   public static void invalidate(Context context, int accountId, int contactId) {
-    ensureObserver(context);
-    String key = key(accountId, contactId);
-    CACHE.remove(key);
-    if (!isSelfBadgeVisible(context, accountId, contactId)) {
-      CACHE.put(key, new Entry(null, System.currentTimeMillis()));
-      notifyWatchers(key, accountId, contactId, null);
-      return;
-    }
-    load(context.getApplicationContext(), accountId, contactId, key);
+    CACHE.remove(key(accountId, contactId));
   }
 
+  /** Clears the view binding so a late response cannot update a recycled avatar. */
   static void unregister(int accountId, int contactId, ImageView view) {
-    String key = null;
-    synchronized (IMAGE_VIEW_KEYS) {
-      String mappedKey = IMAGE_VIEW_KEYS.get(view);
-      if (mappedKey != null) {
-        key = IMAGE_VIEW_KEYS.remove(view);
-      }
-    }
-    if (key == null && accountId >= 0 && contactId >= 0) {
-      key = key(accountId, contactId);
-    }
-    if (key != null) {
-      removeWatcher(key, view);
-    }
+    view.setTag(R.id.supporter_badge_binding, null);
   }
 
-  private static void removeWatcher(String key, ImageView view) {
-    List<WeakReference<ImageView>> views = WATCHERS.get(key);
-    if (views == null) {
+  /** Clears the view binding so a late response cannot update a recycled name row. */
+  public static void forgetNameBadge(TextView nameView) {
+    nameView.setTag(R.id.supporter_badge_binding, null);
+  }
+
+  private static void load(Context context, int accountId, int contactId, BadgeCallback callback) {
+    final String key = key(accountId, contactId);
+    final Badge cached = CACHE.get(key);
+    final boolean isSelf = contactId == DcContact.DC_CONTACT_ID_SELF;
+    if (!isSelf && cached != null && !cached.isExpired()) {
+      callback.onLoaded(cached);
       return;
     }
-    synchronized (views) {
-      for (int i = views.size() - 1; i >= 0; i--) {
-        ImageView watched = views.get(i).get();
-        if (watched == null || watched == view) {
-          views.remove(i);
-        }
-      }
-      if (views.isEmpty()) {
-        WATCHERS.remove(key, views);
-      }
-    }
-  }
+    if (cached != null && cached.isExpired()) CACHE.remove(key, cached);
 
-  private static void ensureObserver(Context context) {
-    if (OBSERVER_REGISTERED.compareAndSet(false, true)) {
-      applicationContext = context.getApplicationContext();
-      DcHelper.getEventCenter(context)
-          .addMultiAccountObserver(DcContext.DC_EVENT_CONTACTS_CHANGED, CONTACTS_CHANGED_OBSERVER);
-    }
-  }
-
-  private static void refreshVisibleBadges() {
-    Context context = applicationContext;
-    if (context == null) {
-      return;
-    }
-    CACHE.clear();
-    Set<String> keys = new java.util.HashSet<>(WATCHERS.keySet());
-    keys.addAll(NAME_WATCHERS.keySet());
-    for (String key : keys) {
-      String[] ids = key.split(":", 2);
-      if (ids.length == 2) {
-        try {
-          int accountId = Integer.parseInt(ids[0]);
-          int contactId = Integer.parseInt(ids[1]);
-          load(context, accountId, contactId, key);
-        } catch (NumberFormatException e) {
-          Log.w(TAG, "Invalid badge cache key", e);
-        }
-      }
-    }
-  }
-
-  private static boolean isSelfBadgeVisible(Context context, int accountId, int contactId) {
-    if (contactId != DcContact.DC_CONTACT_ID_SELF) {
-      return true;
-    }
-    try {
-      String value = DcHelper.getRpc(context).getConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE);
-      return value == null || !"0".equals(value);
-    } catch (Exception e) {
-      Log.w(TAG, "Could not read supporter badge advertisement config", e);
-      return false;
-    }
-  }
-
-  private static void load(Context context, int accountId, int contactId, String key) {
-    if (!isSelfBadgeVisible(context, accountId, contactId)) {
-      CACHE.put(key, new Entry(null, System.currentTimeMillis()));
-      Util.runOnMain(() -> notifyWatchers(key, accountId, contactId, null));
-      return;
-    }
-    if (PENDING.putIfAbsent(key, Boolean.TRUE) != null) {
-      return;
-    }
+    Context appContext = context.getApplicationContext();
     Util.runOnAnyBackgroundThread(
         () -> {
-          String tier = null;
+          Badge badge = null;
           try {
-            Rpc rpc = DcHelper.getRpc(context);
-            Contact contact = rpc.getContact(accountId, contactId);
-            tier = extractUnexpiredTier(contact.badge);
+            Rpc rpc = DcHelper.getRpc(appContext);
+            if (!isSelf || isAdvertisingEnabled(rpc, accountId)) {
+              Contact contact = rpc.getContact(accountId, contactId);
+              badge = Badge.fromJson(contact.badge);
+            }
           } catch (Exception e) {
             Log.w(TAG, "Could not load contact badge", e);
           }
-          CACHE.put(key, new Entry(tier, System.currentTimeMillis()));
-          PENDING.remove(key);
-          final String result = tier;
-          Util.runOnMain(() -> notifyWatchers(key, accountId, contactId, result));
+
+          if (badge != null && !badge.isExpired()) CACHE.put(key, badge);
+          else CACHE.remove(key);
+          Badge result = badge != null && !badge.isExpired() ? badge : null;
+          Util.runOnMain(() -> callback.onLoaded(result));
         });
   }
 
-  @Nullable
-  private static String extractUnexpiredTier(@Nullable String envelopeJson) {
-    if (TextUtils.isEmpty(envelopeJson)) {
-      return null;
-    }
-    try {
-      JSONObject envelope = new JSONObject(envelopeJson);
-      JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
-      long expiresAt = payload.optLong("expires_at", 0);
-      if (expiresAt <= System.currentTimeMillis() / 1000L) {
-        return null;
-      }
-      String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
-      if (isSupportedTier(tier)) {
-        return tier;
-      }
-    } catch (Exception e) {
-      Log.w(TAG, "Invalid badge envelope in contact profile", e);
-    }
-    return null;
-  }
-
-  private static void register(String key, ImageView view) {
-    String previousKey;
-    synchronized (IMAGE_VIEW_KEYS) {
-      previousKey = IMAGE_VIEW_KEYS.put(view, key);
-    }
-    if (previousKey != null && !previousKey.equals(key)) {
-      removeWatcher(previousKey, view);
-    }
-    List<WeakReference<ImageView>> views = WATCHERS.get(key);
-    if (views == null) {
-      List<WeakReference<ImageView>> newViews = new ArrayList<>();
-      List<WeakReference<ImageView>> existing = WATCHERS.putIfAbsent(key, newViews);
-      views = existing == null ? newViews : existing;
-    }
-    synchronized (views) {
-      boolean alreadyRegistered = false;
-      for (int i = views.size() - 1; i >= 0; i--) {
-        ImageView watched = views.get(i).get();
-        if (watched == null) {
-          views.remove(i);
-        } else if (watched == view) {
-          alreadyRegistered = true;
-        }
-      }
-      if (!alreadyRegistered) {
-        views.add(new WeakReference<>(view));
-      }
-    }
-  }
-
-  private static void notifyWatchers(
-      String key, int accountId, int contactId, @Nullable String tier) {
-    List<WeakReference<ImageView>> views = WATCHERS.get(key);
-    if (views != null) {
-      synchronized (views) {
-        for (int i = views.size() - 1; i >= 0; i--) {
-          ImageView view = views.get(i).get();
-          String currentKey;
-          synchronized (IMAGE_VIEW_KEYS) {
-            currentKey = view == null ? null : IMAGE_VIEW_KEYS.get(view);
-          }
-          if (view == null || !key.equals(currentKey)) {
-            views.remove(i);
-          } else {
-            applyImageBadge(view, accountId, contactId, tier);
-          }
-        }
-        if (views.isEmpty()) {
-          WATCHERS.remove(key, views);
-        }
-      }
-    }
-    notifyNameWatchers(key, tier);
-  }
-
-  private static void notifyNameWatchers(String key, @Nullable String tier) {
-    List<WeakReference<TextView>> views = NAME_WATCHERS.get(key);
-    if (views == null) {
-      return;
-    }
-    synchronized (views) {
-      for (int i = views.size() - 1; i >= 0; i--) {
-        TextView view = views.get(i).get();
-        if (view == null) {
-          views.remove(i);
-        } else {
-          String currentKey;
-          synchronized (NAME_VIEW_KEYS) {
-            currentKey = NAME_VIEW_KEYS.get(view);
-          }
-          if (key.equals(currentKey)) {
-            applyNameBadge(view, tier);
-          } else {
-            views.remove(i);
-          }
-        }
-      }
-      if (views.isEmpty()) {
-        NAME_WATCHERS.remove(key, views);
-      }
-    }
+  private static boolean isAdvertisingEnabled(Rpc rpc, int accountId) throws Exception {
+    String value = rpc.getConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE);
+    return value == null || !"0".equals(value);
   }
 
   private static void applyImageBadge(
-      ImageView view, int accountId, int contactId, @Nullable String tier) {
+      ImageView view, int accountId, int contactId, @Nullable Badge badge) {
     if (view instanceof AvatarImageView) {
-      ((AvatarImageView) view).setBadgeTierForContact(accountId, contactId, tier);
+      ((AvatarImageView) view)
+          .setBadgeTierForContact(accountId, contactId, badge == null ? null : badge.tier);
       return;
     }
-    int drawableId = drawableForTier(tier);
+    int drawableId = drawableForTier(badge == null ? null : badge.tier);
     if (drawableId == 0) {
       view.setImageDrawable(null);
-      view.setVisibility(android.view.View.GONE);
+      view.setVisibility(View.GONE);
     } else {
       view.setImageResource(drawableId);
-      view.setVisibility(android.view.View.VISIBLE);
+      view.setVisibility(View.VISIBLE);
     }
   }
 
-  private static void applyNameBadge(TextView view, @Nullable String tier) {
-    int drawableId = drawableForTier(tier);
-    Drawable badge =
+  private static void applyNameBadge(TextView view, @Nullable Badge badge) {
+    int drawableId = drawableForTier(badge == null ? null : badge.tier);
+    Drawable drawable =
         drawableId == 0 ? null : ContextCompat.getDrawable(view.getContext(), drawableId);
-    if (badge != null) {
-      int iconSize = (int) view.getTextSize();
-      badge.setBounds(0, 0, iconSize, iconSize);
+    if (drawable != null) {
+      int size = Math.max(1, (int) view.getTextSize());
+      drawable.setBounds(0, 0, size, size);
     }
     Drawable[] existing = view.getCompoundDrawables();
-    view.setCompoundDrawables(existing[0], existing[1], badge, existing[3]);
+    view.setCompoundDrawables(existing[0], existing[1], drawable, existing[3]);
   }
 
-  private static boolean isSupportedTier(@Nullable String tier) {
-    return "bronze".equals(tier)
-        || "silver".equals(tier)
-        || "gold".equals(tier)
-        || "purple".equals(tier)
-        || "rainbow".equals(tier)
-        || "black".equals(tier)
-        || "green".equals(tier)
-        || "transgender".equals(tier);
+  private static void scheduleImageExpiry(
+      ImageView view, int accountId, int contactId, Object binding, @Nullable Badge badge) {
+    if (badge == null) return;
+    long delay = badge.expiresAtMillis() - System.currentTimeMillis();
+    if (delay <= 0) {
+      applyImageBadge(view, accountId, contactId, null);
+      CACHE.remove(key(accountId, contactId), badge);
+      return;
+    }
+    view.postDelayed(
+        () -> {
+          if (view.getTag(R.id.supporter_badge_binding) == binding) {
+            applyImageBadge(view, accountId, contactId, null);
+            CACHE.remove(key(accountId, contactId), badge);
+          }
+        },
+        delay);
+  }
+
+  private static void scheduleNameExpiry(TextView view, Object binding, @Nullable Badge badge) {
+    if (badge == null) return;
+    long delay = badge.expiresAtMillis() - System.currentTimeMillis();
+    if (delay <= 0) {
+      applyNameBadge(view, null);
+      return;
+    }
+    view.postDelayed(
+        () -> {
+          if (view.getTag(R.id.supporter_badge_binding) == binding) applyNameBadge(view, null);
+        },
+        delay);
   }
 
   private static int drawableForTier(@Nullable String tier) {
-    if ("bronze".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_bronze;
-    if ("silver".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_silver;
-    if ("gold".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_gold;
-    if ("purple".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_purple;
-    if ("rainbow".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_rainbow;
-    if ("black".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_black;
-    if ("green".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_green;
-    if ("transgender".equals(tier)) return org.thoughtcrime.securesms.R.drawable.badge_transgender;
+    if ("bronze".equals(tier)) return R.drawable.badge_bronze;
+    if ("silver".equals(tier)) return R.drawable.badge_silver;
+    if ("gold".equals(tier)) return R.drawable.badge_gold;
+    if ("purple".equals(tier)) return R.drawable.badge_purple;
+    if ("rainbow".equals(tier)) return R.drawable.badge_rainbow;
+    if ("black".equals(tier)) return R.drawable.badge_black;
+    if ("green".equals(tier)) return R.drawable.badge_green;
+    if ("transgender".equals(tier)) return R.drawable.badge_transgender;
     return 0;
   }
 
@@ -412,13 +183,44 @@ public final class SupporterBadgeCache {
     return accountId + ":" + contactId;
   }
 
-  private static final class Entry {
-    final @Nullable String tier;
-    final long loadedAt;
+  private interface BadgeCallback {
+    void onLoaded(@Nullable Badge badge);
+  }
 
-    Entry(@Nullable String tier, long loadedAt) {
+  /** Immutable fields parsed from the JSON payload stored in a contact profile. */
+  private static final class Badge {
+    final String tier;
+    final long expiresAt;
+
+    Badge(String tier, long expiresAt) {
       this.tier = tier;
-      this.loadedAt = loadedAt;
+      this.expiresAt = expiresAt;
+    }
+
+    boolean isExpired() {
+      return expiresAt <= System.currentTimeMillis() / 1000L;
+    }
+
+    long expiresAtMillis() {
+      return expiresAt * 1000L;
+    }
+
+    @Nullable
+    static Badge fromJson(@Nullable String envelopeJson) {
+      if (TextUtils.isEmpty(envelopeJson)) return null;
+      try {
+        JSONObject envelope = new JSONObject(envelopeJson);
+        JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
+        String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
+        long expiresAt = payload.optLong("expires_at", 0);
+        if (drawableForTier(tier) == 0 || expiresAt <= System.currentTimeMillis() / 1000L) {
+          return null;
+        }
+        return new Badge(tier, expiresAt);
+      } catch (Exception e) {
+        Log.w(TAG, "Invalid badge JSON in contact profile", e);
+        return null;
+      }
     }
   }
 }
