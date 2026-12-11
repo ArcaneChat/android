@@ -297,8 +297,7 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
               "This phone has the unknown architecture "
                   + archProperty
                   + ".\n\n"
-                  + "Please open an issue at"
-                  + " https://github.com/deltachat/deltachat-android/issues.";
+                  + "Please open an issue at https://github.com/deltachat/deltachat-android/issues.";
         } else {
           message =
               "Apparently you used `ndk-make.sh "
@@ -306,18 +305,15 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
                   + "`, but this device is "
                   + arch
                   + ".\n\n"
-                  + "You can use the app, but changes you made to the Rust code were not"
-                  + " applied.\n\n"
+                  + "You can use the app, but changes you made to the Rust code were not applied.\n\n"
                   + "To compile in your changes, you can:\n"
                   + "- Either run `ndk-make.sh "
                   + arch
                   + "` to build only for "
                   + arch
                   + " in debug mode\n"
-                  + "- Or run `ndk-make.sh` without argument to build for all architectures in"
-                  + " release mode\n\n"
-                  + "If something doesn't work, please open an issue at"
-                  + " https://github.com/deltachat/deltachat-android/issues!!";
+                  + "- Or run `ndk-make.sh` without argument to build for all architectures in release mode\n\n"
+                  + "If something doesn't work, please open an issue at https://github.com/deltachat/deltachat-android/issues!!";
         }
         Log.e(TAG, message);
 
