@@ -321,6 +321,9 @@ public final class SupporterBadgeCache {
             applyImageBadge(view, accountId, contactId, tier);
           }
         }
+        if (views.isEmpty()) {
+          WATCHERS.remove(key, views);
+        }
       }
     }
     notifyNameWatchers(key, tier);
