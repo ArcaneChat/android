@@ -90,7 +90,11 @@ public final class SupporterBadgeUtil {
   }
 
   public static void setNameBadge(TextView view, @Nullable DcContact contact) {
-    Badge badge = visibleBadge(DcHelper.getContext(view.getContext()), contact);
+    setNameBadge(view, DcHelper.getContext(view.getContext()), contact);
+  }
+
+  public static void setNameBadge(TextView view, DcContext dcContext, @Nullable DcContact contact) {
+    Badge badge = visibleBadge(dcContext, contact);
     Drawable drawable =
         badge == null ? null : ContextCompat.getDrawable(view.getContext(), badge.getDrawable());
     if (drawable != null) {

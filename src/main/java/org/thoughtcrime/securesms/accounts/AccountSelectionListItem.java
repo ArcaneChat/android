@@ -20,6 +20,7 @@ import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.AvatarView;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.util.ThemeUtil;
@@ -105,6 +106,7 @@ public class AccountSelectionListItem extends LinearLayout {
 
     nameView.setCompoundDrawablesWithIntrinsicBounds(
         isMuted ? R.drawable.ic_volume_off_grey600_18dp : 0, 0, 0, 0);
+    SupporterBadgeUtil.setNameBadge(nameView, dcContext, self);
 
     setSelected(selected);
     if (selected) {

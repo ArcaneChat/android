@@ -66,6 +66,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.SearchToolbar;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.connect.DirectShareUtil;
@@ -296,7 +297,8 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
               "This phone has the unknown architecture "
                   + archProperty
                   + ".\n\n"
-                  + "Please open an issue at https://github.com/deltachat/deltachat-android/issues.";
+                  + "Please open an issue at"
+                  + " https://github.com/deltachat/deltachat-android/issues.";
         } else {
           message =
               "Apparently you used `ndk-make.sh "
@@ -304,15 +306,18 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
                   + "`, but this device is "
                   + arch
                   + ".\n\n"
-                  + "You can use the app, but changes you made to the Rust code were not applied.\n\n"
+                  + "You can use the app, but changes you made to the Rust code were not"
+                  + " applied.\n\n"
                   + "To compile in your changes, you can:\n"
                   + "- Either run `ndk-make.sh "
                   + arch
                   + "` to build only for "
                   + arch
                   + " in debug mode\n"
-                  + "- Or run `ndk-make.sh` without argument to build for all architectures in release mode\n\n"
-                  + "If something doesn't work, please open an issue at https://github.com/deltachat/deltachat-android/issues!!";
+                  + "- Or run `ndk-make.sh` without argument to build for all architectures in"
+                  + " release mode\n\n"
+                  + "If something doesn't work, please open an issue at"
+                  + " https://github.com/deltachat/deltachat-android/issues!!";
         }
         Log.e(TAG, message);
 
@@ -368,6 +373,7 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
 
   public void refreshTitle() {
     if (isRelayingMessageContent(this)) {
+      SupporterBadgeUtil.setNameBadge(title, null);
       if (isForwarding(this)) {
         title.setText(R.string.forward_to);
       } else {
@@ -383,9 +389,12 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
       String name = DcHelper.get(this, DcHelper.CONFIG_DISPLAY_NAME);
       if (name.isEmpty()) name = getString(R.string.unnamed);
       title.setText(name);
+      DcContext dcContext = DcHelper.getContext(this);
+      SupporterBadgeUtil.setNameBadge(
+          title, dcContext, dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
       // refreshTitle is called by ConversationListFragment when connectivity changes so update
       // connectivity dot here
-      selfAvatar.setConnectivity(DcHelper.getContext(this).getConnectivity());
+      selfAvatar.setConnectivity(dcContext.getConnectivity());
       getSupportActionBar().setDisplayHomeAsUpEnabled(false);
     }
   }
