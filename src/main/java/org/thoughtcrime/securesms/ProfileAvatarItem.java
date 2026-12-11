@@ -12,7 +12,6 @@ import androidx.core.content.ContextCompat;
 import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcContact;
 import org.thoughtcrime.securesms.components.AvatarView;
-import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.recipients.RecipientModifiedListener;
@@ -98,9 +97,6 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       }
     }
     nameView.setCompoundDrawables(null, null, rightDrawable, null);
-    if (!isVerified && recipient != null) {
-      SupporterBadgeUtil.setNameBadge(nameView, recipient.getDcContact());
-    }
 
     if (subtitle != null) {
       subtitleView.setVisibility(View.VISIBLE);
