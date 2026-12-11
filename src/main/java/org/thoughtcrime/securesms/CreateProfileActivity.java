@@ -36,8 +36,10 @@ import java.io.IOException;
 import java.security.SecureRandom;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
 import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil.Badge;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -58,14 +60,13 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private static final int REQUEST_CODE_AVATAR = 1;
 
   private InputAwareLayout container;
-  private ImageView avatar;
+  private AvatarView avatar;
   private EditText name;
   private EditText statusView;
   private SwitchCompat advertiseBadgeSwitch;
   private ImageView ownBadgeLabel;
-  private ImageView ownBadgeIcon;
   private LinearLayout badgeSettingsRow;
-  private int ownBadgeDrawableId;
+  private Badge ownBadge;
 
   private boolean avatarChanged;
   private boolean imageLoaded;
@@ -184,7 +185,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
         .circleCrop()
         .skipMemoryCache(true)
         .diskCacheStrategy(DiskCacheStrategy.NONE)
-        .into(avatar);
+        .into(avatar.getImageView());
   }
 
   private void onFileSelected(Uri inputFile) {
@@ -198,7 +199,6 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private void initializeResources() {
     TextView loginSuccessText = ViewUtil.findById(this, R.id.login_success_text);
     this.avatar = ViewUtil.findById(this, R.id.avatar);
-    this.ownBadgeIcon = ViewUtil.findById(this, R.id.own_badge_icon);
     this.name = ViewUtil.findById(this, R.id.name_text);
     this.container = ViewUtil.findById(this, R.id.container);
     this.statusView = ViewUtil.findById(this, R.id.status_text);
@@ -229,12 +229,14 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     File avatarFile = AvatarHelper.getSelfAvatarFile(this);
     if (avatarFile.exists() && avatarFile.length() > 0) {
       imageLoaded = true;
-      GlideApp.with(this).load(avatarFile).circleCrop().into(avatar);
+      GlideApp.with(this).load(avatarFile).circleCrop().into(avatar.getImageView());
     } else {
       imageLoaded = false;
-      avatar.setImageDrawable(
-          new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
-              .asDrawable(this, getResources().getColor(R.color.grey_400)));
+      avatar
+          .getImageView()
+          .setImageDrawable(
+              new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
+                  .asDrawable(this, getResources().getColor(R.color.grey_400)));
     }
     avatar.setOnClickListener(
         view ->
@@ -265,14 +267,13 @@ public class CreateProfileActivity extends BaseActionBarActivity {
 
   private void refreshOwnBadgeLabel() {
     DcContext dcContext = DcHelper.getContext(this);
-    ownBadgeDrawableId =
-        SupporterBadgeUtil.drawableForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
-    badgeSettingsRow.setVisibility(ownBadgeDrawableId == 0 ? View.GONE : View.VISIBLE);
-    ownBadgeLabel.setImageResource(ownBadgeDrawableId);
-    ownBadgeIcon.setImageResource(ownBadgeDrawableId);
+    ownBadge =
+        SupporterBadgeUtil.badgeForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+    badgeSettingsRow.setVisibility(ownBadge == null ? View.GONE : View.VISIBLE);
+    ownBadgeLabel.setImageResource(ownBadge == null ? 0 : ownBadge.getDrawable());
     boolean advertise =
         isBadgeAdvertisementEnabled(DcHelper.getRpc(this), dcContext.getAccountId());
-    ownBadgeIcon.setVisibility(advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
+    avatar.setBadge(advertise ? ownBadge : null);
   }
 
   private boolean isBadgeAdvertisementEnabled(Rpc rpc, int accountId) {
@@ -292,7 +293,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
       Rpc rpc = DcHelper.getRpc(this);
       previous = isBadgeAdvertisementEnabled(rpc, accountId);
       rpc.setConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE, advertise ? "1" : "0");
-      ownBadgeIcon.setVisibility(advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
+      avatar.setBadge(advertise ? ownBadge : null);
     } catch (RpcException e) {
       Log.e(TAG, "Could not update badge advertisement preference", e);
       advertiseBadgeSwitch.setOnCheckedChangeListener(null);
@@ -383,10 +384,12 @@ public class CreateProfileActivity extends BaseActionBarActivity {
           avatarBmp = null;
           imageLoaded = false;
           avatarChanged = true;
-          avatar.setImageDrawable(
-              new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
-                  .asDrawable(
-                      CreateProfileActivity.this, getResources().getColor(R.color.grey_400)));
+          avatar
+              .getImageView()
+              .setImageDrawable(
+                  new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
+                      .asDrawable(
+                          CreateProfileActivity.this, getResources().getColor(R.color.grey_400)));
           break;
         case AvatarSelector.TAKE_PHOTO:
           attachmentManager.capturePhoto(CreateProfileActivity.this, REQUEST_CODE_AVATAR);

@@ -7,7 +7,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import com.b44t.messenger.DcContact;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.components.AvatarImageView;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -16,7 +16,7 @@ import org.thoughtcrime.securesms.util.ViewUtil;
 
 public class ReadReceiptItem extends LinearLayout {
 
-  private AvatarImageView contactPhotoImage;
+  private AvatarView contactPhotoImage;
   private TextView nameView;
   private TextView timeView;
   private int contactId;

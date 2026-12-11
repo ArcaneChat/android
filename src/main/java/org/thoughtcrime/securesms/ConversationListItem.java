@@ -159,9 +159,6 @@ public class ConversationListItem extends RelativeLayout
     this.avatar.setAvatar(glideRequests, recipient, false);
 
     DcChat dcChat = DcHelper.getContext(getContext()).getChat((int) chatId);
-    if (dcChat.isSelfTalk()) {
-      avatar.clearBadgeOverlay();
-    }
     boolean isVerified = dcChat.isDeviceTalk() || dcChat.isSelfTalk();
     if (!isVerified) {
       if (dcChat.isInBroadcast() || !dcChat.isMultiUser()) {

@@ -53,7 +53,7 @@ import java.util.List;
 import java.util.Set;
 import org.thoughtcrime.securesms.calls.CallCoordinator;
 import org.thoughtcrime.securesms.calls.CallUtil;
-import org.thoughtcrime.securesms.components.AvatarImageView;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.BorderlessImageView;
 import org.thoughtcrime.securesms.components.CallItemView;
 import org.thoughtcrime.securesms.components.ConversationItemFooter;
@@ -113,7 +113,7 @@ public class ConversationItem extends BaseConversationItem {
   private ConversationItemFooter footer;
   private TextView groupSender;
   private View groupSenderHolder;
-  private AvatarImageView contactPhoto;
+  private AvatarView contactPhoto;
   protected ViewGroup contactPhotoHolder;
   private ViewGroup container;
   private Button msgActionButton;
@@ -814,7 +814,7 @@ public class ConversationItem extends BaseConversationItem {
     if (contactPhoto == null) return;
 
     if (!showSender || dcContact == null) {
-      contactPhoto.clearBadgeOverlay();
+      contactPhoto.setBadge(null);
       contactPhoto.setVisibility(View.GONE);
     } else {
       contactPhoto.setAvatar(glideRequests, new Recipient(context, dcContact), true);

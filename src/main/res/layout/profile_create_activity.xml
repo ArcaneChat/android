@@ -33,25 +33,12 @@
             android:layout_marginRight="16dp"
             android:orientation="horizontal">
 
-            <FrameLayout
+            <org.thoughtcrime.securesms.components.AvatarView
+                android:id="@+id/avatar"
                 android:layout_width="64dp"
-                android:layout_height="64dp">
-
-                <ImageView
-                    android:id="@+id/avatar"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="@string/pref_profile_photo"
-                    android:transitionName="avatar" />
-
-                <ImageView
-                    android:id="@+id/own_badge_icon"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_gravity="bottom|end"
-                    android:contentDescription="@null"
-                    android:visibility="gone" />
-            </FrameLayout>
+                android:layout_height="64dp"
+                android:contentDescription="@string/pref_profile_photo"
+                android:transitionName="avatar" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/name"

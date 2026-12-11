@@ -23,7 +23,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.components.AvatarImageView;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -97,7 +97,7 @@ public class SelectedContactsAdapter extends BaseAdapter {
       v = LayoutInflater.from(context).inflate(R.layout.selected_contact_list_item, parent, false);
     }
 
-    AvatarImageView avatar = v.findViewById(R.id.contact_photo_image);
+    AvatarView avatar = v.findViewById(R.id.contact_photo_image);
     AppCompatTextView name = v.findViewById(R.id.name);
     TextView phone = v.findViewById(R.id.phone);
     ImageButton delete = v.findViewById(R.id.delete);

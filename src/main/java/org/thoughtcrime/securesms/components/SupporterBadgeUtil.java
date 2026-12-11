@@ -15,6 +15,7 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
@@ -31,51 +32,73 @@ import org.thoughtcrime.securesms.connect.DcHelper;
 public final class SupporterBadgeUtil {
   private static final String TAG = "SupporterBadgeUtil";
 
-  private SupporterBadgeUtil() {}
+  public enum Badge {
+    BRONZE(R.drawable.badge_bronze),
+    SILVER(R.drawable.badge_silver),
+    GOLD(R.drawable.badge_gold),
+    PURPLE(R.drawable.badge_purple),
+    RAINBOW(R.drawable.badge_rainbow),
+    BLACK(R.drawable.badge_black),
+    GREEN(R.drawable.badge_green),
+    TRANSGENDER(R.drawable.badge_transgender);
 
-  public static int drawableForContact(@Nullable DcContact contact) {
-    if (contact == null) return 0;
-    String badge = contact.getProfileBadge();
-    if (TextUtils.isEmpty(badge)) return 0;
-    try {
-      JSONObject envelope = new JSONObject(badge);
-      JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
-      if (payload.optLong("expires_at", 0) <= System.currentTimeMillis() / 1000L) return 0;
-      return drawableForTier(payload.optString("tier", "").toLowerCase(Locale.ROOT));
-    } catch (JSONException e) {
-      Log.w(TAG, "Invalid badge JSON in contact profile", e);
-      return 0;
+    @DrawableRes private final int drawable;
+
+    Badge(@DrawableRes int drawable) {
+      this.drawable = drawable;
+    }
+
+    @DrawableRes
+    public int getDrawable() {
+      return drawable;
+    }
+
+    @Nullable
+    public static Badge fromTier(@Nullable String tier) {
+      if (tier == null) return null;
+      for (Badge badge : values()) {
+        if (badge.name().equalsIgnoreCase(tier)) return badge;
+      }
+      return null;
     }
   }
 
-  public static int visibleDrawable(DcContext context, @Nullable DcContact contact) {
+  private SupporterBadgeUtil() {}
+
+  @Nullable
+  public static Badge badgeForContact(@Nullable DcContact contact) {
+    if (contact == null) return null;
+    String badge = contact.getProfileBadge();
+    if (TextUtils.isEmpty(badge)) return null;
+    try {
+      JSONObject envelope = new JSONObject(badge);
+      JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
+      if (payload.optLong("expires_at", 0) <= System.currentTimeMillis() / 1000L) return null;
+      return Badge.fromTier(payload.optString("tier", ""));
+    } catch (JSONException e) {
+      Log.w(TAG, "Invalid badge JSON in contact profile", e);
+      return null;
+    }
+  }
+
+  @Nullable
+  public static Badge visibleBadge(DcContext context, @Nullable DcContact contact) {
     if (contact != null
         && contact.getId() == DcContact.DC_CONTACT_ID_SELF
-        && "0".equals(context.getConfig(DcHelper.CONFIG_ADVERTISE_BADGE))) return 0;
-    return drawableForContact(contact);
+        && "0".equals(context.getConfig(DcHelper.CONFIG_ADVERTISE_BADGE))) return null;
+    return badgeForContact(contact);
   }
 
   public static void setNameBadge(TextView view, @Nullable DcContact contact) {
-    int id = visibleDrawable(DcHelper.getContext(view.getContext()), contact);
-    Drawable drawable = id == 0 ? null : ContextCompat.getDrawable(view.getContext(), id);
+    Badge badge = visibleBadge(DcHelper.getContext(view.getContext()), contact);
+    Drawable drawable =
+        badge == null ? null : ContextCompat.getDrawable(view.getContext(), badge.getDrawable());
     if (drawable != null) {
       int size = Math.max(1, (int) view.getTextSize());
       drawable.setBounds(0, 0, size, size);
     }
     Drawable[] existing = view.getCompoundDrawables();
     view.setCompoundDrawables(existing[0], existing[1], drawable, existing[3]);
-  }
-
-  public static int drawableForTier(@Nullable String tier) {
-    if ("bronze".equals(tier)) return R.drawable.badge_bronze;
-    if ("silver".equals(tier)) return R.drawable.badge_silver;
-    if ("gold".equals(tier)) return R.drawable.badge_gold;
-    if ("purple".equals(tier)) return R.drawable.badge_purple;
-    if ("rainbow".equals(tier)) return R.drawable.badge_rainbow;
-    if ("black".equals(tier)) return R.drawable.badge_black;
-    if ("green".equals(tier)) return R.drawable.badge_green;
-    if ("transgender".equals(tier)) return R.drawable.badge_transgender;
-    return 0;
   }
 
   private static boolean isOfficialIssuerAccount(Rpc rpc) {
@@ -114,7 +137,8 @@ public final class SupporterBadgeUtil {
     int iconSize =
         Math.round((dropdown ? 32 : 28) * context.getResources().getDisplayMetrics().density);
     ImageView icon = new ImageView(context);
-    icon.setImageResource(drawableForTier(tier));
+    Badge badge = Badge.fromTier(tier);
+    icon.setImageResource(badge == null ? 0 : badge.getDrawable());
     icon.setContentDescription(tier);
     row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
 
@@ -139,18 +163,10 @@ public final class SupporterBadgeUtil {
       if (!TextUtils.isEmpty(currentBadge)) {
         JSONObject envelope = new JSONObject(currentBadge);
         JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
-        String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
+        String tier = payload.optString("tier", "").toLowerCase(Locale.ROOT);
         long expiresAt = payload.optLong("expires_at", 0);
         long now = System.currentTimeMillis() / 1000L;
-        if (("bronze".equals(tier)
-                || "silver".equals(tier)
-                || "gold".equals(tier)
-                || "purple".equals(tier)
-                || "rainbow".equals(tier)
-                || "black".equals(tier)
-                || "green".equals(tier)
-                || "transgender".equals(tier))
-            && expiresAt > now) {
+        if (Badge.fromTier(tier) != null && expiresAt > now) {
           initialTier = tier;
           long remainingDays = (expiresAt - now + 86399L) / 86400L;
           initialDurationDays = (int) Math.min(36500L, Math.max(1L, remainingDays));

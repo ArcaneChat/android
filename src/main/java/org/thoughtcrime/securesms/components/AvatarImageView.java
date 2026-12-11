@@ -2,16 +2,12 @@ package org.thoughtcrime.securesms.components;
 
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
-import com.b44t.messenger.DcContact;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.ProfileActivity;
-import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.GeneratedContactPhoto;
 import org.thoughtcrime.securesms.mms.GlideRequests;
@@ -21,7 +17,6 @@ import org.thoughtcrime.securesms.util.ThemeUtil;
 public class AvatarImageView extends AppCompatImageView {
 
   private OnClickListener listener = null;
-  private Drawable supporterBadgeDrawable;
 
   public AvatarImageView(Context context) {
     super(context);
@@ -43,14 +38,7 @@ public class AvatarImageView extends AppCompatImageView {
       @NonNull GlideRequests requestManager,
       @Nullable Recipient recipient,
       boolean quickContactEnabled) {
-    clearSupporterBadge();
     if (recipient != null) {
-      DcContact dcContact = recipient.getDcContact();
-      if (dcContact != null && !recipient.isSelfTalkRecipient()) {
-        int id = SupporterBadgeUtil.visibleDrawable(DcHelper.getContext(getContext()), dcContact);
-        supporterBadgeDrawable = id == 0 ? null : getContext().getDrawable(id);
-        invalidate();
-      }
       ContactPhoto contactPhoto = recipient.getContactPhoto(getContext());
       requestManager
           .load(contactPhoto)
@@ -71,29 +59,6 @@ public class AvatarImageView extends AppCompatImageView {
 
   public void clear(@NonNull GlideRequests glideRequests) {
     glideRequests.clear(this);
-    clearSupporterBadge();
-  }
-
-  public void clearBadgeOverlay() {
-    clearSupporterBadge();
-  }
-
-  private void clearSupporterBadge() {
-    supporterBadgeDrawable = null;
-    invalidate();
-  }
-
-  @Override
-  protected void onDraw(Canvas canvas) {
-    super.onDraw(canvas);
-    if (supporterBadgeDrawable != null && getWidth() > 0 && getHeight() > 0) {
-      int avatarSize = Math.min(getWidth(), getHeight());
-      int size = Math.round(avatarSize * 0.36f);
-      int left = getWidth() - size;
-      int top = getHeight() - size;
-      supporterBadgeDrawable.setBounds(left, top, getWidth(), getHeight());
-      supporterBadgeDrawable.draw(canvas);
-    }
   }
 
   private void setAvatarClickHandler(final Recipient recipient) {

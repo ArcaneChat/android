@@ -12,6 +12,8 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import com.amulyakhare.textdrawable.TextDrawable;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil.Badge;
+import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.util.ViewUtil;
@@ -21,6 +23,7 @@ public class AvatarView extends ConstraintLayout {
   private AvatarImageView avatarImage;
   private ImageView seenRecentlyIndicator;
   private boolean connectivityIndicatorVisible;
+  private @Nullable Badge badge;
 
   public AvatarView(Context context) {
     super(context);
@@ -49,35 +52,46 @@ public class AvatarView extends ConstraintLayout {
       @Nullable Recipient recipient,
       boolean quickContactEnabled) {
     avatarImage.setAvatar(requestManager, recipient, quickContactEnabled);
-    if (connectivityIndicatorVisible) {
-      avatarImage.clearBadgeOverlay();
-    }
+    setBadge(
+        recipient == null || recipient.isSelfTalkRecipient()
+            ? null
+            : SupporterBadgeUtil.visibleBadge(
+                DcHelper.getContext(getContext()), recipient.getDcContact()));
   }
 
   public void setImageDrawable(@Nullable Drawable drawable) {
-    avatarImage.clearBadgeOverlay();
+    setBadge(null);
     avatarImage.setImageDrawable(drawable);
+  }
+
+  public ImageView getImageView() {
+    return avatarImage;
   }
 
   public void setAvatarClickListener(OnClickListener listener) {
     avatarImage.setOnClickListener(listener);
   }
 
-  public void clearBadgeOverlay() {
-    avatarImage.clearBadgeOverlay();
+  public void setBadge(@Nullable Badge badge) {
+    this.badge = badge;
+    if (!connectivityIndicatorVisible) {
+      seenRecentlyIndicator.setImageResource(badge == null ? 0 : badge.getDrawable());
+      seenRecentlyIndicator.setVisibility(badge == null ? View.GONE : View.VISIBLE);
+    }
   }
 
   public void setSeenRecently(boolean enabled) {
     connectivityIndicatorVisible = enabled;
     if (enabled) {
-      avatarImage.clearBadgeOverlay();
+      seenRecentlyIndicator.setImageResource(R.drawable.ic_circle_status_online);
+      seenRecentlyIndicator.setVisibility(View.VISIBLE);
+    } else {
+      setBadge(badge);
     }
-    seenRecentlyIndicator.setVisibility(enabled ? View.VISIBLE : View.GONE);
   }
 
   public void setConnectivity(int connectivity) {
     connectivityIndicatorVisible = true;
-    avatarImage.clearBadgeOverlay();
     final int id;
     String text = "";
     if (connectivity >= DcContext.DC_CONNECTIVITY_CONNECTED) {
@@ -106,5 +120,6 @@ public class AvatarView extends ConstraintLayout {
 
   public void clear(@NonNull GlideRequests glideRequests) {
     avatarImage.clear(glideRequests);
+    setBadge(null);
   }
 }
