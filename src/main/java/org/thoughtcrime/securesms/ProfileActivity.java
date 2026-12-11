@@ -26,6 +26,7 @@ import com.b44t.messenger.DcEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.providers.PersistentBlobProvider;
@@ -107,6 +108,11 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
   public boolean onCreateOptionsMenu(Menu menu) {
     if (!isSelfProfile()) {
       getMenuInflater().inflate(R.menu.profile_common, menu);
+      MenuItem giveBadge = menu.findItem(R.id.give_badge);
+      giveBadge.setVisible(
+          isContactProfile()
+              && contactId != DcContact.DC_CONTACT_ID_SELF
+              && SupporterBadgeUtil.canGiveBadge(rpc, contactId));
       boolean canReceive = true;
 
       if (chatId != 0) {
@@ -251,6 +257,9 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     int itemId = item.getItemId();
     if (itemId == android.R.id.home) {
       finish();
+      return true;
+    } else if (itemId == R.id.give_badge) {
+      SupporterBadgeUtil.onGiveBadge(this, contactId);
       return true;
     } else if (itemId == R.id.menu_mute_notifications) {
       onNotifyOnOff();

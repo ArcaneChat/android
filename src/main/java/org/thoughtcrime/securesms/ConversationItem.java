@@ -53,13 +53,14 @@ import java.util.List;
 import java.util.Set;
 import org.thoughtcrime.securesms.calls.CallCoordinator;
 import org.thoughtcrime.securesms.calls.CallUtil;
-import org.thoughtcrime.securesms.components.AvatarImageView;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.BorderlessImageView;
 import org.thoughtcrime.securesms.components.CallItemView;
 import org.thoughtcrime.securesms.components.ConversationItemFooter;
 import org.thoughtcrime.securesms.components.ConversationItemThumbnail;
 import org.thoughtcrime.securesms.components.DocumentView;
 import org.thoughtcrime.securesms.components.QuoteView;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.components.VcardView;
 import org.thoughtcrime.securesms.components.WebxdcView;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
@@ -112,7 +113,7 @@ public class ConversationItem extends BaseConversationItem {
   private ConversationItemFooter footer;
   private TextView groupSender;
   private View groupSenderHolder;
-  private AvatarImageView contactPhoto;
+  private AvatarView contactPhoto;
   protected ViewGroup contactPhotoHolder;
   private ViewGroup container;
   private Button msgActionButton;
@@ -813,6 +814,7 @@ public class ConversationItem extends BaseConversationItem {
     if (contactPhoto == null) return;
 
     if (!showSender || dcContact == null) {
+      contactPhoto.setBadge(null);
       contactPhoto.setVisibility(View.GONE);
     } else {
       contactPhoto.setAvatar(glideRequests, new Recipient(context, dcContact), true);
@@ -939,6 +941,8 @@ public class ConversationItem extends BaseConversationItem {
   }
 
   private void setGroupMessageStatus() {
+    DcContact badgeContact = null;
+    boolean isVerified = false;
     if (messageRecord.getType() == DcMsg.DC_MSG_STICKER) {
       this.groupSender.setVisibility(GONE);
       return;
@@ -957,7 +961,8 @@ public class ConversationItem extends BaseConversationItem {
       this.groupSender.setTextColor(context.getResources().getColor(R.color.unknown_sender));
     } else if (showSender && dcContact != null) {
       this.groupSender.setText(messageRecord.getSenderName(dcContact));
-      boolean isVerified = DcHelper.isVerified(getContext(), dcContact.getId());
+      badgeContact = dcContact;
+      isVerified = DcHelper.isVerified(getContext(), badgeContact.getId());
       if (isVerified) {
         rightDrawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_verified);
         if (rightDrawable != null) {
@@ -968,6 +973,9 @@ public class ConversationItem extends BaseConversationItem {
       this.groupSender.setTextColor(Util.rgbToArgbColor(dcContact.getColor()));
     }
     this.groupSender.setCompoundDrawables(null, null, rightDrawable, null);
+    if (badgeContact != null && !isVerified) {
+      SupporterBadgeUtil.setNameBadge(groupSender, badgeContact);
+    }
   }
 
   private void setAuthor(@NonNull DcMsg current, boolean showSender) {

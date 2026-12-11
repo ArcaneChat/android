@@ -1750,4 +1750,11 @@ public class Rpc {
     return transport.callForResult(new TypeReference<Boolean>(){}, "is_sending_finished");
   }
 
+  /** Issue a supporter badge credential to a contact. */
+  public Integer sendBadge(Integer accountId, Integer contactId, String badgeJson) throws RpcException {
+    return transport.callForResult(
+        new TypeReference<Integer>(){}, "send_badge", mapper.valueToTree(accountId),
+        mapper.valueToTree(contactId), mapper.valueToTree(badgeJson));
+  }
+
 }

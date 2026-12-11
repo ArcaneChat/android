@@ -16,11 +16,16 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.loader.app.LoaderManager;
+import chat.delta.rpc.Rpc;
+import chat.delta.rpc.RpcException;
+import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.target.SimpleTarget;
@@ -31,7 +36,10 @@ import java.io.IOException;
 import java.security.SecureRandom;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
+import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil.Badge;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -52,9 +60,13 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private static final int REQUEST_CODE_AVATAR = 1;
 
   private InputAwareLayout container;
-  private ImageView avatar;
+  private AvatarView avatar;
   private EditText name;
   private EditText statusView;
+  private SwitchCompat advertiseBadgeSwitch;
+  private ImageView ownBadgeLabel;
+  private LinearLayout badgeSettingsRow;
+  private Badge ownBadge;
 
   private boolean avatarChanged;
   private boolean imageLoaded;
@@ -85,6 +97,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     initializeProfileName();
     initializeProfileAvatar();
     initializeStatusText();
+    initializeBadgeAdvertisement();
 
     getOnBackPressedDispatcher()
         .addCallback(
@@ -172,7 +185,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
         .circleCrop()
         .skipMemoryCache(true)
         .diskCacheStrategy(DiskCacheStrategy.NONE)
-        .into(avatar);
+        .into(avatar.getImageView());
   }
 
   private void onFileSelected(Uri inputFile) {
@@ -216,12 +229,14 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     File avatarFile = AvatarHelper.getSelfAvatarFile(this);
     if (avatarFile.exists() && avatarFile.length() > 0) {
       imageLoaded = true;
-      GlideApp.with(this).load(avatarFile).circleCrop().into(avatar);
+      GlideApp.with(this).load(avatarFile).circleCrop().into(avatar.getImageView());
     } else {
       imageLoaded = false;
-      avatar.setImageDrawable(
-          new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
-              .asDrawable(this, getResources().getColor(R.color.grey_400)));
+      avatar
+          .getImageView()
+          .setImageDrawable(
+              new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
+                  .asDrawable(this, getResources().getColor(R.color.grey_400)));
     }
     avatar.setOnClickListener(
         view ->
@@ -236,6 +251,57 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private void initializeStatusText() {
     String status = DcHelper.get(this, DcHelper.CONFIG_SELF_STATUS);
     statusView.setText(status);
+  }
+
+  private void initializeBadgeAdvertisement() {
+    advertiseBadgeSwitch = ViewUtil.findById(this, R.id.advertise_badge_switch);
+    ownBadgeLabel = ViewUtil.findById(this, R.id.own_badge_label);
+    badgeSettingsRow = ViewUtil.findById(this, R.id.badge_settings_row);
+    refreshOwnBadgeLabel();
+    Rpc rpc = DcHelper.getRpc(this);
+    int accountId = DcHelper.getContext(this).getAccountId();
+    advertiseBadgeSwitch.setChecked(isBadgeAdvertisementEnabled(rpc, accountId));
+    advertiseBadgeSwitch.setOnCheckedChangeListener(
+        (button, advertise) -> setBadgeAdvertisement(advertise));
+  }
+
+  private void refreshOwnBadgeLabel() {
+    DcContext dcContext = DcHelper.getContext(this);
+    ownBadge =
+        SupporterBadgeUtil.badgeForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+    badgeSettingsRow.setVisibility(ownBadge == null ? View.GONE : View.VISIBLE);
+    ownBadgeLabel.setImageResource(ownBadge == null ? 0 : ownBadge.getDrawable());
+    boolean advertise =
+        isBadgeAdvertisementEnabled(DcHelper.getRpc(this), dcContext.getAccountId());
+    avatar.setBadge(advertise ? ownBadge : null);
+  }
+
+  private boolean isBadgeAdvertisementEnabled(Rpc rpc, int accountId) {
+    try {
+      String value = rpc.getConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE);
+      return value == null || !"0".equals(value);
+    } catch (RpcException e) {
+      Log.w(TAG, "Could not read supporter badge advertisement config", e);
+      return true;
+    }
+  }
+
+  private void setBadgeAdvertisement(boolean advertise) {
+    int accountId = DcHelper.getContext(this).getAccountId();
+    boolean previous = true;
+    try {
+      Rpc rpc = DcHelper.getRpc(this);
+      previous = isBadgeAdvertisementEnabled(rpc, accountId);
+      rpc.setConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE, advertise ? "1" : "0");
+      avatar.setBadge(advertise ? ownBadge : null);
+    } catch (RpcException e) {
+      Log.e(TAG, "Could not update badge advertisement preference", e);
+      advertiseBadgeSwitch.setOnCheckedChangeListener(null);
+      advertiseBadgeSwitch.setChecked(previous);
+      advertiseBadgeSwitch.setOnCheckedChangeListener(
+          (button, checked) -> setBadgeAdvertisement(checked));
+      Toast.makeText(this, R.string.error, Toast.LENGTH_LONG).show();
+    }
   }
 
   private void updateProfile() {
@@ -318,10 +384,12 @@ public class CreateProfileActivity extends BaseActionBarActivity {
           avatarBmp = null;
           imageLoaded = false;
           avatarChanged = true;
-          avatar.setImageDrawable(
-              new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
-                  .asDrawable(
-                      CreateProfileActivity.this, getResources().getColor(R.color.grey_400)));
+          avatar
+              .getImageView()
+              .setImageDrawable(
+                  new ResourceContactPhoto(R.drawable.ic_camera_alt_24)
+                      .asDrawable(
+                          CreateProfileActivity.this, getResources().getColor(R.color.grey_400)));
           break;
         case AvatarSelector.TAKE_PHOTO:
           attachmentManager.capturePhoto(CreateProfileActivity.this, REQUEST_CODE_AVATAR);

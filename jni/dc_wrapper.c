@@ -1812,6 +1812,14 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcContact_getStatus(JNIEnv *env, jobje
     return ret;
 }
 
+JNIEXPORT jstring Java_com_b44t_messenger_DcContact_getProfileBadge(JNIEnv *env, jobject obj)
+{
+    char* temp = dc_contact_get_profile_badge(get_dc_contact(env, obj));
+    jstring ret = JSTRING_NEW(temp);
+    dc_str_unref(temp);
+    return ret;
+}
+
 
 JNIEXPORT jlong Java_com_b44t_messenger_DcContact_getLastSeen(JNIEnv *env, jobject obj)
 {

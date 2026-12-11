@@ -47,6 +47,7 @@ import java.util.Set;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.DeliveryStatusView;
 import org.thoughtcrime.securesms.components.FromTextView;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.GeneratedContactPhoto;
 import org.thoughtcrime.securesms.database.model.ThreadRecord;
@@ -168,6 +169,8 @@ public class ConversationListItem extends RelativeLayout
       }
     }
     setMutedState(thread.isMuted(), isVerified);
+    DcContact recipientContact = recipient.getDcContact();
+    if (!isVerified) SupporterBadgeUtil.setNameBadge(fromView, recipientContact);
   }
 
   public void bind(
@@ -189,6 +192,7 @@ public class ConversationListItem extends RelativeLayout
 
     setBatchState(false);
     avatar.setAvatar(glideRequests, recipient, false);
+    setNameBadge(contact);
   }
 
   public void bind(
@@ -221,6 +225,7 @@ public class ConversationListItem extends RelativeLayout
 
     setBatchState(false);
     avatar.setAvatar(glideRequests, recipient, false);
+    setNameBadge(sender);
   }
 
   public void bind(@NonNull QrInviteData inviteData, @NonNull GlideRequests glideRequests) {
@@ -353,6 +358,12 @@ public class ConversationListItem extends RelativeLayout
     try (TypedArray ta = getContext().obtainStyledAttributes(new int[] {bg})) {
       ViewUtil.setBackground(this, ta.getDrawable(0));
     }
+  }
+
+  private void setNameBadge(@NonNull DcContact contact) {
+    boolean verified = DcHelper.isVerified(getContext(), contact.getId());
+    setMutedState(false, verified);
+    if (!verified) SupporterBadgeUtil.setNameBadge(fromView, contact);
   }
 
   private void setMutedState(boolean muted) {

@@ -4,13 +4,16 @@ import android.content.Context;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
+import com.b44t.messenger.DcContact;
+import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.components.AvatarView;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.MyProfileContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -19,7 +22,7 @@ import org.thoughtcrime.securesms.util.Prefs;
 
 public class ProfilePreference extends Preference {
 
-  private ImageView avatarView;
+  private AvatarView avatarView;
   private TextView profileNameView;
   private TextView profileStatusView;
   private TextView teamBadgeView;
@@ -51,7 +54,7 @@ public class ProfilePreference extends Preference {
   @Override
   public void onBindViewHolder(@NonNull PreferenceViewHolder viewHolder) {
     super.onBindViewHolder(viewHolder);
-    avatarView = (ImageView) viewHolder.findViewById(R.id.avatar);
+    avatarView = (AvatarView) viewHolder.findViewById(R.id.avatar);
     profileNameView = (TextView) viewHolder.findViewById(R.id.profile_name);
     profileStatusView = (TextView) viewHolder.findViewById(R.id.profile_status);
     teamBadgeView = (TextView) viewHolder.findViewById(R.id.team_badge);
@@ -62,7 +65,12 @@ public class ProfilePreference extends Preference {
   public void refresh() {
     if (profileNameView == null) return;
 
-    final String address = "acc-" + DcHelper.getContext(getContext()).getAccountId();
+    DcContext dcContext = DcHelper.getContext(getContext());
+    int accountId = dcContext.getAccountId();
+    DcContact self = dcContext.getContact(DcContact.DC_CONTACT_ID_SELF);
+    avatarView.setBadge(SupporterBadgeUtil.visibleBadge(dcContext, self));
+    SupporterBadgeUtil.setNameBadge(profileNameView, self);
+    final String address = "acc-" + accountId;
     final MyProfileContactPhoto profileImage =
         new MyProfileContactPhoto(address, String.valueOf(Prefs.getProfileAvatarId(getContext())));
 
@@ -73,7 +81,7 @@ public class ProfilePreference extends Preference {
                 .asDrawable(getContext(), getContext().getResources().getColor(R.color.grey_400)))
         .circleCrop()
         .diskCacheStrategy(DiskCacheStrategy.NONE)
-        .into(avatarView);
+        .into(avatarView.getImageView());
 
     final String profileName = DcHelper.get(getContext(), DcHelper.CONFIG_DISPLAY_NAME);
     if (!TextUtils.isEmpty(profileName)) {

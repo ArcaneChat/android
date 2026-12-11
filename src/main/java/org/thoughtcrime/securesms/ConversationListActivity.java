@@ -66,6 +66,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.SearchToolbar;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.connect.DirectShareUtil;
@@ -368,6 +369,7 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
 
   public void refreshTitle() {
     if (isRelayingMessageContent(this)) {
+      SupporterBadgeUtil.setNameBadge(title, null);
       if (isForwarding(this)) {
         title.setText(R.string.forward_to);
       } else {
@@ -383,9 +385,12 @@ public class ConversationListActivity extends PassphraseRequiredActionBarActivit
       String name = DcHelper.get(this, DcHelper.CONFIG_DISPLAY_NAME);
       if (name.isEmpty()) name = getString(R.string.unnamed);
       title.setText(name);
+      DcContext dcContext = DcHelper.getContext(this);
+      SupporterBadgeUtil.setNameBadge(
+          title, dcContext, dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
       // refreshTitle is called by ConversationListFragment when connectivity changes so update
       // connectivity dot here
-      selfAvatar.setConnectivity(DcHelper.getContext(this).getConnectivity());
+      selfAvatar.setConnectivity(dcContext.getConnectivity());
       getSupportActionBar().setDisplayHomeAsUpEnabled(false);
     }
   }

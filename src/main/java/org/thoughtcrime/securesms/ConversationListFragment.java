@@ -411,6 +411,10 @@ public class ConversationListFragment extends BaseConversationListFragment
       }
 
     } else {
+      if (event.getId() == DcContext.DC_EVENT_CONTACTS_CHANGED
+          && activity instanceof ConversationListActivity) {
+        ((ConversationListActivity) activity).refreshTitle();
+      }
       loadChatlistAsync();
     }
   }

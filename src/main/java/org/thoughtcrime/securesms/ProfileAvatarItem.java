@@ -125,7 +125,6 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       Util.runOnMain(
           () -> {
             avatarView.setAvatar(glideRequests, recipient, false);
-            DcContact contact = recipient.getDcContact();
             nameView.setText(recipient.toShortString());
           });
     }
