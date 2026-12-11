@@ -37,6 +37,7 @@
                 android:textSize="20sp"
                 android:singleLine="true"
                 android:ellipsize="end"
+		android:drawablePadding="5dp"
                 app:layout_constrainedWidth="true"
                 app:layout_constraintHorizontal_bias="0.0"
                 app:layout_constraintHorizontal_chainStyle="packed"

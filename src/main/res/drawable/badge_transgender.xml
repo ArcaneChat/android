@@ -26,10 +26,5 @@
             android:fillColor="#5BCEFA"
             android:pathData="M0,34 H48 V43 H0 Z" />
     </group>
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.5"
-        android:pathData="M24,6 L39,14.7 L39,32.7 L24,41.4 L9,32.7 L9,14.7 Z" />
     </group>
 </vector>

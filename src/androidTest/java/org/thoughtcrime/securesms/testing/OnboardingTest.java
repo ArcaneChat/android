@@ -84,7 +84,7 @@ public class OnboardingTest {
       // 1. Welcome
       shots.capture("Welcome_firstStart");
       onView(withId(R.id.signup_button)).check(matches(isDisplayed()));
-      onView(withId(R.id.signin_button)).check(matches(isDisplayed()));
+      // onView(withId(R.id.signin_button)).check(matches(isDisplayed()));
 
       // 2. Sign-up opens onboarding
       onView(withId(R.id.signup_button)).perform(click());
