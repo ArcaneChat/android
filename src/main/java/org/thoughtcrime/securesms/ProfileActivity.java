@@ -9,11 +9,11 @@ import android.provider.Settings;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.Gravity;
-import android.view.ViewGroup;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -119,9 +119,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       getMenuInflater().inflate(R.menu.profile_common, menu);
       MenuItem giveBadge = menu.findItem(R.id.give_badge);
       giveBadge.setVisible(
-          isContactProfile()
-              && contactId != DcContact.DC_CONTACT_ID_SELF
-              && canGiveBadge());
+          isContactProfile() && contactId != DcContact.DC_CONTACT_ID_SELF && canGiveBadge());
       boolean canReceive = true;
 
       if (chatId != 0) {
@@ -451,34 +449,36 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
         .setTitle(R.string.badge_give_title)
         .setView(form)
         .setNegativeButton(android.R.string.cancel, null)
-        .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-          String tier = tierSelector.getSelectedItem().toString();
-          try {
-            int durationDays = Integer.parseInt(durationInput.getText().toString().trim());
-            if (tier.isEmpty() || durationDays < 1 || durationDays > 36500) {
-              Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-              return;
-            }
-            Rpc badgeRpc = DcHelper.getRpc(this);
-            int accountId = badgeRpc.getSelectedAccountId();
-            String recipientFingerprint = badgeRpc.getContactFingerprint(accountId, contactId);
-            if (TextUtils.isEmpty(recipientFingerprint)) {
-              Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-              return;
-            }
-            long expiresAt = System.currentTimeMillis() / 1000L + durationDays * 86400L;
-            JSONObject payload = new JSONObject();
-            payload.put("id", recipientFingerprint);
-            payload.put("tier", tier);
-            payload.put("expires_at", expiresAt);
-            badgeRpc.sendBadge(accountId, contactId, payload.toString());
-            SupporterBadgeCache.invalidate(this, accountId, contactId);
-            Toast.makeText(this, R.string.badge_give_sent, Toast.LENGTH_LONG).show();
-          } catch (Exception e) {
-            Log.e(TAG, "Could not issue supporter badge", e);
-            Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-          }
-        })
+        .setPositiveButton(
+            android.R.string.ok,
+            (dialog, which) -> {
+              String tier = tierSelector.getSelectedItem().toString();
+              try {
+                int durationDays = Integer.parseInt(durationInput.getText().toString().trim());
+                if (tier.isEmpty() || durationDays < 1 || durationDays > 36500) {
+                  Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+                  return;
+                }
+                Rpc badgeRpc = DcHelper.getRpc(this);
+                int accountId = badgeRpc.getSelectedAccountId();
+                String recipientFingerprint = badgeRpc.getContactFingerprint(accountId, contactId);
+                if (TextUtils.isEmpty(recipientFingerprint)) {
+                  Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+                  return;
+                }
+                long expiresAt = System.currentTimeMillis() / 1000L + durationDays * 86400L;
+                JSONObject payload = new JSONObject();
+                payload.put("id", recipientFingerprint);
+                payload.put("tier", tier);
+                payload.put("expires_at", expiresAt);
+                badgeRpc.sendBadge(accountId, contactId, payload.toString());
+                SupporterBadgeCache.invalidate(this, accountId, contactId);
+                Toast.makeText(this, R.string.badge_give_sent, Toast.LENGTH_LONG).show();
+              } catch (Exception e) {
+                Log.e(TAG, "Could not issue supporter badge", e);
+                Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+              }
+            })
         .show();
   }
 

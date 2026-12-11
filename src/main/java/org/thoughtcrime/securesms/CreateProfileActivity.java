@@ -25,8 +25,8 @@ import androidx.appcompat.widget.SwitchCompat;
 import androidx.loader.app.LoaderManager;
 import chat.delta.rpc.Rpc;
 import chat.delta.rpc.RpcException;
-import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcContact;
+import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -34,6 +34,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.io.File;
 import java.io.IOException;
 import java.security.SecureRandom;
+import org.json.JSONObject;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
@@ -48,7 +49,6 @@ import org.thoughtcrime.securesms.profiles.AvatarHelper;
 import org.thoughtcrime.securesms.scribbles.ScribbleActivity;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.ScreenLockUtil;
-import org.json.JSONObject;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
 @SuppressLint("StaticFieldLeak")
@@ -263,6 +263,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     advertiseBadgeSwitch.setOnCheckedChangeListener(
         (button, advertise) -> setBadgeAdvertisement(advertise));
   }
+
   private void refreshOwnBadgeLabel() {
     try {
       Rpc rpc = DcHelper.getRpc(this);
@@ -325,12 +326,8 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     try {
       Rpc rpc = DcHelper.getRpc(this);
       previous = isBadgeAdvertisementEnabled(rpc, accountId);
-      rpc.setConfig(
-          accountId,
-          DcHelper.CONFIG_ADVERTISE_BADGE,
-          advertise ? "1" : "0");
-      ownBadgeIcon.setVisibility(
-          advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
+      rpc.setConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE, advertise ? "1" : "0");
+      ownBadgeIcon.setVisibility(advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
       SupporterBadgeCache.invalidate(this, accountId, DcContact.DC_CONTACT_ID_SELF);
     } catch (RpcException e) {
       Log.e(TAG, "Could not update badge advertisement preference", e);

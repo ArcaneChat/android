@@ -106,11 +106,7 @@ public class ConversationTitleView extends RelativeLayout {
         && !dcChat.isSelfTalk()
         && !dcChat.isDeviceTalk()) {
       SupporterBadgeCache.requestNameBadge(
-          context,
-          dcContext.getAccountId(),
-          chatContacts[0],
-          title,
-          verifiedAccount);
+          context, dcContext.getAccountId(), chatContacts[0], title, verifiedAccount);
     }
     if (!TextUtils.isEmpty(subtitleStr)) {
       subtitle.setText(subtitleStr);

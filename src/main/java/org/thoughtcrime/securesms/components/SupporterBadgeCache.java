@@ -13,17 +13,17 @@ import chat.delta.rpc.types.Contact;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import com.b44t.messenger.DcEvent;
-import org.thoughtcrime.securesms.connect.DcHelper;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import org.json.JSONObject;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
+import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.util.Util;
 
 /** Loads supporter badge tiers once per contact and updates visible avatar and name views. */
@@ -372,7 +372,8 @@ public final class SupporterBadgeCache {
 
   private static void applyNameBadge(TextView view, @Nullable String tier) {
     int drawableId = drawableForTier(tier);
-    Drawable badge = drawableId == 0 ? null : ContextCompat.getDrawable(view.getContext(), drawableId);
+    Drawable badge =
+        drawableId == 0 ? null : ContextCompat.getDrawable(view.getContext(), drawableId);
     if (badge != null) {
       int iconSize = (int) view.getTextSize();
       badge.setBounds(0, 0, iconSize, iconSize);
