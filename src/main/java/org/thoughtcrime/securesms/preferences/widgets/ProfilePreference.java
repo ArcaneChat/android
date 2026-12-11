@@ -69,11 +69,11 @@ public class ProfilePreference extends Preference {
 
     DcContext dcContext = DcHelper.getContext(getContext());
     int accountId = dcContext.getAccountId();
-    int badge =
-        SupporterBadgeUtil.visibleDrawable(
-            dcContext, dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+    DcContact self = dcContext.getContact(DcContact.DC_CONTACT_ID_SELF);
+    int badge = SupporterBadgeUtil.visibleDrawable(dcContext, self);
     badgeOverlayView.setImageResource(badge);
     badgeOverlayView.setVisibility(badge == 0 ? View.GONE : View.VISIBLE);
+    SupporterBadgeUtil.setNameBadge(profileNameView, self);
     final String address = "acc-" + accountId;
     final MyProfileContactPhoto profileImage =
         new MyProfileContactPhoto(address, String.valueOf(Prefs.getProfileAvatarId(getContext())));
