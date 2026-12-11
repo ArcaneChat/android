@@ -14,6 +14,7 @@ import chat.delta.rpc.types.Contact;
 import com.b44t.messenger.DcContact;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import org.json.JSONObject;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
@@ -27,15 +28,12 @@ public final class SupporterBadgeCache {
   private SupporterBadgeCache() {}
 
   public static void request(Context context, int accountId, int contactId, ImageView view) {
-    final Object binding = new Object();
-    view.setTag(R.id.supporter_badge_binding, binding);
-    applyImageBadge(view, accountId, contactId, null);
-
-    load(context, accountId, contactId, badge -> {
-      if (view.getTag(R.id.supporter_badge_binding) != binding) return;
-      applyImageBadge(view, accountId, contactId, badge);
-      scheduleImageExpiry(view, accountId, contactId, binding, badge);
-    });
+    bind(
+        context,
+        accountId,
+        contactId,
+        view,
+        badge -> applyImageBadge(view, accountId, contactId, badge));
   }
 
   public static void requestNameBadge(
@@ -43,15 +41,7 @@ public final class SupporterBadgeCache {
     forgetNameBadge(nameView);
     if (verifiedAccount || contactId < 0) return;
 
-    final Object binding = new Object();
-    nameView.setTag(R.id.supporter_badge_binding, binding);
-    applyNameBadge(nameView, null);
-
-    load(context, accountId, contactId, badge -> {
-      if (nameView.getTag(R.id.supporter_badge_binding) != binding) return;
-      applyNameBadge(nameView, badge);
-      scheduleNameExpiry(nameView, binding, badge);
-    });
+    bind(context, accountId, contactId, nameView, badge -> applyNameBadge(nameView, badge));
   }
 
   /** Invalidates a contact's parsed badge after its profile JSON or visibility changes. */
@@ -60,13 +50,41 @@ public final class SupporterBadgeCache {
   }
 
   /** Clears the view binding so a late response cannot update a recycled avatar. */
-  static void unregister(int accountId, int contactId, ImageView view) {
+  static void unregister(ImageView view) {
     view.setTag(R.id.supporter_badge_binding, null);
   }
 
   /** Clears the view binding so a late response cannot update a recycled name row. */
   public static void forgetNameBadge(TextView nameView) {
     nameView.setTag(R.id.supporter_badge_binding, null);
+  }
+
+  private static void bind(
+      Context context, int accountId, int contactId, View view, Consumer<Badge> applyBadge) {
+    Object binding = new Object();
+    view.setTag(R.id.supporter_badge_binding, binding);
+    applyBadge.accept(null);
+
+    load(
+        context,
+        accountId,
+        contactId,
+        badge -> {
+          if (view.getTag(R.id.supporter_badge_binding) != binding) return;
+          applyBadge.accept(badge);
+          if (badge == null) return;
+
+          Runnable expire =
+              () -> {
+                if (view.getTag(R.id.supporter_badge_binding) == binding) {
+                  applyBadge.accept(null);
+                  CACHE.remove(key(accountId, contactId), badge);
+                }
+              };
+          long delay = badge.expiresAtMillis() - System.currentTimeMillis();
+          if (delay <= 0) expire.run();
+          else view.postDelayed(expire, delay);
+        });
   }
 
   private static void load(Context context, int accountId, int contactId, BadgeCallback callback) {
@@ -107,12 +125,11 @@ public final class SupporterBadgeCache {
 
   private static void applyImageBadge(
       ImageView view, int accountId, int contactId, @Nullable Badge badge) {
+    int drawableId = drawableForTier(badge == null ? null : badge.tier);
     if (view instanceof AvatarImageView) {
-      ((AvatarImageView) view)
-          .setBadgeTierForContact(accountId, contactId, badge == null ? null : badge.tier);
+      ((AvatarImageView) view).setBadgeDrawableForContact(accountId, contactId, drawableId);
       return;
     }
-    int drawableId = drawableForTier(badge == null ? null : badge.tier);
     if (drawableId == 0) {
       view.setImageDrawable(null);
       view.setVisibility(View.GONE);
@@ -134,40 +151,7 @@ public final class SupporterBadgeCache {
     view.setCompoundDrawables(existing[0], existing[1], drawable, existing[3]);
   }
 
-  private static void scheduleImageExpiry(
-      ImageView view, int accountId, int contactId, Object binding, @Nullable Badge badge) {
-    if (badge == null) return;
-    long delay = badge.expiresAtMillis() - System.currentTimeMillis();
-    if (delay <= 0) {
-      applyImageBadge(view, accountId, contactId, null);
-      CACHE.remove(key(accountId, contactId), badge);
-      return;
-    }
-    view.postDelayed(
-        () -> {
-          if (view.getTag(R.id.supporter_badge_binding) == binding) {
-            applyImageBadge(view, accountId, contactId, null);
-            CACHE.remove(key(accountId, contactId), badge);
-          }
-        },
-        delay);
-  }
-
-  private static void scheduleNameExpiry(TextView view, Object binding, @Nullable Badge badge) {
-    if (badge == null) return;
-    long delay = badge.expiresAtMillis() - System.currentTimeMillis();
-    if (delay <= 0) {
-      applyNameBadge(view, null);
-      return;
-    }
-    view.postDelayed(
-        () -> {
-          if (view.getTag(R.id.supporter_badge_binding) == binding) applyNameBadge(view, null);
-        },
-        delay);
-  }
-
-  private static int drawableForTier(@Nullable String tier) {
+  public static int drawableForTier(@Nullable String tier) {
     if ("bronze".equals(tier)) return R.drawable.badge_bronze;
     if ("silver".equals(tier)) return R.drawable.badge_silver;
     if ("gold".equals(tier)) return R.drawable.badge_gold;

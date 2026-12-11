@@ -82,27 +82,9 @@ public class AvatarImageView extends AppCompatImageView {
     clearSupporterBadge();
   }
 
-  void setBadgeTierForContact(int accountId, int contactId, @Nullable String tier) {
+  void setBadgeDrawableForContact(int accountId, int contactId, int drawableId) {
     if (badgeAccountId != accountId || badgeContactId != contactId) {
       return;
-    }
-    int drawableId = 0;
-    if ("bronze".equals(tier)) {
-      drawableId = R.drawable.badge_bronze;
-    } else if ("silver".equals(tier)) {
-      drawableId = R.drawable.badge_silver;
-    } else if ("gold".equals(tier)) {
-      drawableId = R.drawable.badge_gold;
-    } else if ("purple".equals(tier)) {
-      drawableId = R.drawable.badge_purple;
-    } else if ("rainbow".equals(tier)) {
-      drawableId = R.drawable.badge_rainbow;
-    } else if ("black".equals(tier)) {
-      drawableId = R.drawable.badge_black;
-    } else if ("green".equals(tier)) {
-      drawableId = R.drawable.badge_green;
-    } else if ("transgender".equals(tier)) {
-      drawableId = R.drawable.badge_transgender;
     }
     supporterBadgeDrawable = drawableId == 0 ? null : getContext().getDrawable(drawableId);
     invalidate();
@@ -117,7 +99,7 @@ public class AvatarImageView extends AppCompatImageView {
   }
 
   private void clearSupporterBadge() {
-    SupporterBadgeCache.unregister(badgeAccountId, badgeContactId, this);
+    SupporterBadgeCache.unregister(this);
     badgeAccountId = -1;
     badgeContactId = -1;
     supporterBadgeDrawable = null;

@@ -315,18 +315,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     }
   }
 
-  private int badgeDrawableForTier(String tier) {
-    if ("bronze".equals(tier)) return R.drawable.badge_bronze;
-    if ("silver".equals(tier)) return R.drawable.badge_silver;
-    if ("gold".equals(tier)) return R.drawable.badge_gold;
-    if ("purple".equals(tier)) return R.drawable.badge_purple;
-    if ("rainbow".equals(tier)) return R.drawable.badge_rainbow;
-    if ("transgender".equals(tier)) return R.drawable.badge_transgender;
-    if ("black".equals(tier)) return R.drawable.badge_black;
-    if ("green".equals(tier)) return R.drawable.badge_green;
-    return 0;
-  }
-
   private View createBadgeTierRow(String tier, boolean dropdown) {
     LinearLayout row = new LinearLayout(this);
     row.setOrientation(LinearLayout.HORIZONTAL);
@@ -338,7 +326,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
 
     int iconSize = Math.round((dropdown ? 32 : 28) * getResources().getDisplayMetrics().density);
     ImageView icon = new ImageView(this);
-    icon.setImageResource(badgeDrawableForTier(tier));
+    icon.setImageResource(SupporterBadgeCache.drawableForTier(tier));
     icon.setContentDescription(tier);
     row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
 

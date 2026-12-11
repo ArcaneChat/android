@@ -278,7 +278,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
       JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
       String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
       long expiresAt = payload.optLong("expires_at", 0);
-      ownBadgeDrawableId = badgeDrawableForTier(tier);
+      ownBadgeDrawableId = SupporterBadgeCache.drawableForTier(tier);
       if (ownBadgeDrawableId == 0 || expiresAt <= System.currentTimeMillis() / 1000L) {
         ownBadgeDrawableId = 0;
         badgeSettingsRow.setVisibility(View.GONE);
@@ -296,18 +296,6 @@ public class CreateProfileActivity extends BaseActionBarActivity {
       badgeSettingsRow.setVisibility(View.GONE);
       ownBadgeIcon.setVisibility(View.GONE);
     }
-  }
-
-  private int badgeDrawableForTier(String tier) {
-    if ("bronze".equals(tier)) return R.drawable.badge_bronze;
-    if ("silver".equals(tier)) return R.drawable.badge_silver;
-    if ("gold".equals(tier)) return R.drawable.badge_gold;
-    if ("purple".equals(tier)) return R.drawable.badge_purple;
-    if ("rainbow".equals(tier)) return R.drawable.badge_rainbow;
-    if ("black".equals(tier)) return R.drawable.badge_black;
-    if ("green".equals(tier)) return R.drawable.badge_green;
-    if ("transgender".equals(tier)) return R.drawable.badge_transgender;
-    return 0;
   }
 
   private boolean isBadgeAdvertisementEnabled(Rpc rpc, int accountId) {
