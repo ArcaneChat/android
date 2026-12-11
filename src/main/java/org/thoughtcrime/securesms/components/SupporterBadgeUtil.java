@@ -95,7 +95,8 @@ public final class SupporterBadgeUtil {
         badge == null ? null : ContextCompat.getDrawable(view.getContext(), badge.getDrawable());
     if (drawable != null) {
       int size = Math.max(1, (int) view.getTextSize());
-      drawable.setBounds(0, 0, size, size);
+      int width = Math.max(1, size * drawable.getIntrinsicWidth() / drawable.getIntrinsicHeight());
+      drawable.setBounds(0, 0, width, size);
     }
     Drawable[] existing = view.getCompoundDrawables();
     view.setCompoundDrawables(existing[0], existing[1], drawable, existing[3]);
