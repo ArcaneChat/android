@@ -2,6 +2,8 @@
 package chat.delta.rpc.types;
 
 public class Contact {
+  /** Issuer-verified badge credential shared through the contact profile. */
+  public String badge;
   public String address;
   public String authName;
   public String color;

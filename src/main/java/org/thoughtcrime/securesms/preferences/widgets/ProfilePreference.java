@@ -9,8 +9,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
+import com.b44t.messenger.DcContact;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.R;
+import org.thoughtcrime.securesms.components.SupporterBadgeCache;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.MyProfileContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -20,6 +22,7 @@ import org.thoughtcrime.securesms.util.Prefs;
 public class ProfilePreference extends Preference {
 
   private ImageView avatarView;
+  private ImageView badgeOverlayView;
   private TextView profileNameView;
   private TextView profileStatusView;
   private TextView teamBadgeView;
@@ -52,6 +55,7 @@ public class ProfilePreference extends Preference {
   public void onBindViewHolder(@NonNull PreferenceViewHolder viewHolder) {
     super.onBindViewHolder(viewHolder);
     avatarView = (ImageView) viewHolder.findViewById(R.id.avatar);
+    badgeOverlayView = (ImageView) viewHolder.findViewById(R.id.profile_badge_overlay);
     profileNameView = (TextView) viewHolder.findViewById(R.id.profile_name);
     profileStatusView = (TextView) viewHolder.findViewById(R.id.profile_status);
     teamBadgeView = (TextView) viewHolder.findViewById(R.id.team_badge);
@@ -62,7 +66,10 @@ public class ProfilePreference extends Preference {
   public void refresh() {
     if (profileNameView == null) return;
 
-    final String address = "acc-" + DcHelper.getContext(getContext()).getAccountId();
+    int accountId = DcHelper.getContext(getContext()).getAccountId();
+    SupporterBadgeCache.request(
+        getContext(), accountId, DcContact.DC_CONTACT_ID_SELF, badgeOverlayView);
+    final String address = "acc-" + accountId;
     final MyProfileContactPhoto profileImage =
         new MyProfileContactPhoto(address, String.valueOf(Prefs.getProfileAvatarId(getContext())));
 

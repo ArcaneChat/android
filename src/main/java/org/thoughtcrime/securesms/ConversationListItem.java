@@ -45,6 +45,7 @@ import com.b44t.messenger.DcMsg;
 import java.util.Collections;
 import java.util.Set;
 import org.thoughtcrime.securesms.components.AvatarView;
+import org.thoughtcrime.securesms.components.SupporterBadgeCache;
 import org.thoughtcrime.securesms.components.DeliveryStatusView;
 import org.thoughtcrime.securesms.components.FromTextView;
 import org.thoughtcrime.securesms.connect.DcHelper;
@@ -158,6 +159,9 @@ public class ConversationListItem extends RelativeLayout
     this.avatar.setAvatar(glideRequests, recipient, false);
 
     DcChat dcChat = DcHelper.getContext(getContext()).getChat((int) chatId);
+    if (dcChat.isSelfTalk()) {
+      avatar.clearBadgeOverlay();
+    }
     boolean isVerified = dcChat.isDeviceTalk() || dcChat.isSelfTalk();
     if (!isVerified) {
       if (dcChat.isInBroadcast() || !dcChat.isMultiUser()) {
@@ -168,6 +172,17 @@ public class ConversationListItem extends RelativeLayout
       }
     }
     setMutedState(thread.isMuted(), isVerified);
+    DcContact recipientContact = recipient.getDcContact();
+    if (recipientContact != null) {
+      SupporterBadgeCache.requestNameBadge(
+          getContext(),
+          DcHelper.getContext(getContext()).getAccountId(),
+          recipientContact.getId(),
+          fromView,
+          isVerified);
+    } else {
+      SupporterBadgeCache.forgetNameBadge(fromView);
+    }
   }
 
   public void bind(
@@ -189,6 +204,7 @@ public class ConversationListItem extends RelativeLayout
 
     setBatchState(false);
     avatar.setAvatar(glideRequests, recipient, false);
+    setNameBadge(contact);
   }
 
   public void bind(
@@ -221,6 +237,7 @@ public class ConversationListItem extends RelativeLayout
 
     setBatchState(false);
     avatar.setAvatar(glideRequests, recipient, false);
+    setNameBadge(sender);
   }
 
   public void bind(@NonNull QrInviteData inviteData, @NonNull GlideRequests glideRequests) {
@@ -256,7 +273,9 @@ public class ConversationListItem extends RelativeLayout
   }
 
   @Override
-  public void unbind() {}
+  public void unbind() {
+    SupporterBadgeCache.forgetNameBadge(fromView);
+  }
 
   private void setBatchState(boolean batch) {
     setSelected(batch && selectedThreads.contains(chatId));
@@ -353,6 +372,17 @@ public class ConversationListItem extends RelativeLayout
     try (TypedArray ta = getContext().obtainStyledAttributes(new int[] {bg})) {
       ViewUtil.setBackground(this, ta.getDrawable(0));
     }
+  }
+
+  private void setNameBadge(@NonNull DcContact contact) {
+    boolean verified = DcHelper.isVerified(getContext(), contact.getId());
+    setMutedState(false, verified);
+    SupporterBadgeCache.requestNameBadge(
+        getContext(),
+        DcHelper.getContext(getContext()).getAccountId(),
+        contact.getId(),
+        fromView,
+        verified);
   }
 
   private void setMutedState(boolean muted) {

@@ -170,6 +170,10 @@ public class Recipient {
     return dcChat != null && dcChat.isMultiUser();
   }
 
+  public boolean isSelfTalkRecipient() {
+    return dcChat != null && dcChat.isSelfTalk();
+  }
+
   public synchronized void addListener(RecipientModifiedListener listener) {
     listeners.add(listener);
   }

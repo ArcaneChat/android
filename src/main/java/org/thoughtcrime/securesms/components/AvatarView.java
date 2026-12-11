@@ -20,6 +20,7 @@ public class AvatarView extends ConstraintLayout {
 
   private AvatarImageView avatarImage;
   private ImageView seenRecentlyIndicator;
+  private boolean connectivityIndicatorVisible;
 
   public AvatarView(Context context) {
     super(context);
@@ -48,6 +49,13 @@ public class AvatarView extends ConstraintLayout {
       @Nullable Recipient recipient,
       boolean quickContactEnabled) {
     avatarImage.setAvatar(requestManager, recipient, quickContactEnabled);
+    if (connectivityIndicatorVisible) {
+      avatarImage.clearBadgeOverlay();
+    }
+  }
+
+  public void setBadgeAccountOverride(int accountId) {
+    avatarImage.setBadgeAccountIdOverride(accountId);
   }
 
   public void setImageDrawable(@Nullable Drawable drawable) {
@@ -58,11 +66,21 @@ public class AvatarView extends ConstraintLayout {
     avatarImage.setOnClickListener(listener);
   }
 
+  public void clearBadgeOverlay() {
+    avatarImage.clearBadgeOverlay();
+  }
+
   public void setSeenRecently(boolean enabled) {
+    connectivityIndicatorVisible = enabled;
+    if (enabled) {
+      avatarImage.clearBadgeOverlay();
+    }
     seenRecentlyIndicator.setVisibility(enabled ? View.VISIBLE : View.GONE);
   }
 
   public void setConnectivity(int connectivity) {
+    connectivityIndicatorVisible = true;
+    avatarImage.clearBadgeOverlay();
     final int id;
     String text = "";
     if (connectivity >= DcContext.DC_CONNECTIVITY_CONNECTED) {

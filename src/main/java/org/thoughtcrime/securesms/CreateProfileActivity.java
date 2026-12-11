@@ -16,12 +16,17 @@ import android.view.MenuItem;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.loader.app.LoaderManager;
+import chat.delta.rpc.Rpc;
+import chat.delta.rpc.RpcException;
 import com.b44t.messenger.DcContext;
+import com.b44t.messenger.DcContact;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.target.SimpleTarget;
 import com.bumptech.glide.request.transition.Transition;
@@ -32,6 +37,7 @@ import java.security.SecureRandom;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
+import org.thoughtcrime.securesms.components.SupporterBadgeCache;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -42,6 +48,7 @@ import org.thoughtcrime.securesms.profiles.AvatarHelper;
 import org.thoughtcrime.securesms.scribbles.ScribbleActivity;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.ScreenLockUtil;
+import org.json.JSONObject;
 import org.thoughtcrime.securesms.util.ViewUtil;
 
 @SuppressLint("StaticFieldLeak")
@@ -55,6 +62,11 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private ImageView avatar;
   private EditText name;
   private EditText statusView;
+  private SwitchCompat advertiseBadgeSwitch;
+  private ImageView ownBadgeLabel;
+  private ImageView ownBadgeIcon;
+  private LinearLayout badgeSettingsRow;
+  private int ownBadgeDrawableId;
 
   private boolean avatarChanged;
   private boolean imageLoaded;
@@ -85,6 +97,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
     initializeProfileName();
     initializeProfileAvatar();
     initializeStatusText();
+    initializeBadgeAdvertisement();
 
     getOnBackPressedDispatcher()
         .addCallback(
@@ -186,6 +199,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private void initializeResources() {
     TextView loginSuccessText = ViewUtil.findById(this, R.id.login_success_text);
     this.avatar = ViewUtil.findById(this, R.id.avatar);
+    this.ownBadgeIcon = ViewUtil.findById(this, R.id.own_badge_icon);
     this.name = ViewUtil.findById(this, R.id.name_text);
     this.container = ViewUtil.findById(this, R.id.container);
     this.statusView = ViewUtil.findById(this, R.id.status_text);
@@ -236,6 +250,96 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private void initializeStatusText() {
     String status = DcHelper.get(this, DcHelper.CONFIG_SELF_STATUS);
     statusView.setText(status);
+  }
+
+  private void initializeBadgeAdvertisement() {
+    advertiseBadgeSwitch = ViewUtil.findById(this, R.id.advertise_badge_switch);
+    ownBadgeLabel = ViewUtil.findById(this, R.id.own_badge_label);
+    badgeSettingsRow = ViewUtil.findById(this, R.id.badge_settings_row);
+    refreshOwnBadgeLabel();
+    Rpc rpc = DcHelper.getRpc(this);
+    int accountId = DcHelper.getContext(this).getAccountId();
+    advertiseBadgeSwitch.setChecked(isBadgeAdvertisementEnabled(rpc, accountId));
+    advertiseBadgeSwitch.setOnCheckedChangeListener(
+        (button, advertise) -> setBadgeAdvertisement(advertise));
+  }
+  private void refreshOwnBadgeLabel() {
+    try {
+      Rpc rpc = DcHelper.getRpc(this);
+      int accountId = rpc.getSelectedAccountId();
+      String envelopeJson = rpc.getContact(accountId, DcContact.DC_CONTACT_ID_SELF).badge;
+      if (TextUtils.isEmpty(envelopeJson)) {
+        badgeSettingsRow.setVisibility(View.GONE);
+        ownBadgeIcon.setVisibility(View.GONE);
+        return;
+      }
+      JSONObject envelope = new JSONObject(envelopeJson);
+      JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
+      String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
+      long expiresAt = payload.optLong("expires_at", 0);
+      ownBadgeDrawableId = badgeDrawableForTier(tier);
+      if (ownBadgeDrawableId == 0 || expiresAt <= System.currentTimeMillis() / 1000L) {
+        ownBadgeDrawableId = 0;
+        badgeSettingsRow.setVisibility(View.GONE);
+        ownBadgeIcon.setVisibility(View.GONE);
+        return;
+      }
+      ownBadgeLabel.setImageResource(ownBadgeDrawableId);
+      badgeSettingsRow.setVisibility(View.VISIBLE);
+      ownBadgeIcon.setImageResource(ownBadgeDrawableId);
+      boolean advertise = isBadgeAdvertisementEnabled(rpc, accountId);
+      ownBadgeIcon.setVisibility(advertise ? View.VISIBLE : View.GONE);
+    } catch (Exception e) {
+      Log.w(TAG, "Could not read the account's supporter badge", e);
+      ownBadgeDrawableId = 0;
+      badgeSettingsRow.setVisibility(View.GONE);
+      ownBadgeIcon.setVisibility(View.GONE);
+    }
+  }
+
+  private int badgeDrawableForTier(String tier) {
+    if ("bronze".equals(tier)) return R.drawable.badge_bronze;
+    if ("silver".equals(tier)) return R.drawable.badge_silver;
+    if ("gold".equals(tier)) return R.drawable.badge_gold;
+    if ("purple".equals(tier)) return R.drawable.badge_purple;
+    if ("rainbow".equals(tier)) return R.drawable.badge_rainbow;
+    if ("black".equals(tier)) return R.drawable.badge_black;
+    if ("green".equals(tier)) return R.drawable.badge_green;
+    if ("transgender".equals(tier)) return R.drawable.badge_transgender;
+    return 0;
+  }
+
+  private boolean isBadgeAdvertisementEnabled(Rpc rpc, int accountId) {
+    try {
+      String value = rpc.getConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE);
+      return value == null || !"0".equals(value);
+    } catch (RpcException e) {
+      Log.w(TAG, "Could not read supporter badge advertisement config", e);
+      return true;
+    }
+  }
+
+  private void setBadgeAdvertisement(boolean advertise) {
+    int accountId = DcHelper.getContext(this).getAccountId();
+    boolean previous = true;
+    try {
+      Rpc rpc = DcHelper.getRpc(this);
+      previous = isBadgeAdvertisementEnabled(rpc, accountId);
+      rpc.setConfig(
+          accountId,
+          DcHelper.CONFIG_ADVERTISE_BADGE,
+          advertise ? "1" : "0");
+      ownBadgeIcon.setVisibility(
+          advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
+      SupporterBadgeCache.invalidate(this, accountId, DcContact.DC_CONTACT_ID_SELF);
+    } catch (RpcException e) {
+      Log.e(TAG, "Could not update badge advertisement preference", e);
+      advertiseBadgeSwitch.setOnCheckedChangeListener(null);
+      advertiseBadgeSwitch.setChecked(previous);
+      advertiseBadgeSwitch.setOnCheckedChangeListener(
+          (button, checked) -> setBadgeAdvertisement(checked));
+      Toast.makeText(this, R.string.error, Toast.LENGTH_LONG).show();
+    }
   }
 
   private void updateProfile() {

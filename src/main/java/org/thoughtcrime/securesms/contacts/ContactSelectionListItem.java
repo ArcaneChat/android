@@ -13,6 +13,7 @@ import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.AvatarView;
+import org.thoughtcrime.securesms.components.SupporterBadgeCache;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
 import org.thoughtcrime.securesms.mms.GlideRequests;
@@ -58,6 +59,7 @@ public class ContactSelectionListItem extends LinearLayout {
 
   public void setContact(
       @NonNull GlideRequests glideRequests, @NonNull DcContact contact, boolean multiSelect) {
+    SupporterBadgeCache.forgetNameBadge(nameView);
     this.specialId = contact.getId();
     String name = contact.getDisplayName();
 
@@ -82,6 +84,15 @@ public class ContactSelectionListItem extends LinearLayout {
     this.nameView.setTypeface(null, Typeface.NORMAL);
     String subtitle = DateUtils.getStatusLine(getContext(), contact, true);
     setText(name, subtitle);
+    boolean verified = DcHelper.isVerified(getContext(), contact.getId());
+    nameView.setCompoundDrawablesWithIntrinsicBounds(
+        0, 0, verified ? R.drawable.ic_verified : 0, 0);
+    SupporterBadgeCache.requestNameBadge(
+        getContext(),
+        DcHelper.getContext(getContext()).getAccountId(),
+        contact.getId(),
+        nameView,
+        verified);
 
     if (multiSelect) this.checkBox.setVisibility(View.VISIBLE);
     else this.checkBox.setVisibility(View.GONE);
@@ -89,6 +100,8 @@ public class ContactSelectionListItem extends LinearLayout {
 
   public void setSpecial(
       @NonNull GlideRequests glideRequests, int specialId, @NonNull String title) {
+    SupporterBadgeCache.forgetNameBadge(nameView);
+    this.nameView.setCompoundDrawables(null, null, null, null);
     this.specialId = specialId;
     this.recipientListener = null;
     this.recipient = null;
@@ -109,6 +122,8 @@ public class ContactSelectionListItem extends LinearLayout {
 
   public void setQrInviteData(
       @NonNull QrInviteData inviteData, int specialId, @NonNull GlideRequests glideRequests) {
+    SupporterBadgeCache.forgetNameBadge(nameView);
+    this.nameView.setCompoundDrawables(null, null, null, null);
     this.specialId = specialId;
 
     if (inviteData.getContactId() > 0) {
@@ -131,6 +146,7 @@ public class ContactSelectionListItem extends LinearLayout {
   }
 
   public void unbind(GlideRequests glideRequests) {
+    SupporterBadgeCache.forgetNameBadge(nameView);
     if (recipientListener != null && recipient != null) {
       recipient.removeListener(recipientListener);
     }

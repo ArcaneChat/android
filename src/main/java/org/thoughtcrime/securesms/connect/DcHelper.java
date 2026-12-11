@@ -54,6 +54,7 @@ public class DcHelper {
   public static final String CONFIG_DISPLAY_NAME = "displayname";
   public static final String CONFIG_SELF_STATUS = "selfstatus";
   public static final String CONFIG_SELF_AVATAR = "selfavatar";
+  public static final String CONFIG_ADVERTISE_BADGE = "advertise_badge";
   public static final String CONFIG_BCC_SELF = "bcc_self";
   public static final String CONFIG_MEDIA_QUALITY = "media_quality";
   public static final String CONFIG_PROXY_ENABLED = "proxy_enabled";

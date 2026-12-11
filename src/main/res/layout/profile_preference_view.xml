@@ -8,13 +8,26 @@
     android:layout_height="wrap_content"
     android:gravity="center_vertical">
 
-    <ImageView
-        android:id="@+id/avatar"
+    <FrameLayout
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:layout_margin="16dp"
-        android:contentDescription="@string/pref_profile_info_headline"
-        android:transitionName="avatar" />
+        android:layout_margin="16dp">
+
+        <ImageView
+            android:id="@+id/avatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/pref_profile_info_headline"
+            android:transitionName="avatar" />
+
+        <ImageView
+            android:id="@+id/profile_badge_overlay"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_gravity="bottom|end"
+            android:contentDescription="@null"
+            android:visibility="gone" />
+    </FrameLayout>
 
     <LinearLayout
         android:orientation="vertical"

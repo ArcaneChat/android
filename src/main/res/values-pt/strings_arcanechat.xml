@@ -3,5 +3,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="MissingTranslation">
     <string name="terms_n_privacy_policy">Termos e política de privacidade</string>
-
+    <string name="badge_advertise">Seu distintivo de apoiador</string>
+    <string name="badge_advertise_summary">Desative para ocultá-lo das outras pessoas.</string>
 </resources>
