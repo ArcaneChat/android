@@ -13,7 +13,7 @@ import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.components.AvatarView;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -105,7 +105,7 @@ public class ConversationTitleView extends RelativeLayout {
         && !dcChat.isMultiUser()
         && !dcChat.isSelfTalk()
         && !dcChat.isDeviceTalk()) {
-      SupporterBadge.setNameBadge(title, dcContext.getContact(chatContacts[0]));
+      SupporterBadgeUtil.setNameBadge(title, dcContext.getContact(chatContacts[0]));
     }
     if (!TextUtils.isEmpty(subtitleStr)) {
       subtitle.setText(subtitleStr);

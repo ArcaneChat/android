@@ -6,21 +6,13 @@ import android.media.RingtoneManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
-import android.view.Gravity;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
@@ -34,8 +26,7 @@ import com.b44t.messenger.DcEvent;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
-import org.json.JSONObject;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.providers.PersistentBlobProvider;
@@ -119,7 +110,9 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       getMenuInflater().inflate(R.menu.profile_common, menu);
       MenuItem giveBadge = menu.findItem(R.id.give_badge);
       giveBadge.setVisible(
-          isContactProfile() && contactId != DcContact.DC_CONTACT_ID_SELF && canGiveBadge());
+          isContactProfile()
+              && contactId != DcContact.DC_CONTACT_ID_SELF
+              && SupporterBadgeUtil.canGiveBadge(rpc, contactId));
       boolean canReceive = true;
 
       if (chatId != 0) {
@@ -266,7 +259,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
       finish();
       return true;
     } else if (itemId == R.id.give_badge) {
-      onGiveBadge();
+      SupporterBadgeUtil.onGiveBadge(this, contactId);
       return true;
     } else if (itemId == R.id.menu_mute_notifications) {
       onNotifyOnOff();
@@ -289,172 +282,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     }
 
     return false;
-  }
-
-  private boolean isOfficialIssuerAccount() {
-    try {
-      int accountId = rpc.getSelectedAccountId();
-      String fingerprint = rpc.getContactFingerprint(accountId, DcContact.DC_CONTACT_ID_SELF);
-      return "0A45953086F0C166D3BAF1D4BB2025496E4C2704".equalsIgnoreCase(fingerprint);
-    } catch (RpcException e) {
-      Log.w(TAG, "Could not identify the active profile fingerprint", e);
-      return false;
-    }
-  }
-
-  private boolean canGiveBadge() {
-    if (!isOfficialIssuerAccount()) {
-      return false;
-    }
-    try {
-      int accountId = rpc.getSelectedAccountId();
-      return !TextUtils.isEmpty(rpc.getContactFingerprint(accountId, contactId));
-    } catch (RpcException e) {
-      Log.w(TAG, "Could not identify the profile fingerprint", e);
-      return false;
-    }
-  }
-
-  private View createBadgeTierRow(String tier, boolean dropdown) {
-    LinearLayout row = new LinearLayout(this);
-    row.setOrientation(LinearLayout.HORIZONTAL);
-    row.setGravity(Gravity.CENTER_VERTICAL);
-    if (dropdown) {
-      int horizontalPadding = Math.round(12 * getResources().getDisplayMetrics().density);
-      row.setPadding(horizontalPadding, 0, horizontalPadding, 0);
-    }
-
-    int iconSize = Math.round((dropdown ? 32 : 28) * getResources().getDisplayMetrics().density);
-    ImageView icon = new ImageView(this);
-    icon.setImageResource(SupporterBadge.drawableForTier(tier));
-    icon.setContentDescription(tier);
-    row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
-
-    TextView label = new TextView(this);
-    label.setText(tier);
-    int labelMargin = Math.round(8 * getResources().getDisplayMetrics().density);
-    LinearLayout.LayoutParams labelParams =
-        new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    labelParams.leftMargin = labelMargin;
-    row.addView(label, labelParams);
-    return row;
-  }
-
-  private void onGiveBadge() {
-    String initialTier = "bronze";
-    int initialDurationDays = 365;
-    try {
-      Rpc lookupRpc = DcHelper.getRpc(this);
-      int accountId = lookupRpc.getSelectedAccountId();
-      String currentBadge = lookupRpc.getContact(accountId, contactId).badge;
-      if (!TextUtils.isEmpty(currentBadge)) {
-        JSONObject envelope = new JSONObject(currentBadge);
-        JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
-        String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
-        long expiresAt = payload.optLong("expires_at", 0);
-        long now = System.currentTimeMillis() / 1000L;
-        if (("bronze".equals(tier)
-                || "silver".equals(tier)
-                || "gold".equals(tier)
-                || "purple".equals(tier)
-                || "rainbow".equals(tier)
-                || "black".equals(tier)
-                || "green".equals(tier)
-                || "transgender".equals(tier))
-            && expiresAt > now) {
-          initialTier = tier;
-          long remainingDays = (expiresAt - now + 86399L) / 86400L;
-          initialDurationDays = (int) Math.min(36500L, Math.max(1L, remainingDays));
-        }
-      }
-    } catch (Exception e) {
-      Log.w(TAG, "Could not prefill the current badge grant", e);
-    }
-
-    final Spinner tierSelector = new Spinner(this);
-    String[] tierNames = getResources().getStringArray(R.array.badge_tiers);
-    ArrayAdapter<String> tierAdapter =
-        new ArrayAdapter<String>(this, 0, tierNames) {
-          @Override
-          public View getView(int position, View convertView, ViewGroup parent) {
-            return createBadgeTierRow(getItem(position), false);
-          }
-
-          @Override
-          public View getDropDownView(int position, View convertView, ViewGroup parent) {
-            return createBadgeTierRow(getItem(position), true);
-          }
-        };
-    tierSelector.setAdapter(tierAdapter);
-    tierSelector.setSelection(Math.max(0, tierAdapter.getPosition(initialTier)));
-    tierSelector.setPrompt(getString(R.string.badge_tier_hint));
-
-    final EditText durationInput = new EditText(this);
-    durationInput.setSingleLine(true);
-    durationInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-    durationInput.setHint(R.string.badge_duration_hint);
-    durationInput.setText(String.valueOf(initialDurationDays));
-
-    LinearLayout form = new LinearLayout(this);
-    form.setOrientation(LinearLayout.VERTICAL);
-    float density = getResources().getDisplayMetrics().density;
-    int pad = Math.round(24 * density);
-    form.setPadding(pad, Math.round(16 * density), pad, 0);
-    LinearLayout tierRow = new LinearLayout(this);
-    tierRow.setOrientation(LinearLayout.HORIZONTAL);
-    tierRow.setGravity(Gravity.CENTER_VERTICAL);
-    TextView tierLabel = new TextView(this);
-    tierLabel.setText(R.string.badge_tier_hint);
-    tierRow.addView(
-        tierLabel,
-        new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-    LinearLayout.LayoutParams spinnerParams =
-        new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-    spinnerParams.leftMargin = Math.round(12 * density);
-    tierRow.addView(tierSelector, spinnerParams);
-    form.addView(tierRow);
-    LinearLayout.LayoutParams durationParams =
-        new LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-    durationParams.topMargin = Math.round(8 * density);
-    form.addView(durationInput, durationParams);
-
-    new AlertDialog.Builder(this)
-        .setTitle(R.string.badge_give_title)
-        .setView(form)
-        .setNegativeButton(android.R.string.cancel, null)
-        .setPositiveButton(
-            android.R.string.ok,
-            (dialog, which) -> {
-              String tier = tierSelector.getSelectedItem().toString();
-              try {
-                int durationDays = Integer.parseInt(durationInput.getText().toString().trim());
-                if (tier.isEmpty() || durationDays < 1 || durationDays > 36500) {
-                  Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-                  return;
-                }
-                Rpc badgeRpc = DcHelper.getRpc(this);
-                int accountId = badgeRpc.getSelectedAccountId();
-                String recipientFingerprint = badgeRpc.getContactFingerprint(accountId, contactId);
-                if (TextUtils.isEmpty(recipientFingerprint)) {
-                  Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-                  return;
-                }
-                long expiresAt = System.currentTimeMillis() / 1000L + durationDays * 86400L;
-                JSONObject payload = new JSONObject();
-                payload.put("id", recipientFingerprint);
-                payload.put("tier", tier);
-                payload.put("expires_at", expiresAt);
-                badgeRpc.sendBadge(accountId, contactId, payload.toString());
-                Toast.makeText(this, R.string.badge_give_sent, Toast.LENGTH_LONG).show();
-              } catch (Exception e) {
-                Log.e(TAG, "Could not issue supporter badge", e);
-                Toast.makeText(this, R.string.badge_give_error, Toast.LENGTH_LONG).show();
-              }
-            })
-        .show();
   }
 
   private void onNotifyOnOff() {

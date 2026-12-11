@@ -47,7 +47,7 @@ public class AvatarImageView extends AppCompatImageView {
     if (recipient != null) {
       DcContact dcContact = recipient.getDcContact();
       if (dcContact != null && !recipient.isSelfTalkRecipient()) {
-        int id = SupporterBadge.visibleDrawable(DcHelper.getContext(getContext()), dcContact);
+        int id = SupporterBadgeUtil.visibleDrawable(DcHelper.getContext(getContext()), dcContact);
         supporterBadgeDrawable = id == 0 ? null : getContext().getDrawable(id);
         invalidate();
       }

@@ -47,7 +47,7 @@ import java.util.Set;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.DeliveryStatusView;
 import org.thoughtcrime.securesms.components.FromTextView;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.GeneratedContactPhoto;
 import org.thoughtcrime.securesms.database.model.ThreadRecord;
@@ -173,7 +173,7 @@ public class ConversationListItem extends RelativeLayout
     }
     setMutedState(thread.isMuted(), isVerified);
     DcContact recipientContact = recipient.getDcContact();
-    if (!isVerified) SupporterBadge.setNameBadge(fromView, recipientContact);
+    if (!isVerified) SupporterBadgeUtil.setNameBadge(fromView, recipientContact);
   }
 
   public void bind(
@@ -366,7 +366,7 @@ public class ConversationListItem extends RelativeLayout
   private void setNameBadge(@NonNull DcContact contact) {
     boolean verified = DcHelper.isVerified(getContext(), contact.getId());
     setMutedState(false, verified);
-    if (!verified) SupporterBadge.setNameBadge(fromView, contact);
+    if (!verified) SupporterBadgeUtil.setNameBadge(fromView, contact);
   }
 
   private void setMutedState(boolean muted) {

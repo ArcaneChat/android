@@ -13,7 +13,7 @@ import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.MyProfileContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -70,7 +70,7 @@ public class ProfilePreference extends Preference {
     DcContext dcContext = DcHelper.getContext(getContext());
     int accountId = dcContext.getAccountId();
     int badge =
-        SupporterBadge.visibleDrawable(
+        SupporterBadgeUtil.visibleDrawable(
             dcContext, dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
     badgeOverlayView.setImageResource(badge);
     badgeOverlayView.setVisibility(badge == 0 ? View.GONE : View.VISIBLE);

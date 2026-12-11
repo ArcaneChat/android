@@ -37,7 +37,7 @@ import java.security.SecureRandom;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -266,7 +266,7 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   private void refreshOwnBadgeLabel() {
     DcContext dcContext = DcHelper.getContext(this);
     ownBadgeDrawableId =
-        SupporterBadge.drawableForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+        SupporterBadgeUtil.drawableForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
     badgeSettingsRow.setVisibility(ownBadgeDrawableId == 0 ? View.GONE : View.VISIBLE);
     ownBadgeLabel.setImageResource(ownBadgeDrawableId);
     ownBadgeIcon.setImageResource(ownBadgeDrawableId);

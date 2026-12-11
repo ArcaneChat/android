@@ -60,7 +60,7 @@ import org.thoughtcrime.securesms.components.ConversationItemFooter;
 import org.thoughtcrime.securesms.components.ConversationItemThumbnail;
 import org.thoughtcrime.securesms.components.DocumentView;
 import org.thoughtcrime.securesms.components.QuoteView;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.components.VcardView;
 import org.thoughtcrime.securesms.components.WebxdcView;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
@@ -974,7 +974,7 @@ public class ConversationItem extends BaseConversationItem {
     }
     this.groupSender.setCompoundDrawables(null, null, rightDrawable, null);
     if (badgeContact != null && !isVerified) {
-      SupporterBadge.setNameBadge(groupSender, badgeContact);
+      SupporterBadgeUtil.setNameBadge(groupSender, badgeContact);
     }
   }
 

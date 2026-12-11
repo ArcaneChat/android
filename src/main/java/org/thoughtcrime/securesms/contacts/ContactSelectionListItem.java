@@ -13,7 +13,7 @@ import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.components.AvatarView;
-import org.thoughtcrime.securesms.components.SupporterBadge;
+import org.thoughtcrime.securesms.components.SupporterBadgeUtil;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
 import org.thoughtcrime.securesms.mms.GlideRequests;
@@ -86,7 +86,7 @@ public class ContactSelectionListItem extends LinearLayout {
     boolean verified = DcHelper.isVerified(getContext(), contact.getId());
     nameView.setCompoundDrawablesWithIntrinsicBounds(
         0, 0, verified ? R.drawable.ic_verified : 0, 0);
-    if (!verified) SupporterBadge.setNameBadge(nameView, contact);
+    if (!verified) SupporterBadgeUtil.setNameBadge(nameView, contact);
 
     if (multiSelect) this.checkBox.setVisibility(View.VISIBLE);
     else this.checkBox.setVisibility(View.GONE);
