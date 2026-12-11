@@ -3,6 +3,7 @@ package org.thoughtcrime.securesms.preferences.widgets;
 import android.content.Context;
 import android.text.TextUtils;
 import android.util.AttributeSet;
+import android.view.View;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.preference.Preference;
