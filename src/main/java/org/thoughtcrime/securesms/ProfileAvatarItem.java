@@ -12,8 +12,7 @@ import androidx.core.content.ContextCompat;
 import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcContact;
 import org.thoughtcrime.securesms.components.AvatarView;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
-import org.thoughtcrime.securesms.connect.DcHelper;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.recipients.RecipientModifiedListener;
@@ -55,7 +54,6 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       @Nullable int[] members,
       boolean isVerified) {
     this.glideRequests = glideRequests;
-    SupporterBadgeCache.forgetNameBadge(nameView);
     int memberCount = members != null ? members.length : 0;
 
     String name = "";
@@ -100,10 +98,8 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       }
     }
     nameView.setCompoundDrawables(null, null, rightDrawable, null);
-    if (recipient != null && recipient.getDcContact() != null) {
-      int accountId = DcHelper.getContext(getContext()).getAccountId();
-      SupporterBadgeCache.requestNameBadge(
-          getContext(), accountId, recipient.getDcContact().getId(), nameView, isVerified);
+    if (!isVerified && recipient != null) {
+      SupporterBadge.setNameBadge(nameView, recipient.getDcContact());
     }
 
     if (subtitle != null) {
@@ -133,7 +129,6 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
       Util.runOnMain(
           () -> {
             avatarView.setAvatar(glideRequests, recipient, false);
-            DcContact contact = recipient.getDcContact();
             nameView.setText(recipient.toShortString());
           });
     }

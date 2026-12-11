@@ -54,11 +54,8 @@ public class AvatarView extends ConstraintLayout {
     }
   }
 
-  public void setBadgeAccountOverride(int accountId) {
-    avatarImage.setBadgeAccountIdOverride(accountId);
-  }
-
   public void setImageDrawable(@Nullable Drawable drawable) {
+    avatarImage.clearBadgeOverlay();
     avatarImage.setImageDrawable(drawable);
   }
 

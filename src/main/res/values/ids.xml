@@ -28,6 +28,4 @@
         name="tag_window_insets_margin_bottom"
         type="id" />
 
-    <!-- Prevent late badge responses from updating recycled views. -->
-    <item name="supporter_badge_binding" type="id" />
 </resources>

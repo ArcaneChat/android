@@ -9,10 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatImageView;
 import com.b44t.messenger.DcContact;
-import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.ProfileActivity;
-import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.GeneratedContactPhoto;
@@ -23,9 +21,6 @@ import org.thoughtcrime.securesms.util.ThemeUtil;
 public class AvatarImageView extends AppCompatImageView {
 
   private OnClickListener listener = null;
-  private int badgeAccountId = -1;
-  private int badgeContactId = -1;
-  private int badgeAccountIdOverride = -1;
   private Drawable supporterBadgeDrawable;
 
   public AvatarImageView(Context context) {
@@ -48,16 +43,13 @@ public class AvatarImageView extends AppCompatImageView {
       @NonNull GlideRequests requestManager,
       @Nullable Recipient recipient,
       boolean quickContactEnabled) {
-    int accountIdOverride = badgeAccountIdOverride;
-    badgeAccountIdOverride = -1;
     clearSupporterBadge();
     if (recipient != null) {
       DcContact dcContact = recipient.getDcContact();
       if (dcContact != null && !recipient.isSelfTalkRecipient()) {
-        badgeContactId = dcContact.getId();
-        DcContext dcContext = DcHelper.getContext(getContext());
-        badgeAccountId = accountIdOverride >= 0 ? accountIdOverride : dcContext.getAccountId();
-        SupporterBadgeCache.request(getContext(), badgeAccountId, badgeContactId, this);
+        int id = SupporterBadge.visibleDrawable(DcHelper.getContext(getContext()), dcContact);
+        supporterBadgeDrawable = id == 0 ? null : getContext().getDrawable(id);
+        invalidate();
       }
       ContactPhoto contactPhoto = recipient.getContactPhoto(getContext());
       requestManager
@@ -82,26 +74,11 @@ public class AvatarImageView extends AppCompatImageView {
     clearSupporterBadge();
   }
 
-  void setBadgeDrawableForContact(int accountId, int contactId, int drawableId) {
-    if (badgeAccountId != accountId || badgeContactId != contactId) {
-      return;
-    }
-    supporterBadgeDrawable = drawableId == 0 ? null : getContext().getDrawable(drawableId);
-    invalidate();
-  }
-
-  public void setBadgeAccountIdOverride(int accountId) {
-    badgeAccountIdOverride = accountId;
-  }
-
   public void clearBadgeOverlay() {
     clearSupporterBadge();
   }
 
   private void clearSupporterBadge() {
-    SupporterBadgeCache.unregister(this);
-    badgeAccountId = -1;
-    badgeContactId = -1;
     supporterBadgeDrawable = null;
     invalidate();
   }

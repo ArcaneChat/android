@@ -10,9 +10,10 @@ import androidx.annotation.NonNull;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 import com.b44t.messenger.DcContact;
+import com.b44t.messenger.DcContext;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import org.thoughtcrime.securesms.R;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.MyProfileContactPhoto;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -66,9 +67,13 @@ public class ProfilePreference extends Preference {
   public void refresh() {
     if (profileNameView == null) return;
 
-    int accountId = DcHelper.getContext(getContext()).getAccountId();
-    SupporterBadgeCache.request(
-        getContext(), accountId, DcContact.DC_CONTACT_ID_SELF, badgeOverlayView);
+    DcContext dcContext = DcHelper.getContext(getContext());
+    int accountId = dcContext.getAccountId();
+    int badge =
+        SupporterBadge.visibleDrawable(
+            dcContext, dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+    badgeOverlayView.setImageResource(badge);
+    badgeOverlayView.setVisibility(badge == 0 ? View.GONE : View.VISIBLE);
     final String address = "acc-" + accountId;
     final MyProfileContactPhoto profileImage =
         new MyProfileContactPhoto(address, String.valueOf(Prefs.getProfileAvatarId(getContext())));

@@ -47,7 +47,7 @@ import java.util.Set;
 import org.thoughtcrime.securesms.components.AvatarView;
 import org.thoughtcrime.securesms.components.DeliveryStatusView;
 import org.thoughtcrime.securesms.components.FromTextView;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.GeneratedContactPhoto;
 import org.thoughtcrime.securesms.database.model.ThreadRecord;
@@ -173,16 +173,7 @@ public class ConversationListItem extends RelativeLayout
     }
     setMutedState(thread.isMuted(), isVerified);
     DcContact recipientContact = recipient.getDcContact();
-    if (recipientContact != null) {
-      SupporterBadgeCache.requestNameBadge(
-          getContext(),
-          DcHelper.getContext(getContext()).getAccountId(),
-          recipientContact.getId(),
-          fromView,
-          isVerified);
-    } else {
-      SupporterBadgeCache.forgetNameBadge(fromView);
-    }
+    if (!isVerified) SupporterBadge.setNameBadge(fromView, recipientContact);
   }
 
   public void bind(
@@ -273,9 +264,7 @@ public class ConversationListItem extends RelativeLayout
   }
 
   @Override
-  public void unbind() {
-    SupporterBadgeCache.forgetNameBadge(fromView);
-  }
+  public void unbind() {}
 
   private void setBatchState(boolean batch) {
     setSelected(batch && selectedThreads.contains(chatId));
@@ -377,12 +366,7 @@ public class ConversationListItem extends RelativeLayout
   private void setNameBadge(@NonNull DcContact contact) {
     boolean verified = DcHelper.isVerified(getContext(), contact.getId());
     setMutedState(false, verified);
-    SupporterBadgeCache.requestNameBadge(
-        getContext(),
-        DcHelper.getContext(getContext()).getAccountId(),
-        contact.getId(),
-        fromView,
-        verified);
+    if (!verified) SupporterBadge.setNameBadge(fromView, contact);
   }
 
   private void setMutedState(boolean muted) {

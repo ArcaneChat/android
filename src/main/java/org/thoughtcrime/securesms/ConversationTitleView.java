@@ -13,7 +13,7 @@ import com.b44t.messenger.DcChat;
 import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import org.thoughtcrime.securesms.components.AvatarView;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.mms.GlideRequests;
 import org.thoughtcrime.securesms.recipients.Recipient;
@@ -54,7 +54,6 @@ public class ConversationTitleView extends RelativeLayout {
   }
 
   public void setTitle(@NonNull GlideRequests glideRequests, @NonNull DcChat dcChat) {
-    SupporterBadgeCache.forgetNameBadge(title);
     final int chatId = dcChat.getId();
     final Context context = getContext();
     final DcContext dcContext = DcHelper.getContext(context);
@@ -101,12 +100,12 @@ public class ConversationTitleView extends RelativeLayout {
     boolean verifiedAccount = isVerified(dcChat, chatContacts);
     int imgRight = verifiedAccount ? R.drawable.ic_verified : 0;
     title.setCompoundDrawablesWithIntrinsicBounds(imgLeft, 0, imgRight, 0);
-    if (chatContacts.length > 0
+    if (!verifiedAccount
+        && chatContacts.length > 0
         && !dcChat.isMultiUser()
         && !dcChat.isSelfTalk()
         && !dcChat.isDeviceTalk()) {
-      SupporterBadgeCache.requestNameBadge(
-          context, dcContext.getAccountId(), chatContacts[0], title, verifiedAccount);
+      SupporterBadge.setNameBadge(title, dcContext.getContact(chatContacts[0]));
     }
     if (!TextUtils.isEmpty(subtitleStr)) {
       subtitle.setText(subtitleStr);

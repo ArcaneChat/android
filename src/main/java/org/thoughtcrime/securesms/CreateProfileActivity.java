@@ -34,11 +34,10 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.io.File;
 import java.io.IOException;
 import java.security.SecureRandom;
-import org.json.JSONObject;
 import org.thoughtcrime.securesms.accounts.DeleteProfileDialog;
 import org.thoughtcrime.securesms.components.AvatarSelector;
 import org.thoughtcrime.securesms.components.InputAwareLayout;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.contacts.avatars.ResourceContactPhoto;
@@ -265,37 +264,15 @@ public class CreateProfileActivity extends BaseActionBarActivity {
   }
 
   private void refreshOwnBadgeLabel() {
-    try {
-      Rpc rpc = DcHelper.getRpc(this);
-      int accountId = rpc.getSelectedAccountId();
-      String envelopeJson = rpc.getContact(accountId, DcContact.DC_CONTACT_ID_SELF).badge;
-      if (TextUtils.isEmpty(envelopeJson)) {
-        badgeSettingsRow.setVisibility(View.GONE);
-        ownBadgeIcon.setVisibility(View.GONE);
-        return;
-      }
-      JSONObject envelope = new JSONObject(envelopeJson);
-      JSONObject payload = new JSONObject(envelope.optString("payload", "{}"));
-      String tier = payload.optString("tier", "").toLowerCase(java.util.Locale.ROOT);
-      long expiresAt = payload.optLong("expires_at", 0);
-      ownBadgeDrawableId = SupporterBadgeCache.drawableForTier(tier);
-      if (ownBadgeDrawableId == 0 || expiresAt <= System.currentTimeMillis() / 1000L) {
-        ownBadgeDrawableId = 0;
-        badgeSettingsRow.setVisibility(View.GONE);
-        ownBadgeIcon.setVisibility(View.GONE);
-        return;
-      }
-      ownBadgeLabel.setImageResource(ownBadgeDrawableId);
-      badgeSettingsRow.setVisibility(View.VISIBLE);
-      ownBadgeIcon.setImageResource(ownBadgeDrawableId);
-      boolean advertise = isBadgeAdvertisementEnabled(rpc, accountId);
-      ownBadgeIcon.setVisibility(advertise ? View.VISIBLE : View.GONE);
-    } catch (Exception e) {
-      Log.w(TAG, "Could not read the account's supporter badge", e);
-      ownBadgeDrawableId = 0;
-      badgeSettingsRow.setVisibility(View.GONE);
-      ownBadgeIcon.setVisibility(View.GONE);
-    }
+    DcContext dcContext = DcHelper.getContext(this);
+    ownBadgeDrawableId =
+        SupporterBadge.drawableForContact(dcContext.getContact(DcContact.DC_CONTACT_ID_SELF));
+    badgeSettingsRow.setVisibility(ownBadgeDrawableId == 0 ? View.GONE : View.VISIBLE);
+    ownBadgeLabel.setImageResource(ownBadgeDrawableId);
+    ownBadgeIcon.setImageResource(ownBadgeDrawableId);
+    boolean advertise =
+        isBadgeAdvertisementEnabled(DcHelper.getRpc(this), dcContext.getAccountId());
+    ownBadgeIcon.setVisibility(advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
   }
 
   private boolean isBadgeAdvertisementEnabled(Rpc rpc, int accountId) {
@@ -316,7 +293,6 @@ public class CreateProfileActivity extends BaseActionBarActivity {
       previous = isBadgeAdvertisementEnabled(rpc, accountId);
       rpc.setConfig(accountId, DcHelper.CONFIG_ADVERTISE_BADGE, advertise ? "1" : "0");
       ownBadgeIcon.setVisibility(advertise && ownBadgeDrawableId != 0 ? View.VISIBLE : View.GONE);
-      SupporterBadgeCache.invalidate(this, accountId, DcContact.DC_CONTACT_ID_SELF);
     } catch (RpcException e) {
       Log.e(TAG, "Could not update badge advertisement preference", e);
       advertiseBadgeSwitch.setOnCheckedChangeListener(null);

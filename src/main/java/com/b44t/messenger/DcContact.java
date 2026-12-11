@@ -66,6 +66,8 @@ public class DcContact {
 
   public native String getStatus();
 
+  public native String getProfileBadge();
+
   public native long getLastSeen();
 
   public native int getFreshness();

@@ -35,7 +35,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import org.json.JSONObject;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.providers.PersistentBlobProvider;
@@ -326,7 +326,7 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
 
     int iconSize = Math.round((dropdown ? 32 : 28) * getResources().getDisplayMetrics().density);
     ImageView icon = new ImageView(this);
-    icon.setImageResource(SupporterBadgeCache.drawableForTier(tier));
+    icon.setImageResource(SupporterBadge.drawableForTier(tier));
     icon.setContentDescription(tier);
     row.addView(icon, new LinearLayout.LayoutParams(iconSize, iconSize));
 
@@ -448,7 +448,6 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
                 payload.put("tier", tier);
                 payload.put("expires_at", expiresAt);
                 badgeRpc.sendBadge(accountId, contactId, payload.toString());
-                SupporterBadgeCache.invalidate(this, accountId, contactId);
                 Toast.makeText(this, R.string.badge_give_sent, Toast.LENGTH_LONG).show();
               } catch (Exception e) {
                 Log.e(TAG, "Could not issue supporter badge", e);

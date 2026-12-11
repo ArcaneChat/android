@@ -101,7 +101,6 @@ public class AccountSelectionListItem extends LinearLayout {
       recipient = new Recipient(getContext(), self, name);
       this.contactPhotoImage.setConnectivity(dcContext.getConnectivity());
     }
-    this.contactPhotoImage.setBadgeAccountOverride(accountId > 0 ? accountId : -1);
     this.contactPhotoImage.setAvatar(glideRequests, recipient, false);
 
     nameView.setCompoundDrawablesWithIntrinsicBounds(

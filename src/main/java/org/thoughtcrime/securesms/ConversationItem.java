@@ -60,7 +60,7 @@ import org.thoughtcrime.securesms.components.ConversationItemFooter;
 import org.thoughtcrime.securesms.components.ConversationItemThumbnail;
 import org.thoughtcrime.securesms.components.DocumentView;
 import org.thoughtcrime.securesms.components.QuoteView;
-import org.thoughtcrime.securesms.components.SupporterBadgeCache;
+import org.thoughtcrime.securesms.components.SupporterBadge;
 import org.thoughtcrime.securesms.components.VcardView;
 import org.thoughtcrime.securesms.components.WebxdcView;
 import org.thoughtcrime.securesms.components.audioplay.AudioPlaybackViewModel;
@@ -941,8 +941,7 @@ public class ConversationItem extends BaseConversationItem {
   }
 
   private void setGroupMessageStatus() {
-    SupporterBadgeCache.forgetNameBadge(groupSender);
-    int badgeContactId = -1;
+    DcContact badgeContact = null;
     boolean isVerified = false;
     if (messageRecord.getType() == DcMsg.DC_MSG_STICKER) {
       this.groupSender.setVisibility(GONE);
@@ -962,8 +961,8 @@ public class ConversationItem extends BaseConversationItem {
       this.groupSender.setTextColor(context.getResources().getColor(R.color.unknown_sender));
     } else if (showSender && dcContact != null) {
       this.groupSender.setText(messageRecord.getSenderName(dcContact));
-      badgeContactId = dcContact.getId();
-      isVerified = DcHelper.isVerified(getContext(), badgeContactId);
+      badgeContact = dcContact;
+      isVerified = DcHelper.isVerified(getContext(), badgeContact.getId());
       if (isVerified) {
         rightDrawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_verified);
         if (rightDrawable != null) {
@@ -974,10 +973,8 @@ public class ConversationItem extends BaseConversationItem {
       this.groupSender.setTextColor(Util.rgbToArgbColor(dcContact.getColor()));
     }
     this.groupSender.setCompoundDrawables(null, null, rightDrawable, null);
-    if (badgeContactId >= 0) {
-      int accountId = DcHelper.getContext(getContext()).getAccountId();
-      SupporterBadgeCache.requestNameBadge(
-          getContext(), accountId, badgeContactId, groupSender, isVerified);
+    if (badgeContact != null && !isVerified) {
+      SupporterBadge.setNameBadge(groupSender, badgeContact);
     }
   }
 
