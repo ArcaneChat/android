@@ -5,13 +5,13 @@
     <string name="pink">Rosa</string>
     <string name="gray">Gris</string>
     <string name="terms_n_privacy_policy">Términos y política de privacidad</string>
+    <string name="badge_advertise">Tu insignia de apoyo</string>
+    <string name="badge_advertise_summary">Desactívala para ocultarla a los demás.</string>
+    <string name="supporter_badge_dialog_title">Insignia de apoyo</string>
+    <string name="supporter_badge_dialog_message">%1$s apoya a ArcaneChat. ArcaneChat es un proyecto independiente de código abierto, respaldado por personas como tú.</string>
 
     <!-- device messages for updates -->
     <string name="device_welcome_message">🔮 Bienvenido a ArcaneChat✨\n\nPara ponerte en contacto con amigos:\n\n🤳🏻 Toca \"Código QR\" en la pantalla principal de ambos dispositivos. Elije \"Escanear código QR\" en un dispositivo y apunta la cámara hacia el otro\n\n🔗 Si no estás en la misma habitación, comparte tu enlace de invitación usando \"Invitar amigos\" en el menú\n\n📢 Únete al [Canal Oficial de ArcaneChat](%1$s) (en inglés) para noticias sobre el desarrollo de la aplicación.</string>
 
     <string name="update_2_62ac">🔮 ¿Qué hay de nuevo?\n\n✦ Tus mensajes ahora viajan de forma más inteligente cuando usas varios nodos de retransmisión: la caída de uno de ellos no los detendrá\n\n✦ Las imágenes enviadas ahora tienen mayor calidad\n\n✦ Integración mejorada con Android 17\n\n✦ Posibilidad de abrir enlaces de invitación pegados en la barra de búsqueda global y en la búsqueda de contactos\n\n✦ Varias correcciones de errores y traducciones actualizadas\n\n\n💜 Por favor, dona para ayudarnos a mantenernos independientes y continuar brindando mejoras: %1$s</string>
-    <string name="badge_advertise">Tu insignia de apoyo</string>
-    <string name="badge_advertise_summary">Desactívala para ocultarla a los demás.</string>
-    <string name="supporter_badge_dialog_title">Insignia de apoyo</string>
-    <string name="supporter_badge_dialog_message">%1$s apoya a Delta Chat. Delta Chat es un proyecto independiente de código abierto, respaldado por personas como tú.</string>
 </resources>

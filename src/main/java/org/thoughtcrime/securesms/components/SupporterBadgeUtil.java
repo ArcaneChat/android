@@ -31,6 +31,7 @@ import org.thoughtcrime.securesms.connect.DcHelper;
 
 public final class SupporterBadgeUtil {
   private static final String TAG = "SupporterBadgeUtil";
+  private static final String BADGE_GIVE_ERROR = "Could not send badge grant";
 
   public enum Badge {
     BRONZE(R.drawable.badge_bronze),
@@ -197,12 +198,12 @@ public final class SupporterBadgeUtil {
         };
     tierSelector.setAdapter(tierAdapter);
     tierSelector.setSelection(Math.max(0, tierAdapter.getPosition(initialTier)));
-    tierSelector.setPrompt(context.getString(R.string.badge_tier_hint));
+    tierSelector.setPrompt("Badge tier");
 
     final EditText durationInput = new EditText(context);
     durationInput.setSingleLine(true);
     durationInput.setInputType(InputType.TYPE_CLASS_NUMBER);
-    durationInput.setHint(R.string.badge_duration_hint);
+    durationInput.setHint("Duration in days");
     durationInput.setText(String.valueOf(initialDurationDays));
 
     LinearLayout form = new LinearLayout(context);
@@ -214,7 +215,7 @@ public final class SupporterBadgeUtil {
     tierRow.setOrientation(LinearLayout.HORIZONTAL);
     tierRow.setGravity(Gravity.CENTER_VERTICAL);
     TextView tierLabel = new TextView(context);
-    tierLabel.setText(R.string.badge_tier_hint);
+    tierLabel.setText("Badge tier");
     tierRow.addView(
         tierLabel,
         new LinearLayout.LayoutParams(
@@ -231,7 +232,7 @@ public final class SupporterBadgeUtil {
     form.addView(durationInput, durationParams);
 
     new AlertDialog.Builder(context)
-        .setTitle(R.string.badge_give_title)
+        .setTitle("Give supporter badge")
         .setView(form)
         .setNegativeButton(android.R.string.cancel, null)
         .setPositiveButton(
@@ -241,14 +242,14 @@ public final class SupporterBadgeUtil {
               try {
                 int durationDays = Integer.parseInt(durationInput.getText().toString().trim());
                 if (tier.isEmpty() || durationDays < 1 || durationDays > 36500) {
-                  Toast.makeText(context, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+                  Toast.makeText(context, BADGE_GIVE_ERROR, Toast.LENGTH_LONG).show();
                   return;
                 }
                 Rpc badgeRpc = DcHelper.getRpc(context);
                 int accountId = badgeRpc.getSelectedAccountId();
                 String recipientFingerprint = badgeRpc.getContactFingerprint(accountId, contactId);
                 if (TextUtils.isEmpty(recipientFingerprint)) {
-                  Toast.makeText(context, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+                  Toast.makeText(context, BADGE_GIVE_ERROR, Toast.LENGTH_LONG).show();
                   return;
                 }
                 long expiresAt = System.currentTimeMillis() / 1000L + durationDays * 86400L;
@@ -257,10 +258,10 @@ public final class SupporterBadgeUtil {
                 payload.put("tier", tier);
                 payload.put("expires_at", expiresAt);
                 badgeRpc.sendBadge(accountId, contactId, payload.toString());
-                Toast.makeText(context, R.string.badge_give_sent, Toast.LENGTH_LONG).show();
+                Toast.makeText(context, "Badge grant sent", Toast.LENGTH_LONG).show();
               } catch (Exception e) {
                 Log.e(TAG, "Could not issue supporter badge", e);
-                Toast.makeText(context, R.string.badge_give_error, Toast.LENGTH_LONG).show();
+                Toast.makeText(context, BADGE_GIVE_ERROR, Toast.LENGTH_LONG).show();
               }
             })
         .show();

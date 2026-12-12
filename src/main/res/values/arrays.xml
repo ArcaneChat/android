@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
+    <string-array name="badge_tiers">
+        <item>bronze</item>
+        <item>silver</item>
+        <item>gold</item>
+        <item>purple</item>
+        <item>rainbow</item>
+        <item>transgender</item>
+        <item>black</item>
+        <item>green</item>
+    </string-array>
+
     <!-- "InconsistentArrays" is needed as the array is duplicated in values-v29/arrays.xml with a different
         size -->
     <string-array

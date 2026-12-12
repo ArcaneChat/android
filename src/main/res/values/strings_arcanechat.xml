@@ -7,6 +7,11 @@
     <string name="gray">Gray</string>
     <string name="terms_n_privacy_policy">Terms &amp; Privacy Policy</string>
 
+    <string name="badge_advertise">Your supporter badge</string>
+    <string name="badge_advertise_summary">Turn off to hide from others.</string>
+    <string name="supporter_badge_dialog_title">Supporter Badge</string>
+    <string name="supporter_badge_dialog_message">%1$s supports ArcaneChat. ArcaneChat is an independent open-source project, supported by people like you.</string>
+
     <!-- device messages for updates -->
     <!-- when translating the sentence about the ArcaneChat channel, clarify that the channel is in English -->
     <string name="device_welcome_message">🔮 Welcome to ArcaneChat✨\n\nTo get in contact with friends:\n\n🤳🏻 Tap
@@ -16,24 +21,4 @@
         updated about the development status.</string>
 
     <string name="update_2_62ac">🔮 What\'s new?\n\n✦ Your messages now travel smarter when using multiple relays: one going down won\'t stop them\n\n✦ Sent images now have higher quality\n\n✦ Improved integration with Android 17\n\n✦ Allow to open invitation links pasted in the global search bar and contact search\n\n✦ Several bug fixes and updated translations\n\n\n💜 Please donate to help us remain independent and continue to bring you improvements: %1$s</string>
-    <string name="badge_give">Give badge</string>
-    <string name="badge_give_title">Give supporter badge</string>
-    <string name="badge_tier_hint">Badge tier</string>
-    <string name="badge_advertise">Your supporter badge</string>
-    <string name="badge_advertise_summary">Turn off to hide from others.</string>
-    <string name="badge_duration_hint">Duration in days</string>
-    <string name="badge_give_sent">Badge grant sent</string>
-    <string name="badge_give_error">Could not send badge grant</string>
-    <string-array name="badge_tiers">
-        <item>bronze</item>
-        <item>silver</item>
-        <item>gold</item>
-        <item>purple</item>
-        <item>rainbow</item>
-        <item>transgender</item>
-        <item>black</item>
-        <item>green</item>
-    </string-array>
-    <string name="supporter_badge_dialog_title">Supporter Badge</string>
-    <string name="supporter_badge_dialog_message">%1$s supports Delta Chat. Delta Chat is an independent open-source project, supported by people like you.</string>
 </resources>

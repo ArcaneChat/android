@@ -5,6 +5,8 @@
     <string name="menu_export_image">Esportatu irudia</string>
     <string name="pink">Arrosa</string>
     <string name="gray">Grisa</string>
+    <string name="supporter_badge_dialog_title">Babeslearen bereizgarria</string>
+    <string name="supporter_badge_dialog_message">%1$s-ek ArcaneChat babesten du. ArcaneChat kode irekiko proiektu independentea da, zu bezalako pertsonek babestua.</string>
 
     <!-- device messages for updates -->
     <!-- when translating the sentence about the ArcaneChat channel, clarify that the channel is in English -->
@@ -13,6 +15,4 @@
         batean, eta zuzendu beste gailurantz\n\n🔗 Gela berean ez bazaudete, gonbidapen-esteka
         parteka dezakezu menuko \"Gonbidatu lagunak\" atalean\n\n📢 Bat egin [ArcaneChat Kanal
         Ofiziala]rekin (%1$s) (ingelesez) garapen-egoerari buruzko berri guztiak izateko.</string>
-    <string name="supporter_badge_dialog_title">Babeslearen bereizgarria</string>
-    <string name="supporter_badge_dialog_message">%1$s-ek Delta Chat babesten du. Delta Chat kode irekiko proiektu independentea da, zu bezalako pertsonek babestua.</string>
 </resources>
