@@ -348,7 +348,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
         if (!isOutBroadcast) {
           itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_ADD_MEMBER, 0));
         }
-	itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
+        itemData.add(new ItemData(ITEM_MEMBERS, DcContact.DC_CONTACT_ID_QR_INVITE, 0));
       }
       for (int value : memberList) {
         itemData.add(new ItemData(ITEM_MEMBERS, value, 0));

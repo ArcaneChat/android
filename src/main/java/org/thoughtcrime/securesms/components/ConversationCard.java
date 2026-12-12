@@ -28,6 +28,32 @@ public final class ConversationCard {
   public final boolean showAddMembers;
   public final boolean showSetDescription;
   public final boolean showQrInvite;
+  public final boolean isVerified;
+
+  private ConversationCard(
+      @NonNull DcChat chat,
+      @Nullable DcContact contact,
+      @Nullable int[] members,
+      @Nullable String subtitle,
+      @NonNull String description,
+      @NonNull String sharedChats,
+      @NonNull String explanation,
+      boolean showAddMembers,
+      boolean showSetDescription,
+      boolean showQrInvite,
+      boolean isVerified) {
+    this.chat = chat;
+    this.contact = contact;
+    this.members = members;
+    this.subtitle = subtitle;
+    this.description = description;
+    this.sharedChats = sharedChats;
+    this.explanation = explanation;
+    this.showAddMembers = showAddMembers;
+    this.showSetDescription = showSetDescription;
+    this.showQrInvite = showQrInvite;
+    this.isVerified = isVerified;
+  }
 
   private ConversationCard(
       @NonNull DcChat chat,
@@ -40,16 +66,18 @@ public final class ConversationCard {
       boolean showAddMembers,
       boolean showSetDescription,
       boolean showQrInvite) {
-    this.chat = chat;
-    this.contact = contact;
-    this.members = members;
-    this.subtitle = subtitle;
-    this.description = description;
-    this.sharedChats = sharedChats;
-    this.explanation = explanation;
-    this.showAddMembers = showAddMembers;
-    this.showSetDescription = showSetDescription;
-    this.showQrInvite = showQrInvite;
+    this(
+        chat,
+        contact,
+        members,
+        subtitle,
+        description,
+        sharedChats,
+        explanation,
+        showAddMembers,
+        showSetDescription,
+        showQrInvite,
+        false);
   }
 
   public static boolean shouldShow(@NonNull DcChat chat) {
@@ -125,6 +153,7 @@ public final class ConversationCard {
     }
     DcContact contact = dcContext.getContact(contactIds[0]);
     String status = contact.getStatus();
+    boolean isVerified = DcHelper.isVerified(context, contactIds[0]);
 
     return new ConversationCard(
         chat,
@@ -136,7 +165,8 @@ public final class ConversationCard {
         "",
         false,
         false,
-        false);
+        false,
+        isVerified);
   }
 
   private static ConversationCard buildChannel(
