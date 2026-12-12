@@ -63,9 +63,7 @@ public class ConversationTitleView extends RelativeLayout {
     String subtitleStr = null;
 
     int[] chatContacts = dcContext.getChatContacts(chatId);
-    if (dcChat.isMailingList()) {
-      subtitleStr = context.getString(R.string.mailing_list);
-    } else if (dcChat.isInBroadcast()) {
+    if (dcChat.isInBroadcast()) {
       subtitleStr = context.getString(R.string.channel);
     } else if (dcChat.isOutBroadcast()) {
       subtitleStr =
