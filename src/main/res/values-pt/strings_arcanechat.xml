@@ -5,4 +5,6 @@
     <string name="terms_n_privacy_policy">Termos e política de privacidade</string>
     <string name="badge_advertise">Seu distintivo de apoiador</string>
     <string name="badge_advertise_summary">Desative para ocultá-lo das outras pessoas.</string>
+    <string name="supporter_badge_dialog_title">Distintivo de apoio</string>
+    <string name="supporter_badge_dialog_message">%1$s apoia o Delta Chat. O Delta Chat é um projeto independente de código aberto, apoiado por pessoas como você.</string>
 </resources>

@@ -12,4 +12,6 @@
     <string name="update_2_62ac">🔮 ¿Qué hay de nuevo?\n\n✦ Tus mensajes ahora viajan de forma más inteligente cuando usas varios nodos de retransmisión: la caída de uno de ellos no los detendrá\n\n✦ Las imágenes enviadas ahora tienen mayor calidad\n\n✦ Integración mejorada con Android 17\n\n✦ Posibilidad de abrir enlaces de invitación pegados en la barra de búsqueda global y en la búsqueda de contactos\n\n✦ Varias correcciones de errores y traducciones actualizadas\n\n\n💜 Por favor, dona para ayudarnos a mantenernos independientes y continuar brindando mejoras: %1$s</string>
     <string name="badge_advertise">Tu insignia de apoyo</string>
     <string name="badge_advertise_summary">Desactívala para ocultarla a los demás.</string>
+    <string name="supporter_badge_dialog_title">Insignia de apoyo</string>
+    <string name="supporter_badge_dialog_message">%1$s apoya a Delta Chat. Delta Chat es un proyecto independiente de código abierto, respaldado por personas como tú.</string>
 </resources>

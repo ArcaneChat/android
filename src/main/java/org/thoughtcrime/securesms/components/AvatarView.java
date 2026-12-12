@@ -80,6 +80,15 @@ public class AvatarView extends ConstraintLayout {
     }
   }
 
+  public void setBadgeClickListener(@Nullable OnClickListener listener) {
+    seenRecentlyIndicator.setOnClickListener(
+        view -> {
+          if (badge != null && !connectivityIndicatorVisible && listener != null) {
+            listener.onClick(view);
+          }
+        });
+  }
+
   public void setSeenRecently(boolean enabled) {
     connectivityIndicatorVisible = enabled;
     if (enabled) {

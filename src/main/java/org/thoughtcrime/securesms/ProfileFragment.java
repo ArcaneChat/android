@@ -257,6 +257,11 @@ public class ProfileFragment extends Fragment
     activity.onEnlargeAvatar();
   }
 
+  @Override
+  public void onSupporterBadgeClicked() {
+    ((ProfileActivity) requireActivity()).showSupporterBadgeInfo();
+  }
+
   public void onAddMember() {
     DcChat dcChat = dcContext.getChat(chatId);
     Intent intent = new Intent(getContext(), ContactMultiSelectionActivity.class);

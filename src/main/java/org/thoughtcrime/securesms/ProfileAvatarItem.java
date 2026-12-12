@@ -110,6 +110,10 @@ public class ProfileAvatarItem extends LinearLayout implements RecipientModified
     avatarView.setAvatarClickListener(listener);
   }
 
+  public void setBadgeClickListener(OnClickListener listener) {
+    avatarView.setBadgeClickListener(listener);
+  }
+
   public void unbind(GlideRequests glideRequests) {
     if (recipient != null) {
       recipient.removeListener(this);

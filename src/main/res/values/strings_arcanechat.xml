@@ -34,4 +34,6 @@
         <item>black</item>
         <item>green</item>
     </string-array>
+    <string name="supporter_badge_dialog_title">Supporter Badge</string>
+    <string name="supporter_badge_dialog_message">%1$s supports Delta Chat. Delta Chat is an independent open-source project, supported by people like you.</string>
 </resources>

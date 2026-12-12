@@ -336,6 +336,16 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
         .show();
   }
 
+  public void showSupporterBadgeInfo() {
+    String supporterName = dcContext.getContact(contactId).getDisplayName();
+    if (TextUtils.isEmpty(supporterName)) supporterName = getString(R.string.unnamed);
+    new AlertDialog.Builder(this)
+        .setTitle(R.string.supporter_badge_dialog_title)
+        .setMessage(getString(R.string.supporter_badge_dialog_message, supporterName))
+        .setPositiveButton(android.R.string.ok, null)
+        .show();
+  }
+
   public void onEnlargeAvatar() {
     String profileImagePath;
     String title;

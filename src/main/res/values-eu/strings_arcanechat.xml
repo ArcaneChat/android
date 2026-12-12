@@ -13,4 +13,6 @@
         batean, eta zuzendu beste gailurantz\n\n🔗 Gela berean ez bazaudete, gonbidapen-esteka
         parteka dezakezu menuko \"Gonbidatu lagunak\" atalean\n\n📢 Bat egin [ArcaneChat Kanal
         Ofiziala]rekin (%1$s) (ingelesez) garapen-egoerari buruzko berri guztiak izateko.</string>
+    <string name="supporter_badge_dialog_title">Babeslearen bereizgarria</string>
+    <string name="supporter_badge_dialog_message">%1$s-ek Delta Chat babesten du. Delta Chat kode irekiko proiektu independentea da, zu bezalako pertsonek babestua.</string>
 </resources>

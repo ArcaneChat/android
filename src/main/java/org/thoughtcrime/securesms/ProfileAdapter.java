@@ -213,6 +213,7 @@ public class ProfileAdapter extends RecyclerView.Adapter {
     } else if (holder.itemView instanceof ProfileAvatarItem) {
       ProfileAvatarItem item = (ProfileAvatarItem) holder.itemView;
       item.setAvatarClickListener(view -> clickListener.onAvatarClicked());
+      item.setBadgeClickListener(view -> clickListener.onSupporterBadgeClicked());
 
       boolean isVerified = dcChat != null && (dcChat.isSelfTalk() || dcChat.isDeviceTalk());
       if (!isVerified && dcContact != null) {
@@ -258,6 +259,8 @@ public class ProfileAdapter extends RecyclerView.Adapter {
     void onMemberLongClicked(int contactId);
 
     void onAvatarClicked();
+
+    void onSupporterBadgeClicked();
   }
 
   public void toggleMemberSelection(int contactId) {
