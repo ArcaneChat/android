@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Vie kuva</string>
+    <string name="pink">Vaaleanpunainen</string>
+    <string name="gray">Harmaa</string>
+    <string name="terms_n_privacy_policy">Ehdot ja tietosuojakäytäntö</string>
+    <string name="badge_advertise">Kannattajamerkkisi</string>
+    <string name="badge_advertise_summary">Kytke pois päältä piiloutuaksesi muilta.</string>
+    <string name="supporter_badge_dialog_title">Kannattajamerkki</string>
+    <string name="supporter_badge_dialog_message">%1$s on ArcaneChat-projektin tukija. ArcaneChat on itsenäinen avoimen lähdekoodin projekti, jota tukevat sinun kaltaiset ihmiset.</string>
+    <string name="device_welcome_message">🔮 Tervetuloa ArcaneChat✨\n\nYhteyden ottaminen ystäviin:\n\n🤳🏻 Napauta \"QR-koodi\" molempien laitteiden päänäytöstä. Valitse yhdestä laitteesta \"Skannaa QR-koodi\" ja osoita se toisella\n\n🔗 Jos et ole samassa huoneessa, voit jakaa kutsulinkin valikosta \"Kutsu ystäviä\"\n\n📢 Liity [Official ArcaneChat Channel](%1$s):hen (englanniksi) pysyäksesi ajan tasalla kehitystilanteesta.</string>
+    <string name="update_2_62ac">🔮 Mitä uutta?\n\n✦ Viestisi kulkevat nyt älykkäämmin, kun käytät useita releitä: yksi katkeaminen ei estä niitä\n\n✦ Lähetetyt kuvat ovat nyt parempilaatuisia\n\n✦ Parannettu integraatio Android 17:n kanssa\n\n✦ Salli globaaliin hakupalkkiin liitettyjen kutsulinkkien avaaminen ja yhteystietohaku\n\n✦ Useita virheenkorjauksia ja päivitettyjä käännöksiä\n\n\n💜 Lahjoita auttaaksesi meitä pysymään itsenäisinä ja tarjoamaan sinulle jatkossakin parannuksia: %1$s</string>
+</resources>

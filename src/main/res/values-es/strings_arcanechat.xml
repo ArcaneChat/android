@@ -4,6 +4,7 @@
     tools:ignore="MissingTranslation">
     <string name="pink">Rosa</string>
     <string name="gray">Gris</string>
+    <string name="menu_export_image">Exportar imagen</string>
     <string name="terms_n_privacy_policy">Términos y política de privacidad</string>
     <string name="badge_advertise">Tu insignia de apoyo</string>
     <string name="badge_advertise_summary">Desactívala para ocultarla a los demás.</string>

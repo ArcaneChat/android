@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">చిత్రాన్ని ఎగుమతి చేయండి</string>
+    <string name="pink">పింక్</string>
+    <string name="gray">బూడిద రంగు</string>
+    <string name="terms_n_privacy_policy">నిబంధనలు &amp; గోప్యతా విధానం</string>
+    <string name="badge_advertise">మీ మద్దతుదారు బ్యాడ్జ్</string>
+    <string name="badge_advertise_summary">ఇతరుల నుండి దాచడానికి ఆఫ్ చేయండి.</string>
+    <string name="supporter_badge_dialog_title">సపోర్టర్ బ్యాడ్జ్</string>
+    <string name="supporter_badge_dialog_message">%1$s ArcaneChat ప్రాజెక్ట్‌కు మద్దతుదారు. ArcaneChat అనేది మీలాంటి వ్యక్తులు మద్దతు ఇచ్చే స్వతంత్ర ఓపెన్ సోర్స్ ప్రాజెక్ట్.</string>
+    <string name="device_welcome_message">🔮 ArcaneChat✨కి స్వాగతం\n\nస్నేహితులతో పరిచయం పొందడానికి:\n\n🤳🏻 రెండు పరికరాల ప్రధాన స్క్రీన్‌పై \"QR కోడ్\" నొక్కండి. ఒక పరికరంలో \"QR కోడ్‌ని స్కాన్ చేయి\"ని ఎంచుకుని, మరొక పరికరంలో సూచించండి\n\n🔗 ఒకే గదిలో లేకుంటే, మీరు మెనులోని \"స్నేహితులను ఆహ్వానించు\" నుండి మీ ఆహ్వాన లింక్‌ను షేర్ చేయవచ్చు\n\n📢 డెవలప్‌మెంట్ స్టేటస్ గురించి అప్‌డేట్ చేయడానికి [Official ArcaneChat Channel](%1$s) (ఇంగ్లీష్‌లో)లో చేరండి.</string>
+    <string name="update_2_62ac">🔮 కొత్తవి ఏమిటి?\n\n✦ మీ మెసేజ్‌లు ఇప్పుడు బహుళ రిలేలను ఉపయోగిస్తున్నప్పుడు మరింత చురుగ్గా ప్రయాణిస్తాయి: ఒకటి కిందికి వెళ్లినా వాటిని ఆపదు\n\n✦ పంపిన చిత్రాలు ఇప్పుడు అధిక నాణ్యతను కలిగి ఉన్నాయి\n\n✦ Android 17తో మెరుగైన ఇంటిగ్రేషన్\n\n✦ గ్లోబల్ సెర్చ్ బార్ మరియు కాంటాక్ట్ సెర్చ్‌లో అతికించిన ఆహ్వాన లింక్‌లను తెరవడానికి అనుమతించండి\n\n✦ అనేక బగ్ పరిష్కారాలు మరియు నవీకరించబడిన అనువాదాలు\n\n\n💜 దయచేసి మాకు స్వతంత్రంగా ఉండటానికి మరియు మీకు మెరుగుదలలను అందించడంలో సహాయపడటానికి విరాళం ఇవ్వండి: %1$s</string>
+</resources>

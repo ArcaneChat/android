@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Eksportuj obraz</string>
+    <string name="pink">Różowy</string>
+    <string name="gray">Szary</string>
+    <string name="terms_n_privacy_policy">Warunki i Polityka prywatności</string>
+    <string name="badge_advertise">Twoja odznaka kibica</string>
+    <string name="badge_advertise_summary">Wyłącz, aby ukryć się przed innymi.</string>
+    <string name="supporter_badge_dialog_title">Odznaka kibica</string>
+    <string name="supporter_badge_dialog_message">%1$s jest zwolennikiem projektu ArcaneChat. ArcaneChat to niezależny projekt open source, wspierany przez ludzi takich jak Ty.</string>
+    <string name="device_welcome_message">🔮 Witamy w ArcaneChat✨\n\nAby skontaktować się ze znajomymi:\n\n🤳🏻 Kliknij „Kod QR” na ekranie głównym obu urządzeń. Wybierz „Skanuj kod QR” na jednym urządzeniu i skieruj go na drugie\n\n🔗 Jeśli nie jesteś w tym samym pokoju, możesz udostępnić link z zaproszeniem w menu „Zaproś znajomych”\n\n📢 Dołącz do [Official ArcaneChat Channel](%1$s) (w języku angielskim), aby na bieżąco informować o stanie rozwoju.</string>
+    <string name="update_2_62ac">🔮 Co nowego?\n\n✦ Twoje wiadomości przesyłane są teraz mądrzej, gdy korzystasz z wielu przekaźników: awaria jednego ich nie zatrzyma\n\n✦ Wysłane obrazy mają teraz wyższą jakość\n\n✦ Poprawiona integracja z Androidem 17\n\n✦ Zezwól na otwieranie linków z zaproszeniami wklejonych do globalnego paska wyszukiwania i wyszukiwania kontaktów\n\n✦ Kilka poprawek błędów i zaktualizowanych tłumaczeń\n\n\n💜 Przekaż darowiznę, aby pomóc nam zachować niezależność i nadal zapewniać ulepszenia: %1$s</string>
+</resources>

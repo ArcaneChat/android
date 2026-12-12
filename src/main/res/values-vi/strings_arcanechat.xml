@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Xuất hình ảnh</string>
+    <string name="pink">Hồng</string>
+    <string name="gray">Màu xám</string>
+    <string name="terms_n_privacy_policy">Điều khoản &amp; Chính sách quyền riêng tư</string>
+    <string name="badge_advertise">Huy hiệu người ủng hộ của bạn</string>
+    <string name="badge_advertise_summary">Tắt để ẩn với người khác.</string>
+    <string name="supporter_badge_dialog_title">Huy hiệu người ủng hộ</string>
+    <string name="supporter_badge_dialog_message">%1$s là người ủng hộ dự án ArcaneChat. ArcaneChat là một dự án nguồn mở độc lập, được hỗ trợ bởi những người như bạn.</string>
+    <string name="device_welcome_message">🔮 Chào mừng đến với ArcaneChat✨\n\nĐể liên lạc với bạn bè:\n\n🤳🏻 Nhấn vào \"Mã QR\" trên màn hình chính của cả hai thiết bị. Chọn \"Quét mã QR\" trên một thiết bị và trỏ nó vào thiết bị kia\n\n🔗 Nếu không ở cùng phòng, bạn có thể chia sẻ link mời của mình từ \"Mời bạn bè\" trong menu\n\n📢 Tham gia [Official ArcaneChat Channel](%1$s) (bằng tiếng Anh) để cập nhật tình hình phát triển.</string>
+    <string name="update_2_62ac">🔮 Có gì mới?\n\n✦ Tin nhắn của bạn giờ đây được truyền tải thông minh hơn khi sử dụng nhiều rơle: một nút chuyển tiếp sẽ không ngăn được chúng\n\n✦ Hình ảnh gửi bây giờ có chất lượng cao hơn\n\n✦ Cải thiện khả năng tích hợp với Android 17\n\n✦ Cho phép mở liên kết lời mời được dán vào thanh tìm kiếm chung và tìm kiếm liên hệ\n\n✦ Sửa một số lỗi và cập nhật bản dịch\n\n\n💜 Hãy quyên góp để giúp chúng tôi duy trì sự độc lập và tiếp tục mang đến cho bạn những cải tiến: %1$s</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">이미지 내보내기</string>
+    <string name="pink">핑크</string>
+    <string name="gray">그레이</string>
+    <string name="terms_n_privacy_policy">이용약관 및 개인정보 보호정책</string>
+    <string name="badge_advertise">당신의 후원자 배지</string>
+    <string name="badge_advertise_summary">다른 사람들로부터 숨기려면 끄세요.</string>
+    <string name="supporter_badge_dialog_title">서포터 뱃지</string>
+    <string name="supporter_badge_dialog_message">%1$s는 ArcaneChat 프로젝트의 후원자입니다. ArcaneChat는 여러분과 같은 사람들이 지원하는 독립적인 오픈 소스 프로젝트입니다.</string>
+    <string name="device_welcome_message">🔮 ArcaneChat에 오신 것을 환영합니다✨\n\n친구와 연락하려면:\n\n🤳🏻 두 기기의 메인 화면에서 \"QR 코드\"를 탭하세요. 한 장치에서 \"QR 코드 스캔\"을 선택하고 다른 장치를 가리킵니다.\n\n🔗 같은 방에 있지 않은 경우 메뉴의 \"친구 초대\"에서 초대 링크를 공유할 수 있습니다.\n\n📢 [Official ArcaneChat Channel](%1$s)(영문)에 가입하여 개발 상태에 대한 최신 소식을 받아보세요.</string>
+    <string name="update_2_62ac">🔮 새로운 소식은 무엇인가요?\n\n✦ 이제 여러 릴레이를 사용할 때 메시지가 더 스마트하게 전달됩니다. 하나가 내려가도 메시지가 멈추지 않습니다.\n\n✦ 이제 전송된 이미지의 품질이 더 높아졌습니다.\n\n✦ Android 17과의 통합 개선\n\n✦ 글로벌 검색창 및 연락처 검색에 붙여넣은 초대 링크 열기 허용\n\n✦ 몇 가지 버그 수정 및 번역 업데이트\n\n\n💜 우리가 독립을 유지하고 계속해서 개선할 수 있도록 기부해주세요: %1$s</string>
+</resources>

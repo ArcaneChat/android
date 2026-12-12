@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Exportați imaginea</string>
+    <string name="pink">roz</string>
+    <string name="gray">gri</string>
+    <string name="terms_n_privacy_policy">Termeni și Politică de confidențialitate</string>
+    <string name="badge_advertise">Insigna ta de susținător</string>
+    <string name="badge_advertise_summary">Opriți pentru a vă ascunde de ceilalți.</string>
+    <string name="supporter_badge_dialog_title">Insigna de suporter</string>
+    <string name="supporter_badge_dialog_message">%1$s este un susținător al proiectului ArcaneChat. ArcaneChat este un proiect independent open-source, susținut de oameni ca tine.</string>
+    <string name="device_welcome_message">🔮 Bun venit la ArcaneChat✨\n\nPentru a intra în contact cu prietenii:\n\n🤳🏻 Atingeți „Cod QR” pe ecranul principal al ambelor dispozitive. Alegeți „Scanați codul QR” pe un dispozitiv și îndreptați-l spre celălalt\n\n🔗 Dacă nu vă aflați în aceeași cameră, puteți partaja linkul de invitație din „Invitați prieteni” din meniu\n\n📢 Alăturați-vă [Official ArcaneChat Channel](%1$s) (în engleză) pentru a fi la curent cu starea dezvoltării.</string>
+    <string name="update_2_62ac">🔮 Ce este nou?\n\n✦ Mesajele dvs. călătoresc acum mai inteligent atunci când utilizați mai multe relee: unul care cade în jos nu le va opri\n\n✦ Imaginile trimise au acum o calitate mai bună\n\n✦ Integrare îmbunătățită cu Android 17\n\n✦ Permiteți deschiderea linkurilor de invitație lipite în bara de căutare globală și căutarea contactelor\n\n✦ Câteva remedieri de erori și traduceri actualizate\n\n\n💜 Vă rugăm să donați pentru a ne ajuta să rămânem independenți și să vă aducem în continuare îmbunătățiri: %1$s</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Esportazzjoni Immaġni</string>
+    <string name="pink">Roża</string>
+    <string name="gray">Griż</string>
+    <string name="terms_n_privacy_policy">Termini u Politika ta\' Privatezza</string>
+    <string name="badge_advertise">Il-badge tal-partitarju tiegħek</string>
+    <string name="badge_advertise_summary">Itfi biex taħbi minn ħaddieħor.</string>
+    <string name="supporter_badge_dialog_title">Badge tal-Partitarju</string>
+    <string name="supporter_badge_dialog_message">%1$s huwa sostenitur tal-proġett ArcaneChat. ArcaneChat huwa proġett ta \'sors miftuħ indipendenti, appoġġjat minn nies bħalek.</string>
+    <string name="device_welcome_message">🔮 Merħba għal ArcaneChat✨\n\nBiex tagħmel kuntatt mal-ħbieb:\n\n🤳🏻 Tektek \"QR code\" fuq l-iskrin prinċipali taż-żewġ apparati. Agħżel \"Scan QR Code\" fuq apparat wieħed, u ppuntah lejn l-ieħor\n\n🔗 Jekk mhux fl-istess kamra, tista\' taqsam il-link tal-istedina tiegħek minn \"Jistieden ħbieb\" fil-menu\n\n📢 Ingħaqad maż-[Official ArcaneChat Channel](%1$s) (bl-Ingliż) biex iżżomm ruħek aġġornat dwar l-istatus tal-iżvilupp.</string>
+    <string name="update_2_62ac">🔮 X\'hemm ġdid?\n\n✦ Il-messaġġi tiegħek issa jivvjaġġaw b\'mod aktar intelliġenti meta tuża diversi relays: wieħed li jinżel mhux se jwaqqafhom\n\n✦ Immaġini mibgħuta issa għandhom kwalità ogħla\n\n✦ Integrazzjoni mtejba ma \'Android 17\n\n✦ Ħalli tiftaħ links tal-istedina pasted fil-bar tat-tiftix globali u tfittxija ta \'kuntatt\n\n✦ Diversi bug fixes u traduzzjonijiet aġġornati\n\n\n💜 Jekk jogħġbok agħti donazzjoni biex tgħinna nibqgħu indipendenti u nkomplu nġibulkom titjib: %1$s</string>
+</resources>

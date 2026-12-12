@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Şəkli ixrac edin</string>
+    <string name="pink">Çəhrayı</string>
+    <string name="gray">Boz</string>
+    <string name="terms_n_privacy_policy">Şərtlər və Məxfilik Siyasəti</string>
+    <string name="badge_advertise">Sizin tərəfdar nişanınız</string>
+    <string name="badge_advertise_summary">Başqalarından gizlənmək üçün söndürün.</string>
+    <string name="supporter_badge_dialog_title">Dəstəkçi Nişanı</string>
+    <string name="supporter_badge_dialog_message">%1$s ArcaneChat layihəsinin tərəfdarıdır. ArcaneChat müstəqil açıq mənbəli layihədir və sizin kimi insanlar tərəfindən dəstəklənir.</string>
+    <string name="device_welcome_message">🔮 ArcaneChat✨-a xoş gəlmisiniz\n\nDostlarla əlaqə saxlamaq üçün:\n\n🤳🏻 Hər iki cihazın əsas ekranında \"QR kodu\" üzərinə klikləyin. Bir cihazda \"QR kodunu skan et\" seçin və onu digərinə yönəldin\n\n🔗 Eyni otaqda deyilsinizsə, menyuda \"Dostları dəvət et\" bölməsindən dəvət linkinizi paylaşa bilərsiniz.\n\n📢 İnkişaf statusundan xəbərdar olmaq üçün [Official ArcaneChat Channel](%1$s)-ə (İngilis dilində) qoşulun.</string>
+    <string name="update_2_62ac">🔮 Nə yenilik var?\n\n✦ Birdən çox rele istifadə edərkən mesajlarınız indi daha ağıllı səyahət edir: birinin aşağı düşməsi onları dayandırmayacaq\n\n✦ Göndərilən şəkillər artıq daha yüksək keyfiyyətə malikdir\n\n✦ Android 17 ilə təkmilləşdirilmiş inteqrasiya\n\n✦ Qlobal axtarış çubuğuna və əlaqə axtarışına yapışdırılmış dəvət keçidlərini açmağa icazə verin\n\n✦ Bir neçə səhv düzəlişləri və yenilənmiş tərcümələr\n\n\n💜 Müstəqil qalmağımıza və sizə təkmilləşdirmələr gətirməyə davam etməmizə kömək etmək üçün ianə edin: %1$s</string>
+</resources>

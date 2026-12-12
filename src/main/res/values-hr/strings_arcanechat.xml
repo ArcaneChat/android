@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Izvezi sliku</string>
+    <string name="pink">Ružičasta</string>
+    <string name="gray">Sivo</string>
+    <string name="terms_n_privacy_policy">Uvjeti &amp; Pravila privatnosti</string>
+    <string name="badge_advertise">Vaša značka navijača</string>
+    <string name="badge_advertise_summary">Isključite da biste se sakrili od drugih.</string>
+    <string name="supporter_badge_dialog_title">Bedž navijača</string>
+    <string name="supporter_badge_dialog_message">%1$s podržava projekt ArcaneChat. ArcaneChat je neovisni projekt otvorenog koda koji podržavaju ljudi poput vas.</string>
+    <string name="device_welcome_message">🔮 Dobro došli u ArcaneChat✨\n\nDa biste stupili u kontakt s prijateljima:\n\n🤳🏻 Dodirnite \"QR kod\" na glavnom ekranu oba uređaja. Odaberite \"Skeniraj QR kod\" na jednom uređaju i usmjerite ga na drugi\n\n🔗 Ako niste u istoj prostoriji, možete podijeliti vezu svoje pozivnice iz \"Pozovi prijatelje\" u izborniku\n\n📢 Pridružite se [Official ArcaneChat Channel](%1$s) (na engleskom) kako biste bili u tijeku s razvojnim statusom.</string>
+    <string name="update_2_62ac">🔮 Što je novo?\n\n✦ Vaše poruke sada putuju pametnije kada koristite više releja: jedan koji se spusti neće ih zaustaviti\n\n✦ Poslane slike sada imaju višu kvalitetu\n\n✦ Poboljšana integracija s Androidom 17\n\n✦ Omogućuje otvaranje poveznica pozivnica zalijepljenih u traku globalnog pretraživanja i pretraživanje kontakata\n\n✦ Nekoliko ispravaka grešaka i ažurirani prijevodi\n\n\n💜 Donirajte kako biste nam pomogli da ostanemo neovisni i nastavimo vam donositi poboljšanja: %1$s</string>
+</resources>

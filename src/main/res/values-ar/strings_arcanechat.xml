@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">تصدير الصورة</string>
+    <string name="pink">وردي</string>
+    <string name="gray">رمادي</string>
+    <string name="terms_n_privacy_policy">الشروط وسياسة الخصوصية</string>
+    <string name="badge_advertise">شارة الداعم الخاصة بك</string>
+    <string name="badge_advertise_summary">إيقاف للاختباء من الآخرين.</string>
+    <string name="supporter_badge_dialog_title">شارة الداعم</string>
+    <string name="supporter_badge_dialog_message">%1$s هو أحد الداعمين لمشروع ArcaneChat. ArcaneChat هو مشروع مستقل مفتوح المصدر، يدعمه أشخاص مثلك.</string>
+    <string name="device_welcome_message">🔮 مرحبًا بكم في ArcaneChat✨\n\nللتواصل مع الأصدقاء:\n\n🤳🏻 اضغط على \"رمز الاستجابة السريعة\" على الشاشة الرئيسية لكلا الجهازين. اختر \"مسح رمز الاستجابة السريعة\" على أحد الأجهزة، ثم قم بتوجيهه نحو الجهاز الآخر\n\n🔗 إذا لم تكن في نفس الغرفة، يمكنك مشاركة رابط الدعوة الخاص بك من \"دعوة الأصدقاء\" في القائمة\n\n📢 انضم إلى [Official ArcaneChat Channel](%1$s) (باللغة الإنجليزية) لتبقى على اطلاع بحالة التطوير.</string>
+    <string name="update_2_62ac">🔮 ما الجديد؟\n\n✦ تنتقل رسائلك الآن بشكل أكثر ذكاءً عند استخدام مرحلات متعددة: لن يوقفها نزول واحد\n\n✦ الصور المرسلة الآن ذات جودة أعلى\n\n✦ تحسين التكامل مع Android 17\n\n✦ السماح بفتح روابط الدعوة الملصقة في شريط البحث العالمي والبحث عن جهات الاتصال\n\n✦ العديد من إصلاحات الأخطاء والترجمات المحدثة\n\n\n💜 يرجى التبرع لمساعدتنا على البقاء مستقلين والاستمرار في تقديم التحسينات لك: %1$s</string>
+</resources>

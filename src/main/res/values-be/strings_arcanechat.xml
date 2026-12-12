@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Экспарт выявы</string>
+    <string name="pink">Ружовы</string>
+    <string name="gray">Шэры</string>
+    <string name="terms_n_privacy_policy">Умовы і Палітыка прыватнасці</string>
+    <string name="badge_advertise">Ваш значок прыхільніка</string>
+    <string name="badge_advertise_summary">Выключыце, каб схавацца ад іншых.</string>
+    <string name="supporter_badge_dialog_title">Значок прыхільніка</string>
+    <string name="supporter_badge_dialog_message">%1$s з\'яўляецца прыхільнікам праекта ArcaneChat. ArcaneChat - гэта незалежны праект з адкрытым зыходным кодам, які падтрымліваецца такімі людзьмі, як вы.</string>
+    <string name="device_welcome_message">🔮 Сардэчна запрашаем у ArcaneChat✨\n\nКаб звязацца з сябрамі:\n\n🤳🏻 Націсніце «QR-код» на галоўным экране абодвух прылад. Выберыце «Сканаваць QR-код» на адной прыладзе і накіруйце яе на другую\n\n🔗 Калі вы не знаходзіцеся ў адным пакоі, вы можаце падзяліцца спасылкай на запрашэнне ў раздзеле \"Запрасіць сяброў\" у меню\n\n📢 Далучайцеся да [Official ArcaneChat Channel](%1$s) (на англійскай мове), каб быць у курсе стану распрацоўкі.</string>
+    <string name="update_2_62ac">🔮 Што новага?\n\n✦ Вашы паведамленні цяпер перамяшчаюцца разумней пры выкарыстанні некалькіх рэле: адключэнне аднаго не спыніць іх\n\n✦ Дасланыя выявы цяпер маюць больш высокую якасць\n\n✦ Палепшаная інтэграцыя з Android 17\n\n✦ Дазволіць адкрываць спасылкі з запрашэннямі, устаўленыя ў радок глабальнага пошуку і пошук кантактаў\n\n✦ Некалькі выпраўленняў памылак і абноўленыя пераклады\n\n\n💜 Калі ласка, ахвяруйце, каб дапамагчы нам заставацца незалежнымі і працягваць прыносіць вам паляпшэнні: %1$s</string>
+</resources>

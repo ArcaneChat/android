@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">导出图片</string>
+    <string name="pink">粉色</string>
+    <string name="gray">灰色</string>
+    <string name="terms_n_privacy_policy">条款和隐私政策</string>
+    <string name="badge_advertise">您的支持者徽章</string>
+    <string name="badge_advertise_summary">关闭以躲避他人。</string>
+    <string name="supporter_badge_dialog_title">支持者徽章</string>
+    <string name="supporter_badge_dialog_message">%1$s 是 ArcaneChat 项目的支持者。 ArcaneChat 是一个独立的开源项目，得到了像您这样的人的支持。</string>
+    <string name="device_welcome_message">🔮欢迎来到ArcaneChat✨\n\n与朋友取得联系：\n\n🤳🏻 在两台设备的主屏幕上点击“二维码”。在一台设备上选择“扫描二维码”，然后将其指向另一台设备\n\n🔗 如果不在同一个房间，您可以通过菜单中的“邀请朋友”分享您的邀请链接\n\n📢 加入[Official ArcaneChat Channel](%1$s)（英文）以了解最新的开发状态。</string>
+    <string name="update_2_62ac">🔮 有什么新鲜事吗？\n\n✦ 现在，使用多个中继时，您的消息传输会更加智能：一个中继发生故障也不会阻止它们\n\n✦ 发送的图像现在具有更高的质量\n\n✦ 改进了与 Android 17 的集成\n\n✦ 允许打开粘贴在全局搜索栏和联系人搜索中的邀请链接\n\n✦ 多个错误修复和更新的翻译\n\n\n💜 请捐款以帮助我们保持独立并继续为您带来改进：%1$s</string>
+</resources>

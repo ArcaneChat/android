@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Görüntüyü Dışa Aktar</string>
+    <string name="pink">Pembe</string>
+    <string name="gray">Gri</string>
+    <string name="terms_n_privacy_policy">Şartlar ve Gizlilik Politikası</string>
+    <string name="badge_advertise">Destekçi rozetiniz</string>
+    <string name="badge_advertise_summary">Başkalarından saklanmak için kapatın.</string>
+    <string name="supporter_badge_dialog_title">Destekçi Rozeti</string>
+    <string name="supporter_badge_dialog_message">%1$s, ArcaneChat projesinin destekçisidir. ArcaneChat sizin gibi insanlar tarafından desteklenen bağımsız bir açık kaynaklı projedir.</string>
+    <string name="device_welcome_message">🔮ArcaneChat✨\'ye hoş geldiniz\n\nArkadaşlarınızla iletişime geçmek için:\n\n🤳🏻 Her iki cihazın ana ekranındaki \"QR code\"a dokunun. Bir cihazda \"QR Kodunu Tara\"yı seçin ve diğerine doğrultun\n\n🔗Aynı odada değilseniz menüdeki \"Arkadaşlarını Davet Et\" kısmından davet bağlantınızı paylaşabilirsiniz.\n\n📢 Geliştirme durumu hakkında güncel bilgilere sahip olmak için [Official ArcaneChat Channel](%1$s)\'ye (İngilizce) katılın.</string>
+    <string name="update_2_62ac">🔮 Yenilikler neler?\n\n✦ Birden fazla aktarıcı kullanıldığında mesajlarınız artık daha akıllı bir şekilde iletiliyor: bir tanesinin devre dışı kalması onları durdurmayacak\n\n✦ Gönderilen görsellerin kalitesi artık daha yüksek\n\n✦ Android 17 ile geliştirilmiş entegrasyon\n\n✦ Genel arama çubuğuna ve kişi aramasına yapıştırılan davet bağlantılarının açılmasına izin ver\n\n✦ Çeşitli hata düzeltmeleri ve güncellenmiş çeviriler\n\n\n💜 Bağımsız kalmamıza ve size iyileştirmeler sunmaya devam etmemize yardımcı olmak için lütfen bağış yapın: %1$s</string>
+</resources>

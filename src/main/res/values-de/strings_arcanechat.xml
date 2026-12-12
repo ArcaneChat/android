@@ -4,6 +4,7 @@
     tools:ignore="MissingTranslation">
     <string name="pink">Rosa</string>
     <string name="gray">Grau</string>
+    <string name="menu_export_image">Bild exportieren</string>
     <string name="terms_n_privacy_policy">Nutzungsbedingungen und Datenschutzerklärung</string>
     <string name="badge_advertise">Dein Unterstützer-Abzeichen</string>
     <string name="badge_advertise_summary">Deaktiviere diese Option, um es vor anderen zu verbergen.</string>
@@ -12,4 +13,5 @@
 
     <!-- device messages for updates -->
     <string name="device_welcome_message">🔮 Willkommen bei ArcaneChat✨\n\nUm mit Freunden in Kontakt zu treten:\n\n🤳🏻Tippe auf dem Startbildschirm beider Geräte auf „QR-Code“. Wähle auf einem Gerät „QR-Code scannen“ und richte die Kamera auf das andere.\n\n🔗 Falls ihr euch nicht im selben Raum befindet, teilt euren Einladungslink über „Freunde einladen“ im Menü.\n\n📢Tritt dem [Offiziellen ArcaneChat-Kanal](%1$s) (auf Englisch) bei, um über die App-Entwicklung auf dem Laufenden zu bleiben.</string>
+    <string name="update_2_62ac">🔮 Was gibt es Neues?\n\n✦ Ihre Nachrichten werden jetzt intelligenter übertragen, wenn Sie mehrere Relais verwenden: Ein Ausfall stoppt sie nicht\n\n✦ Gesendete Bilder haben jetzt eine höhere Qualität\n\n✦ Verbesserte Integration mit Android 17\n\n✦ Erlauben Sie das Öffnen von Einladungslinks, die in die globale Suchleiste und die Kontaktsuche eingefügt werden\n\n✦ Mehrere Fehlerbehebungen und aktualisierte Übersetzungen\n\n\n💜 Bitte spenden Sie, damit wir unabhängig bleiben und Ihnen weiterhin Verbesserungen bringen können: %1$s</string>
 </resources>

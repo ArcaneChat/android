@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Eksportuoti vaizdą</string>
+    <string name="pink">Rožinė</string>
+    <string name="gray">Pilka</string>
+    <string name="terms_n_privacy_policy">Sąlygos ir privatumo politika</string>
+    <string name="badge_advertise">Jūsų rėmėjo ženklelis</string>
+    <string name="badge_advertise_summary">Išjunkite, kad pasislėptumėte nuo kitų.</string>
+    <string name="supporter_badge_dialog_title">Rėmėjo ženklelis</string>
+    <string name="supporter_badge_dialog_message">%1$s yra projekto ArcaneChat rėmėjas. ArcaneChat yra nepriklausomas atvirojo kodo projektas, palaikomas tokių žmonių kaip jūs.</string>
+    <string name="device_welcome_message">🔮 Sveiki atvykę į ArcaneChat✨\n\nNorėdami susisiekti su draugais:\n\n🤳🏻 Pagrindiniame abiejų įrenginių ekrane palieskite „QR kodas“. Viename įrenginyje pasirinkite „Nuskaityti QR kodą“ ir nukreipkite jį į kitą\n\n🔗 Jei nesate tame pačiame kambaryje, galite pasidalinti savo kvietimo nuoroda iš meniu „Pakviesti draugus“\n\n📢 Prisijunkite prie [Official ArcaneChat Channel](%1$s) (anglų kalba), kad gautumėte naujausią informaciją apie kūrimo būseną.</string>
+    <string name="update_2_62ac">🔮 Kas naujo?\n\n✦ Dabar jūsų pranešimai keliauja išmaniau, kai naudojate kelias reles: viena nukritusi jų nesustabdys\n\n✦ Dabar išsiųsti vaizdai yra aukštesnės kokybės\n\n✦ Patobulinta integracija su Android 17\n\n✦ Leisti atidaryti kvietimų nuorodas, įklijuotas visuotinėje paieškos juostoje ir kontaktų paieškoje\n\n✦ Keli klaidų pataisymai ir atnaujinti vertimai\n\n\n💜 Prašome paaukoti, kad padėtumėte mums išlikti nepriklausomiems ir toliau teikti jums patobulinimus: %1$s</string>
+</resources>

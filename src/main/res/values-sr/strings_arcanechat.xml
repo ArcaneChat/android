@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Извези слику</string>
+    <string name="pink">Пинк</string>
+    <string name="gray">Греи</string>
+    <string name="terms_n_privacy_policy">Услови и политика приватности</string>
+    <string name="badge_advertise">Ваша навијачка значка</string>
+    <string name="badge_advertise_summary">Искључите да бисте се сакрили од других.</string>
+    <string name="supporter_badge_dialog_title">Беџ подршке</string>
+    <string name="supporter_badge_dialog_message">%1$s је присталица пројекта ArcaneChat. ArcaneChat је независни пројекат отвореног кода, који подржавају људи попут вас.</string>
+    <string name="device_welcome_message">🔮 Добродошли у ArcaneChat✨\n\nДа бисте ступили у контакт са пријатељима:\n\n🤳🏻 Додирните „КР код“ на главном екрану оба уређаја. Изаберите „Скенирај КР код“ на једном уређају и усмерите га на други\n\n🔗 Ако нисте у истој просторији, можете да поделите свој позивни линк из „Позови пријатеље“ у менију\n\n📢 Придружите се [Official ArcaneChat Channel](%1$s) (на енглеском) да бисте били у току са развојним статусом.</string>
+    <string name="update_2_62ac">🔮 Шта има ново?\n\n✦ Ваше поруке сада путују паметније када користите више релеја: један пад неће их зауставити\n\n✦ Послате слике сада имају виши квалитет\n\n✦ Побољшана интеграција са Андроидом 17\n\n✦ Дозволите отварање линкова за позивнице залепљене у траку за глобалну претрагу и претрагу контаката\n\n✦ Неколико исправки грешака и ажурираних превода\n\n\n💜 Молимо вас да донирате како бисте нам помогли да останемо независни и наставимо да вам доносимо побољшања: %1$s</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">هەناردەکردنی وێنە</string>
+    <string name="pink">پەمەیی</string>
+    <string name="gray">خۆڵەمێشی</string>
+    <string name="terms_n_privacy_policy">مەرجەکان و سیاسەتی پاراستنی نهێنی</string>
+    <string name="badge_advertise">نیشانەی لایەنگرەکەت</string>
+    <string name="badge_advertise_summary">بیکوژێنەرەوە بۆ ئەوەی لە کەسانی تر بشاریتەوە.</string>
+    <string name="supporter_badge_dialog_title">نیشانەی لایەنگر</string>
+    <string name="supporter_badge_dialog_message">%1$s لایەنگری پڕۆژەی ArcaneChat ە. ArcaneChat پڕۆژەیەکی سەربەخۆی سەرچاوە کراوەیە، لەلایەن کەسانی وەک تۆوە پشتگیری دەکرێت.</string>
+    <string name="device_welcome_message">🔮 بەخێربێن بۆ ArcaneChat✨\n\nبۆ پەیوەندیکردن لەگەڵ هاوڕێیان:\n\n🤳🏻 لەسەر شاشەی سەرەکی هەردوو ئامێرەکە پەنجە بنێ بە \"QR code\". لە ئامێرێکدا \"Scan QR Code\" هەڵبژێرە، و ئاماژەی پێبدە بۆ ئامێرەکەی تر\n\n🔗 ئەگەر لە یەک ژووردا نەبوو، دەتوانیت لینکی بانگهێشتنامەکەت لە \"Invite friends\" لە مینیودا شەیر بکەیت\n\n📢 بەشداربە لە [Official ArcaneChat Channel](%1$s) (بە ئینگلیزی) بۆ ئەوەی بەردەوام ئاگاداری دۆخی گەشەپێدان.</string>
+    <string name="update_2_62ac">🔮 چی نوێیە؟\n\n✦ ئێستا نامەکانت زیرەکتر دەڕۆن لەکاتی بەکارهێنانی چەندین ڕێلەی: یەکێکیان کە دەچێتە خوارەوە نایانوەستێنێت\n\n✦ وێنەی نێردراو ئێستا کوالیتی بەرزترە\n\n✦ باشترکردنی یەکخستنی لەگەڵ ئەندرۆید ١٧\n\n✦ ڕێگە بدە بە کردنەوەی بەستەری بانگهێشتنامە کە لە پەڕەی گەڕانی جیهانیدا لێدراون و گەڕانی پەیوەندی\n\n✦ چەندین چاککردنی هەڵە و وەرگێڕانی نوێکراوە\n\n\n💜 تکایە بەخشین بکەن بۆ ئەوەی هاوکارمان بن لە سەربەخۆیی بمێنینەوە و بەردەوام بین لە هێنانی پێشکەوتنەکانتان: %1$s</string>
+</resources>

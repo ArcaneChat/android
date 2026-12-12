@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">ייצוא תמונה</string>
+    <string name="pink">ורוד</string>
+    <string name="gray">אפור</string>
+    <string name="terms_n_privacy_policy">תנאים ומדיניות פרטיות</string>
+    <string name="badge_advertise">תג התומך שלך</string>
+    <string name="badge_advertise_summary">כבה כדי להסתיר מאחרים.</string>
+    <string name="supporter_badge_dialog_title">תג תומך</string>
+    <string name="supporter_badge_dialog_message">%1$s הוא תומך בפרויקט ArcaneChat. ArcaneChat הוא פרויקט עצמאי בקוד פתוח, הנתמך על ידי אנשים כמוך.</string>
+    <string name="device_welcome_message">🔮 ברוכים הבאים ל-ArcaneChat✨\n\nליצירת קשר עם חברים:\n\n🤳🏻 הקש על \"קוד QR\" במסך הראשי של שני המכשירים. בחר \"סרוק קוד QR\" במכשיר אחד, והפנה אותו לעבר השני\n\n🔗 אם לא באותו חדר, אתה יכול לשתף את קישור ההזמנה שלך מ\"הזמן חברים\" בתפריט\n\n📢 הצטרף ל-[Official ArcaneChat Channel](%1$s) (באנגלית) כדי להתעדכן לגבי מצב הפיתוח.</string>
+    <string name="update_2_62ac">🔮 מה חדש?\n\n✦ ההודעות שלך עוברות כעת בצורה חכמה יותר בעת שימוש במספר ממסרים: ירידה אחת לא תעצור אותן\n\n✦ תמונות שנשלחו כעת באיכות גבוהה יותר\n\n✦ שילוב משופר עם אנדרואיד 17\n\n✦ אפשר לפתוח קישורי הזמנה שהודבקו בסרגל החיפוש הגלובלי וחיפוש אנשי קשר\n\n✦ מספר תיקוני באגים ותרגומים מעודכנים\n\n\n💜 אנא תרמו כדי לעזור לנו להישאר עצמאיים ולהמשיך להביא לכם שיפורים: %1$s</string>
+</resources>

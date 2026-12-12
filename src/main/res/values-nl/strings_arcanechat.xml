@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Afbeelding exporteren</string>
+    <string name="pink">Roze</string>
+    <string name="gray">Grijs</string>
+    <string name="terms_n_privacy_policy">Voorwaarden en privacybeleid</string>
+    <string name="badge_advertise">Jouw supportersbadge</string>
+    <string name="badge_advertise_summary">Schakel uit om je voor anderen te verbergen.</string>
+    <string name="supporter_badge_dialog_title">Supporter-badge</string>
+    <string name="supporter_badge_dialog_message">%1$s is ondersteuner van het ArcaneChat-project. ArcaneChat is een onafhankelijk open-sourceproject, ondersteund door mensen zoals jij.</string>
+    <string name="device_welcome_message">🔮Welkom bij ArcaneChat✨\n\nOm in contact te komen met vrienden:\n\n🤳🏻 Tik op \"QR-code\" op het hoofdscherm van beide apparaten. Kies \"QR-code scannen\" op het ene apparaat en richt het op het andere\n\n🔗 Als u zich niet in dezelfde kamer bevindt, kunt u uw uitnodigingslink delen via \'Vrienden uitnodigen\' in het menu\n\n📢 Sluit je aan bij de [Official ArcaneChat Channel](%1$s) (in het Engels) om op de hoogte te blijven van de ontwikkelingsstatus.</string>
+    <string name="update_2_62ac">🔮 Wat is er nieuw?\n\n✦ Uw berichten worden nu slimmer verzonden als u meerdere relais gebruikt: één bericht dat naar beneden gaat, houdt ze niet tegen\n\n✦ Verzonden afbeeldingen hebben nu een hogere kwaliteit\n\n✦ Verbeterde integratie met Android 17\n\n✦ Sta toe om uitnodigingslinks te openen die in de algemene zoekbalk zijn geplakt en om contactpersonen te zoeken\n\n✦ Verschillende bugfixes en bijgewerkte vertalingen\n\n\n💜 Doneer alstublieft om ons te helpen onafhankelijk te blijven en u verbeteringen te blijven brengen: %1$s</string>
+</resources>

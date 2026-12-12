@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Εξαγωγή εικόνας</string>
+    <string name="pink">Ροζ</string>
+    <string name="gray">Γκρι</string>
+    <string name="terms_n_privacy_policy">Όροι &amp; Πολιτική Απορρήτου</string>
+    <string name="badge_advertise">Το σήμα υποστηρικτή σας</string>
+    <string name="badge_advertise_summary">Απενεργοποιήστε για να κρυφτείτε από τους άλλους.</string>
+    <string name="supporter_badge_dialog_title">Σήμα υποστηρικτή</string>
+    <string name="supporter_badge_dialog_message">Ο %1$s είναι υποστηρικτής του έργου ArcaneChat. Το ArcaneChat είναι ένα ανεξάρτητο έργο ανοιχτού κώδικα, που υποστηρίζεται από ανθρώπους σαν εσάς.</string>
+    <string name="device_welcome_message">🔮 Καλώς ήρθατε στο ArcaneChat✨\n\nΓια να έρθετε σε επαφή με φίλους:\n\n🤳🏻 Πατήστε \"Κωδικός QR\" στην κύρια οθόνη και των δύο συσκευών. Επιλέξτε \"Σάρωση κωδικού QR\" σε μια συσκευή και στρέψτε το στην άλλη\n\n🔗 Εάν δεν βρίσκεστε στο ίδιο δωμάτιο, μπορείτε να μοιραστείτε τον σύνδεσμο πρόσκλησής σας από το \"Πρόσκληση φίλων\" στο μενού\n\n📢 Join the [Official ArcaneChat Channel](%1$s) (in English) to keep updated about the development status.</string>
+    <string name="update_2_62ac">🔮 Τι νέο υπάρχει;\n\n✦ Τα μηνύματά σας ταξιδεύουν τώρα πιο έξυπνα όταν χρησιμοποιείτε πολλαπλά ρελέ: ένα που πηγαίνει κάτω δεν θα τα σταματήσει\n\n✦ Οι απεσταλμένες εικόνες έχουν πλέον υψηλότερη ποιότητα\n\n✦ Βελτιωμένη ενσωμάτωση με το Android 17\n\n✦ Να επιτρέπεται το άνοιγμα συνδέσμων προσκλήσεων που έχουν επικολληθεί στην καθολική γραμμή αναζήτησης και αναζήτησης επαφών\n\n✦ Αρκετές διορθώσεις σφαλμάτων και ενημερωμένες μεταφράσεις\n\n\n💜 Κάντε δωρεά για να μας βοηθήσετε να παραμείνουμε ανεξάρτητοι και να συνεχίσουμε να σας φέρνουμε βελτιώσεις: %1$s</string>
+</resources>

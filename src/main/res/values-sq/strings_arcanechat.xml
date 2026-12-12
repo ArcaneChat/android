@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Eksporto imazhin</string>
+    <string name="pink">Rozë</string>
+    <string name="gray">Gri</string>
+    <string name="terms_n_privacy_policy">Kushtet dhe Politika e Privatësisë</string>
+    <string name="badge_advertise">Distinktivi juaj mbështetës</string>
+    <string name="badge_advertise_summary">Fikni për t\'u fshehur nga të tjerët.</string>
+    <string name="supporter_badge_dialog_title">Distinktivi i mbështetësit</string>
+    <string name="supporter_badge_dialog_message">%1$s është një mbështetës i projektit ArcaneChat. ArcaneChat është një projekt i pavarur me burim të hapur, i mbështetur nga njerëz si ju.</string>
+    <string name="device_welcome_message">🔮 Mirë se vini në ArcaneChat✨\n\nPër të kontaktuar me miqtë:\n\n🤳🏻 Prekni \"QR code\" në ekranin kryesor të të dy pajisjeve. Zgjidhni \"Skano kodin QR\" në një pajisje dhe drejtojeni te tjetra\n\n🔗 Nëse nuk jeni në të njëjtën dhomë, mund të ndani lidhjen tuaj të ftesës nga \"Ftoni miqtë\" në meny\n\n📢 Bashkohuni me [Official ArcaneChat Channel](%1$s) (në anglisht) për të mbajtur të përditësuar statusin e zhvillimit.</string>
+    <string name="update_2_62ac">🔮 Çfarë ka të re?\n\n✦ Mesazhet tuaja tani udhëtojnë më inteligjente kur përdorni reletë të shumëfishta: një rënie nuk do t\'i ndalojë ato\n\n✦ Imazhet e dërguara tani kanë cilësi më të lartë\n\n✦ Integrim i përmirësuar me Android 17\n\n✦ Lejoni hapjen e lidhjeve të ftesave të ngjitura në shiritin e kërkimit global dhe kërkimin e kontakteve\n\n✦ Disa rregullime të gabimeve dhe përkthime të përditësuara\n\n\n💜 Ju lutemi dhuroni për të na ndihmuar të qëndrojmë të pavarur dhe të vazhdojmë t\'ju sjellim përmirësime: %1$s</string>
+</resources>

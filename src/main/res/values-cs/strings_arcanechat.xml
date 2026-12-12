@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Export obrázku</string>
+    <string name="pink">Růžová</string>
+    <string name="gray">Šedá</string>
+    <string name="terms_n_privacy_policy">Podmínky a zásady ochrany osobních údajů</string>
+    <string name="badge_advertise">Váš odznak příznivce</string>
+    <string name="badge_advertise_summary">Vypněte, abyste se skryli před ostatními.</string>
+    <string name="supporter_badge_dialog_title">Odznak podporovatele</string>
+    <string name="supporter_badge_dialog_message">%1$s je podporovatelem projektu ArcaneChat. ArcaneChat je nezávislý open-source projekt podporovaný lidmi, jako jste vy.</string>
+    <string name="device_welcome_message">🔮 Vítejte v ArcaneChat✨\n\nChcete-li se spojit s přáteli:\n\n🤳🏻 Klepněte na \"QR kód\" na hlavní obrazovce obou zařízení. Na jednom zařízení zvolte „Skenovat QR kód“ a namiřte jej na druhé\n\n🔗 Pokud nejste ve stejné místnosti, můžete sdílet odkaz na pozvánku z nabídky „Pozvat přátele“\n\n📢 Připojte se k [Official ArcaneChat Channel](%1$s) (v angličtině), abyste byli informováni o stavu vývoje.</string>
+    <string name="update_2_62ac">🔮 Co je nového?\n\n✦ Vaše zprávy nyní putují chytřeji, když používáte více relé: jedno stažené je nezastaví\n\n✦ Odeslané obrázky mají nyní vyšší kvalitu\n\n✦ Vylepšená integrace se systémem Android 17\n\n✦ Povolit otevírání odkazů na pozvánky vložené do globálního vyhledávacího panelu a vyhledávání kontaktů\n\n✦ Několik oprav chyb a aktualizované překlady\n\n\n💜 Přispějte, abyste nám pomohli zůstat nezávislí a nadále vám přinášet vylepšení: %1$s</string>
+</resources>

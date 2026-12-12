@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Kép exportálása</string>
+    <string name="pink">Rózsaszín</string>
+    <string name="gray">Szürke</string>
+    <string name="terms_n_privacy_policy">Feltételek és adatvédelmi szabályzat</string>
+    <string name="badge_advertise">A támogatói jelvényed</string>
+    <string name="badge_advertise_summary">Kapcsolja ki, hogy elrejtőzzön mások elől.</string>
+    <string name="supporter_badge_dialog_title">Támogatói jelvény</string>
+    <string name="supporter_badge_dialog_message">A %1$s a ArcaneChat projekt támogatója. A ArcaneChat egy független nyílt forráskódú projekt, amelyet olyan emberek támogatnak, mint te.</string>
+    <string name="device_welcome_message">🔮 Üdvözöljük a ArcaneChat✨ oldalon\n\nKapcsolatfelvétel a barátokkal:\n\n🤳🏻 Érintse meg a „QR-kód” lehetőséget mindkét eszköz főképernyőjén. Válassza a „QR Code beolvasása” lehetőséget az egyik eszközön, és mutasson rá a másikra\n\n🔗 Ha nem ugyanabban a szobában, akkor megoszthatja meghívó linkjét a menü \"Ismerősök meghívása\" menüpontjában.\n\n📢 Csatlakozz a [Official ArcaneChat Channel](%1$s)-hez (angolul), hogy értesülj a fejlesztés állapotáról.</string>
+    <string name="update_2_62ac">🔮 Mi az újdonság?\n\n✦ Üzenetei immár okosabbak, ha több közvetítőt használnak: egyetlen leállás sem akadályozza meg őket\n\n✦ Az elküldött képek jobb minőségűek\n\n✦ Továbbfejlesztett integráció az Android 17 rendszerrel\n\n✦ Engedélyezze a globális keresősávba beillesztett meghívó linkek megnyitását és a névjegykeresést\n\n✦ Számos hibajavítás és frissített fordítás\n\n\n💜 Kérjük, adakozzon, hogy független maradhassunk, és továbbra is fejlesztéseket hozhasson Önnek: %1$s</string>
+</resources>

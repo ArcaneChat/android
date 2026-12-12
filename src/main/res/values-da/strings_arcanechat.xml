@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Eksporter billede</string>
+    <string name="pink">Pink</string>
+    <string name="gray">Grå</string>
+    <string name="terms_n_privacy_policy">Vilkår og privatlivspolitik</string>
+    <string name="badge_advertise">Dit supportermærke</string>
+    <string name="badge_advertise_summary">Sluk for at gemme sig for andre.</string>
+    <string name="supporter_badge_dialog_title">Supportermærke</string>
+    <string name="supporter_badge_dialog_message">%1$s er tilhænger af ArcaneChat-projektet. ArcaneChat er et uafhængigt open source-projekt, støttet af folk som dig.</string>
+    <string name="device_welcome_message">🔮 Velkommen til ArcaneChat✨\n\nFor at komme i kontakt med venner:\n\n🤳🏻 Tryk på \"QR-kode\" på hovedskærmen på begge enheder. Vælg \"Scan QR-kode\" på den ene enhed, og peg den mod den anden\n\n🔗 Hvis du ikke er i samme rum, kan du dele dit invitationslink fra \"Inviter venner\" i menuen\n\n📢 Tilmeld dig [Official ArcaneChat Channel](%1$s) (på engelsk) for at holde dig opdateret om udviklingsstatus.</string>
+    <string name="update_2_62ac">🔮 Hvad er nyt?\n\n✦ Dine beskeder rejser nu smartere, når du bruger flere relæer: Et, der går ned, stopper dem ikke\n\n✦ Sendte billeder har nu højere kvalitet\n\n✦ Forbedret integration med Android 17\n\n✦ Tillad at åbne invitationslinks indsat i den globale søgelinje og kontaktsøgning\n\n✦ Adskillige fejlrettelser og opdaterede oversættelser\n\n\n💜 Donér venligst for at hjælpe os med at forblive uafhængige og fortsætte med at bringe dig forbedringer: %1$s</string>
+</resources>

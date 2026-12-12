@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">صادرات تصویر</string>
+    <string name="pink">صورتی</string>
+    <string name="gray">خاکستری</string>
+    <string name="terms_n_privacy_policy">شرایط و سیاست حفظ حریم خصوصی</string>
+    <string name="badge_advertise">نشان حامی شما</string>
+    <string name="badge_advertise_summary">خاموش کنید تا از دیگران پنهان شوید.</string>
+    <string name="supporter_badge_dialog_title">نشان حامی</string>
+    <string name="supporter_badge_dialog_message">%1$s حامی پروژه ArcaneChat است. ArcaneChat یک پروژه منبع باز مستقل است که توسط افرادی مانند شما پشتیبانی می شود.</string>
+    <string name="device_welcome_message">🔮 به ArcaneChat✨ خوش آمدید\n\nبرای ارتباط با دوستان:\n\n🤳🏻 روی \"کد QR\" در صفحه اصلی هر دو دستگاه ضربه بزنید. \"اسکن کد QR\" را در یک دستگاه انتخاب کنید و آن را به سمت دیگری بگیرید\n\n🔗 اگر در یک اتاق نیستید، می توانید پیوند دعوت خود را از \"دعوت دوستان\" در منو به اشتراک بگذارید\n\n📢 برای اطلاع از وضعیت توسعه به [Official ArcaneChat Channel](%1$s) (به زبان انگلیسی) بپیوندید.</string>
+    <string name="update_2_62ac">🔮 چه خبر؟\n\n✦ پیام‌های شما اکنون هنگام استفاده از چند رله هوشمندتر حرکت می‌کنند: پایین آمدن یکی مانع آنها نمی‌شود\n\n✦ تصاویر ارسالی اکنون کیفیت بالاتری دارند\n\n✦ ادغام بهبود یافته با اندروید 17\n\n✦ اجازه باز کردن پیوندهای دعوت چسبانده شده در نوار جستجوی جهانی و جستجوی مخاطبین\n\n✦ چندین رفع اشکال و ترجمه های به روز شده\n\n\n💜 لطفا کمک مالی کنید تا به ما کمک کنید مستقل بمانیم و به بهبودهای شما ادامه دهیم: %1$s</string>
+</resources>

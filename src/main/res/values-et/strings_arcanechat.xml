@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Ekspordi pilt</string>
+    <string name="pink">Roosa</string>
+    <string name="gray">Hall</string>
+    <string name="terms_n_privacy_policy">Tingimused ja privaatsuspoliitika</string>
+    <string name="badge_advertise">Teie toetaja märk</string>
+    <string name="badge_advertise_summary">Teiste eest peitmiseks lülitage see välja.</string>
+    <string name="supporter_badge_dialog_title">Toetaja märk</string>
+    <string name="supporter_badge_dialog_message">%1$s on projekti ArcaneChat toetaja. ArcaneChat on sõltumatu avatud lähtekoodiga projekt, mida toetavad teiesugused inimesed.</string>
+    <string name="device_welcome_message">🔮 Tere tulemast saidile ArcaneChat✨\n\nSõpradega ühenduse võtmiseks:\n\n🤳🏻 Puudutage mõlema seadme põhiekraanil nuppu \"QR-kood\". Valige ühes seadmes \"Skanni QR-kood\" ja suunake see teisele\n\n🔗 Kui te ei viibi samas ruumis, saate oma kutselinki jagada menüüs \"Kutsu sõpru\"\n\n📢 Liituge [Official ArcaneChat Channel](%1$s)-ga (inglise keeles), et olla kursis arenduse olekuga.</string>
+    <string name="update_2_62ac">🔮 Mida uut?\n\n✦ Teie sõnumid liiguvad nüüd nutikamalt, kui kasutate mitut releed: üks allakukkumine ei peata neid\n\n✦ Saadetud piltidel on nüüd parem kvaliteet\n\n✦ Täiustatud integratsioon Android 17-ga\n\n✦ Võimaldab avada globaalsele otsinguribale kleebitud kutselinke ja kontaktiotsingut\n\n✦ Mitu veaparandust ja värskendatud tõlkeid\n\n\n💜 Palun annetage, et aidata meil jääda sõltumatuks ja pakkuda teile jätkuvalt täiustusi: %1$s</string>
+</resources>

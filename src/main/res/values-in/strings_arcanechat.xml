@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Ekspor Gambar</string>
+    <string name="pink">Merah Jambu</string>
+    <string name="gray">Abu-abu</string>
+    <string name="terms_n_privacy_policy">Syarat &amp; Kebijakan Privasi</string>
+    <string name="badge_advertise">Lencana pendukung Anda</string>
+    <string name="badge_advertise_summary">Matikan untuk bersembunyi dari orang lain.</string>
+    <string name="supporter_badge_dialog_title">Lencana Pendukung</string>
+    <string name="supporter_badge_dialog_message">%1$s adalah pendukung proyek ArcaneChat. ArcaneChat adalah proyek sumber terbuka independen, didukung oleh orang-orang seperti Anda.</string>
+    <string name="device_welcome_message">🔮 Selamat datang di ArcaneChat✨\n\nUntuk menghubungi teman:\n\n🤳🏻 Ketuk \"Kode QR\" di layar utama kedua perangkat. Pilih \"Pindai Kode QR\" di satu perangkat, dan arahkan ke perangkat lainnya\n\n🔗 Jika tidak berada di ruangan yang sama, Anda dapat membagikan tautan undangan Anda dari \"Undang teman\" di menu\n\n📢 Bergabunglah dengan [Official ArcaneChat Channel](%1$s) (dalam bahasa Inggris) untuk terus mendapatkan informasi terbaru tentang status pengembangan.</string>
+    <string name="update_2_62ac">🔮 Apa yang baru?\n\n✦ Pesan Anda kini dikirimkan dengan lebih cerdas saat menggunakan beberapa relai: satu relai yang terputus tidak akan menghentikannya\n\n✦ Gambar yang dikirim kini memiliki kualitas lebih tinggi\n\n✦ Peningkatan integrasi dengan Android 17\n\n✦ Izinkan untuk membuka tautan undangan yang ditempel di bilah pencarian global dan pencarian kontak\n\n✦ Beberapa perbaikan bug dan terjemahan yang diperbarui\n\n\n💜 Silakan berdonasi untuk membantu kami tetap mandiri dan terus memberikan peningkatan kepada Anda: %1$s</string>
+</resources>

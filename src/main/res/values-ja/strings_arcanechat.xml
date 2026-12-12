@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">画像のエクスポート</string>
+    <string name="pink">ピンク</string>
+    <string name="gray">グレー</string>
+    <string name="terms_n_privacy_policy">利用規約とプライバシーポリシー</string>
+    <string name="badge_advertise">あなたのサポーターバッジ</string>
+    <string name="badge_advertise_summary">他の人から隠す場合はオフにします。</string>
+    <string name="supporter_badge_dialog_title">サポーターバッジ</string>
+    <string name="supporter_badge_dialog_message">%1$s は ArcaneChat プロジェクトのサポーターです。 ArcaneChat は、あなたのような人々によってサポートされている独立したオープンソース プロジェクトです。</string>
+    <string name="device_welcome_message">🔮ArcaneChatへようこそ✨\n\n友達と連絡を取るには:\n\n🤳🏻両方のデバイスのメイン画面で「QRコード」をタップします。 1 台のデバイスで「QR コードをスキャン」を選択し、もう 1 台のデバイスにそれを向けます\n\n🔗 同じルームにいない場合は、メニューの「友達を招待」から招待リンクを共有できます\n\n📢 [Official ArcaneChat Channel](%1$s) (英語) に参加して、開発状況の最新情報を入手してください。</string>
+    <string name="update_2_62ac">🔮 新機能は何ですか?\n\n✦ 複数のリレーを使用する場合、メッセージがよりスマートに送信されるようになりました。1 つがダウンしてもメッセージは停止しません。\n\n✦ 送信された画像の品質が向上しました\n\n✦ Android 17 との統合の改善\n\n✦ グローバル検索バーと連絡先検索に貼り付けられた招待リンクを開くことを許可します\n\n✦ いくつかのバグ修正と翻訳の更新\n\n\n💜 独立性を維持し、改善を継続できるよう寄付してください: %1$s</string>
+</resources>

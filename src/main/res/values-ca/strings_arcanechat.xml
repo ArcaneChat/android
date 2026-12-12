@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Exporta la imatge</string>
+    <string name="pink">Rosa</string>
+    <string name="gray">Gris</string>
+    <string name="terms_n_privacy_policy">Condicions i política de privadesa</string>
+    <string name="badge_advertise">La teva insígnia de simpatitzant</string>
+    <string name="badge_advertise_summary">Apagueu per amagar-vos dels altres.</string>
+    <string name="supporter_badge_dialog_title">Insígnia de simpatitzant</string>
+    <string name="supporter_badge_dialog_message">%1$s és partidari del projecte ArcaneChat. ArcaneChat és un projecte independent de codi obert, recolzat per persones com tu.</string>
+    <string name="device_welcome_message">🔮 Benvingut a ArcaneChat✨\n\nPer contactar amb amics:\n\n🤳🏻 Toqueu \"Codi QR\" a la pantalla principal dels dos dispositius. Trieu \"Escaneja el codi QR\" en un dispositiu i apunta\'l a l\'altre\n\n🔗 Si no estàs a la mateixa habitació, pots compartir el teu enllaç d\'invitació des de \"Convida amics\" al menú\n\n📢 Uniu-vos a [Official ArcaneChat Channel](%1$s) (en anglès) per mantenir-vos al dia sobre l\'estat del desenvolupament.</string>
+    <string name="update_2_62ac">🔮 Què hi ha de nou?\n\n✦ Els vostres missatges ara viatgen de manera més intel·ligent quan feu servir diversos relés: un que baixi no els aturarà\n\n✦ Les imatges enviades ara tenen més qualitat\n\n✦ Integració millorada amb Android 17\n\n✦ Permet obrir enllaços d\'invitació enganxats a la barra de cerca global i cerca de contactes\n\n✦ Diverses correccions d\'errors i traduccions actualitzades\n\n\n💜 Fes una donació per ajudar-nos a mantenir-nos independents i continuar aportant millores: %1$s</string>
+</resources>

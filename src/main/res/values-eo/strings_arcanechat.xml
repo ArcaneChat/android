@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingTranslation">
+    <string name="menu_export_image">Eksporti Bildon</string>
+    <string name="pink">Rozkolora</string>
+    <string name="gray">Griza</string>
+    <string name="terms_n_privacy_policy">Kondiĉoj kaj Privateca Politiko</string>
+    <string name="badge_advertise">Via subtenanta insigno</string>
+    <string name="badge_advertise_summary">Malŝaltu por kaŝiĝi de aliaj.</string>
+    <string name="supporter_badge_dialog_title">Insigno de Subtenanto</string>
+    <string name="supporter_badge_dialog_message">%1$s estas subtenanto de la projekto ArcaneChat. ArcaneChat estas sendependa malfermfonta projekto, subtenata de homoj kiel vi.</string>
+    <string name="device_welcome_message">🔮 Bonvenon al ArcaneChat✨\n\nPor kontakti amikojn:\n\n🤳🏻 Frapu \"QR-kodon\" sur la ĉefa ekrano de ambaŭ aparatoj. Elektu \"Skanu QR-kodon\" sur unu aparato, kaj direktu ĝin al la alia\n\n🔗 Se ne en la sama ĉambro, vi povas dividi vian invitligo de \"Inviti amikojn\" en la menuo\n\n📢 Aliĝu al la [Official ArcaneChat Channel](%1$s) (en la angla) por esti ĝisdatigita pri la evolua stato.</string>
+    <string name="update_2_62ac">🔮 Kio estas nova?\n\n✦ Viaj mesaĝoj nun vojaĝas pli inteligentaj kiam vi uzas plurajn relajsojn: unu malleviĝanta ne haltigos ilin\n\n✦ Senditaj bildoj nun havas pli altan kvaliton\n\n✦ Plibonigita integriĝo kun Android 17\n\n✦ Permesu malfermi invitligojn algluitajn en la tutmonda serĉbreto kaj kontaktserĉo\n\n✦ Pluraj eraroj kaj ĝisdatigitaj tradukoj\n\n\n💜 Bonvolu donaci por helpi nin resti sendependaj kaj daŭre alporti al vi plibonigojn: %1$s</string>
+</resources>
