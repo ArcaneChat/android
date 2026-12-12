@@ -162,9 +162,10 @@ public class ConversationListItem extends RelativeLayout
     boolean isVerified = dcChat.isDeviceTalk() || dcChat.isSelfTalk();
     if (!isVerified) {
       if (dcChat.isInBroadcast() || !dcChat.isMultiUser()) {
-        int[] chatContacts = DcHelper.getContext(getContext()).getChatContacts((int) chatId);
+        DcContext dcContext = DcHelper.getContext(getContext());
+        int[] chatContacts = dcContext.getChatContacts((int) chatId);
         if (chatContacts.length > 0) {
-          isVerified = DcHelper.isVerified(getContext(), chatContacts[0]);
+          isVerified = dcContext.getContact(chatContacts[0]).isVerified();
         }
       }
     }
@@ -361,9 +362,8 @@ public class ConversationListItem extends RelativeLayout
   }
 
   private void setNameBadge(@NonNull DcContact contact) {
-    boolean verified = DcHelper.isVerified(getContext(), contact.getId());
-    setMutedState(false, verified);
-    if (!verified) SupporterBadgeUtil.setNameBadge(fromView, contact);
+    setMutedState(false, contact.isVerified());
+    if (!contact.isVerified()) SupporterBadgeUtil.setNameBadge(fromView, contact);
   }
 
   private void setMutedState(boolean muted) {

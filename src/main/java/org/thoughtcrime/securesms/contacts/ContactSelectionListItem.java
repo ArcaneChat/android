@@ -83,10 +83,9 @@ public class ContactSelectionListItem extends LinearLayout {
     this.nameView.setTypeface(null, Typeface.NORMAL);
     String subtitle = DateUtils.getStatusLine(getContext(), contact, true);
     setText(name, subtitle);
-    boolean verified = DcHelper.isVerified(getContext(), contact.getId());
     nameView.setCompoundDrawablesWithIntrinsicBounds(
-        0, 0, verified ? R.drawable.ic_verified : 0, 0);
-    if (!verified) SupporterBadgeUtil.setNameBadge(nameView, contact);
+        0, 0, contact.isVerified() ? R.drawable.ic_verified : 0, 0);
+    if (!contact.isVerified()) SupporterBadgeUtil.setNameBadge(nameView, contact);
 
     if (multiSelect) this.checkBox.setVisibility(View.VISIBLE);
     else this.checkBox.setVisibility(View.GONE);

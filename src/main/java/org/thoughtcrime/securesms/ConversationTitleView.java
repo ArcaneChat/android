@@ -117,9 +117,10 @@ public class ConversationTitleView extends RelativeLayout {
 
   private boolean isVerified(DcChat dcChat, int[] chatContacts) {
     if (dcChat.isSelfTalk() || dcChat.isDeviceTalk()) return true;
-    return (dcChat.isInBroadcast() || !dcChat.isMultiUser())
-        && chatContacts.length > 0
-        && DcHelper.isVerified(getContext(), chatContacts[0]);
+    if ((dcChat.isInBroadcast() || !dcChat.isMultiUser()) && chatContacts.length > 0) {
+      return DcHelper.getContext(getContext()).getContact(chatContacts[0]).isVerified();
+    }
+    return false;
   }
 
   @Override

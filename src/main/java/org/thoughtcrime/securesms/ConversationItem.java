@@ -962,7 +962,7 @@ public class ConversationItem extends BaseConversationItem {
     } else if (showSender && dcContact != null) {
       this.groupSender.setText(messageRecord.getSenderName(dcContact));
       badgeContact = dcContact;
-      isVerified = DcHelper.isVerified(getContext(), badgeContact.getId());
+      isVerified = badgeContact.isVerified();
       if (isVerified) {
         rightDrawable = ContextCompat.getDrawable(getContext(), R.drawable.ic_verified);
         if (rightDrawable != null) {

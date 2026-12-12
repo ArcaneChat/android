@@ -66,6 +66,10 @@ public class DcContact {
 
   public native String getProfileBadge();
 
+  public native String getFingerprint();
+
+  public native boolean isVerified();
+
   public native long getLastSeen();
 
   public native int getFreshness();

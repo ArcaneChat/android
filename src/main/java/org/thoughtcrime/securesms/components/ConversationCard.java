@@ -153,7 +153,6 @@ public final class ConversationCard {
     }
     DcContact contact = dcContext.getContact(contactIds[0]);
     String status = contact.getStatus();
-    boolean isVerified = DcHelper.isVerified(context, contactIds[0]);
 
     return new ConversationCard(
         chat,
@@ -166,7 +165,7 @@ public final class ConversationCard {
         false,
         false,
         false,
-        isVerified);
+        contact.isVerified());
   }
 
   private static ConversationCard buildChannel(

@@ -1791,6 +1791,19 @@ JNIEXPORT jstring Java_com_b44t_messenger_DcContact_getProfileBadge(JNIEnv *env,
 }
 
 
+JNIEXPORT jstring Java_com_b44t_messenger_DcContact_getFingerprint(JNIEnv *env, jobject obj)
+{
+    char* temp = dc_contact_get_fingerprint(get_dc_contact(env, obj));
+    jstring ret = JSTRING_NEW(temp);
+    dc_str_unref(temp);
+    return ret;
+}
+
+JNIEXPORT jboolean Java_com_b44t_messenger_DcContact_isVerified(JNIEnv *env, jobject obj)
+{
+    return dc_contact_is_verified(get_dc_contact(env, obj)) != 0;
+}
+
 JNIEXPORT jlong Java_com_b44t_messenger_DcContact_getLastSeen(JNIEnv *env, jobject obj)
 {
     return JTIMESTAMP(dc_contact_get_last_seen(get_dc_contact(env, obj)));
