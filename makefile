@@ -38,6 +38,9 @@ clean:
 fmt:
 	./gradlew spotlessApply
 
+.PHONY: diff
+diff:
+	git diff upstream/main main  -- src/*/java/ src/*/res/ src/*/*.xml
 
 # CORE:
 
