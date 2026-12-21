@@ -1,6 +1,7 @@
 # Delta Chat Android Changelog
 
-## Unreleased
+## v2.73.0
+2026-12
 
 * Chats and groups now include an intro card for easier starting with new contacts and groups.
 * Enable screen security by default to protect against leaking messages to AI assistants
@@ -15,12 +16,15 @@
 * Allow to click dcaccount:// and dclogin:// links in messages
 * Don't allow to send/receive unencrypted messages
 * Change Apps, Media and QR icons
+* Message details now open in a clean, scrollable bottom sheet
+* Allow sending webxdc update from broadcast subscribers
 * Fix: wrong theme colors in the "Message Info" dialog in dark theme
 * Fix: avoid crashes for some notifications if the contact is unnamed
 * Fix: don't say "set for everyone" when changing disappearing messages timer in "Saved Messages" chat
 * Fix: don't show white splash screen in dark theme
 * Fix: don't show "Draft" in media viewer when viewing profile images
-* Message details now open in a clean, scrollable bottom sheet
+* Update translations and local help
+* Update to core 2.73.0
 
 ## v2.69.0
 2026-11

@@ -65,6 +65,7 @@
         <item name="conversation_list_item_unread_color">@color/core_black</item>
         <item name="conversation_list_item_divider">@drawable/conversation_list_divider_shape</item>
 
+        <item name="secondary_button_fg">@color/def_primary</item>
         <item name="floating_mini_bg">@drawable/floating_mini_bg_light</item>
 
         <item name="fab_color">@color/def_primary_lite</item>
@@ -167,6 +168,7 @@
         <item name="conversation_list_item_unread_color">@color/core_white</item>
         <item name="conversation_list_item_divider">@drawable/conversation_list_divider_shape_dark</item>
 
+        <item name="secondary_button_fg">@color/gray10</item>
         <item name="floating_mini_bg">@drawable/floating_mini_bg_dark</item>
 
         <!-- dark theme -->
@@ -281,6 +283,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/purple_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_purple</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_purple</item>
+        <item name="secondary_button_fg">@color/purple_primary</item>
         <item name="fab_color">@color/purple_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/purple_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/purple_outgoing_label</item>
@@ -351,6 +354,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/green_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_green</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_green</item>
+        <item name="secondary_button_fg">@color/green_primary</item>
         <item name="fab_color">@color/green_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/green_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/green_outgoing_label</item>
@@ -422,6 +426,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/blue_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_blue</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_blue</item>
+        <item name="secondary_button_fg">@color/blue_primary</item>
         <item name="fab_color">@color/blue_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/blue_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/blue_outgoing_label</item>
@@ -492,6 +497,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/red_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_red</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_red</item>
+        <item name="secondary_button_fg">@color/red_primary</item>
         <item name="fab_color">@color/red_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/red_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/red_outgoing_label</item>
@@ -562,6 +568,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/pink_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_pink</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_pink</item>
+        <item name="secondary_button_fg">@color/pink_primary</item>
         <item name="fab_color">@color/pink_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/pink_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/pink_outgoing_label</item>
@@ -632,6 +639,7 @@
         <item name="conversation_list_item_unreadcount_color">@color/gray_unreadcount</item>
         <item name="conversation_list_item_background">@drawable/conversation_list_item_background_gray</item>
         <item name="pinned_list_item_background">@drawable/pinned_list_item_background_gray</item>
+        <item name="secondary_button_fg">@color/gray_primary</item>
         <item name="fab_color">@color/gray_primary_lite</item>
         <item name="conversation_item_outgoing_bubble_color">@color/gray_outgoing_bubble</item>
         <item name="conversation_item_outgoing_text_secondary_color">@color/gray_outgoing_label</item>

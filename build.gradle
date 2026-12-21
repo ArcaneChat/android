@@ -44,8 +44,8 @@ android {
     useLibrary 'org.apache.http.legacy'
 
     defaultConfig {
-        versionCode 30000758
-        versionName "2.69.0"
+        versionCode 30000759
+        versionName "2.73.0"
 
         applicationId "chat.delta.lite"
         multiDexEnabled true

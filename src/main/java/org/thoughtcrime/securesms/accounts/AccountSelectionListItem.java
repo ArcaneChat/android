@@ -83,7 +83,7 @@ public class AccountSelectionListItem extends LinearLayout {
       name = getContext().getString(R.string.add_account);
       enableSwitch.setVisibility(View.INVISIBLE);
       recipient = null;
-      this.contactPhotoImage.setSeenRecently(false); // hide connectivity dot
+      this.contactPhotoImage.hideBadge(); // hide connectivity dot
     } else {
       self = dcContext.getContact(DcContact.DC_CONTACT_ID_SELF);
       name = dcContext.getConfig(CONFIG_DISPLAY_NAME);
@@ -102,7 +102,7 @@ public class AccountSelectionListItem extends LinearLayout {
       recipient = new Recipient(getContext(), self, name);
       this.contactPhotoImage.setConnectivity(dcContext.getConnectivity());
     }
-    this.contactPhotoImage.setAvatar(glideRequests, recipient, false);
+    this.contactPhotoImage.setAvatar(glideRequests, recipient, false, false);
 
     nameView.setCompoundDrawablesWithIntrinsicBounds(
         isMuted ? R.drawable.ic_volume_off_grey600_18dp : 0, 0, 0, 0);

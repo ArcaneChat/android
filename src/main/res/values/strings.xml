@@ -61,7 +61,7 @@
     <string name="save">Save</string>
     <string name="chat">Chat</string>
     <string name="media">Media</string>
-    <string name="apps_and_media">Apps &amp; Media</string>
+    <string name="apps_and_media">Media &amp; Apps</string>
     <string name="profile">Profile</string>
     <string name="main_menu">Main Menu</string>
     <string name="start_chat">Start Chat</string>
@@ -322,6 +322,7 @@
         <item quantity="one">%d view</item>
         <item quantity="other">%d views</item>
     </plurals>
+    <!-- deprecated -->
     <string name="email">Email</string>
     <!-- deprecated -->
     <string name="new_email">New Email</string>
@@ -348,6 +349,12 @@
     <string name="share_invite_link_explain">Anyone with this link can view your profile and start a chat with you. Only share it with people you trust.</string>
     <!-- Shown when sharing an invite link to a contact, group or channel. Keep it short and friendly; the point is not to post the link publicly, e.g. to avoid spam -->
     <string name="share_invite_link_hint">Only share with people you know</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; lets the user select a chat to send the invite link to -->
+    <string name="forward_via_deltachat">Forward via Delta Chat</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's email app with the invite link as message text -->
+    <string name="send_via_email">Send via Email</string>
+    <!-- Button in desktop's "Share Invite Link" dialog; opens the system's share menu, e.g. to use AirDrop or other messengers on macOS -->
+    <string name="share_via_other_apps">Share via Other Apps</string>
     <string name="invite_friends">Invite Friends</string>
     <!-- %1$s is replaced by the user's invite link ("https://i.delta.chat/...") -->
     <string name="invite_friends_text">Contact me on Delta Chat:\n%1$s</string>
@@ -365,7 +372,7 @@
     <string name="menu_export_attachment">Export Attachment</string>
     <string name="menu_export_attachments">Export Attachments</string>
     <string name="menu_all_media">All Media</string>
-    <string name="all_apps_and_media">All Apps &amp; Media</string>
+    <string name="all_apps_and_media">All Media &amp; Apps</string>
     <!-- Command to jump to the original message corresponding to a gallery image or document -->
     <string name="show_in_chat">Show in Chat</string>
     <string name="show_app_in_chat">Show App in Chat</string>
@@ -523,6 +530,7 @@
 
     <!-- contact list -->
     <string name="contacts_title">Contacts</string>
+    <!-- deprecated -->
     <string name="contacts_type_email_above">Type email address above</string>
 
     <!-- chatlist and chat view -->
@@ -760,6 +768,7 @@
     <string name="add_transport">Add Relay</string>
     <string name="remove_transport">Remove Relay</string>
     <string name="edit_transport">Edit Relay</string>
+    <!-- deprecated -->
     <string name="enforce_e2ee">Enforce Encryption for All Relays</string>
     <!-- Hint for the list of relays -->
     <string name="transport_list_hint">Relays are used for sending and receiving messages. Having more than one keeps your connection reliable.</string>
@@ -1040,6 +1049,7 @@
     <string name="messages_are_e2ee">Messages are end-to-end encrypted.</string>
     <string name="chat_protection_enabled_tap_to_learn_more">Messages are end-to-end encrypted. Tap to learn more.</string>
     <string name="chat_protection_enabled_explanation">All messages in this chat are end-to-end encrypted.\n\nEnd-to-end encryption keeps messages private between you and your chat partners. Not even servers, providers or relays can read them.</string>
+    <!-- deprecated -->
     <string name="invalid_unencrypted_explanation">To establish end-to-end-encryption, you may meet contacts in person and scan their QR Code to introduce them.</string>
     <string name="learn_more">Learn More</string>
 

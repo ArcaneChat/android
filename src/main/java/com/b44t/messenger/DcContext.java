@@ -314,8 +314,6 @@ public class DcContext {
 
   public native String getSecurejoinQr(int chat_id);
 
-  public native String getSecurejoinQrSvg(int chat_id);
-
   public native String createQrSvg(String payload);
 
   public native int joinSecurejoin(String qr);

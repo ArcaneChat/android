@@ -40,6 +40,9 @@
         format="reference" />
 
     <attr
+        name="secondary_button_fg"
+        format="reference" />
+    <attr
         name="floating_mini_bg"
         format="reference" />
 
