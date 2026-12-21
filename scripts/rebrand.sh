@@ -1,15 +1,25 @@
 #!/bin/sh
+set -eu
 
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|support.delta.chat/c/webxdc/20|lemmy.ml/c/ArcaneChat|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|delta.chat/privacy|arcanechat.me/privacy|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|get.delta.chat|arcanechat.me/#download|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|Delta Chat|ArcaneChat|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|دلتا چت|ArcaneChat|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|دلتاچت|ArcaneChat|g'
+HELP_BACKUP=./help_backup
+if [ ! -d "$HELP_BACKUP" ]; then
+  cp -a ./src/main/assets/help "$HELP_BACKUP"
+fi
 
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|get.delta.chat|arcanechat.me/#download|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|delta.chat/donate|arcanechat.me/#contribute|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|Delta Chat|ArcaneChat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|Delta-Chat|ArcaneChat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|دلتا چت|ArcaneChat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|❤️|💜|g'
+python3 ./scripts/prune_local_help.py
+
+find ./src/main/assets/help/ -type f -name '*.html' -exec sed -i \
+  -e 's|support.delta.chat/c/webxdc/20|lemmy.ml/c/ArcaneChat|g' \
+  -e 's|delta.chat/privacy|arcanechat.me/privacy|g' \
+  -e 's|get.delta.chat|arcanechat.me/#download|g' \
+  -e 's|Delta Chat|ArcaneChat|g' \
+  -e 's|دلتا چت|ArcaneChat|g' \
+  -e 's|دلتاچت|ArcaneChat|g' {} +
+
+find ./src/ -type f -name 'strings.xml' -exec sed -i \
+  -e 's|get.delta.chat|arcanechat.me/#download|g' \
+  -e 's|delta.chat/donate|arcanechat.me/#contribute|g' \
+  -e 's|Delta Chat|ArcaneChat|g' \
+  -e 's|Delta-Chat|ArcaneChat|g' \
+  -e 's|دلتا چت|ArcaneChat|g' \
+  -e 's|❤️|💜|g' {} +

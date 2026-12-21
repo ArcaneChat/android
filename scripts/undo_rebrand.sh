@@ -1,30 +1,23 @@
 #!/bin/sh
+set -eu
 
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|lemmy.ml/c/ArcaneChat|support.delta.chat/c/webxdc/20|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|arcanechat.me/privacy|delta.chat/privacy|g'
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|arcanechat.me/#download|get.delta.chat|g'
+HELP_BACKUP=./help_backup
+if [ -d "$HELP_BACKUP" ]; then
+  rm -rf ./src/main/assets/help
+  mv "$HELP_BACKUP" ./src/main/assets/help
+else
+  echo "Warning: $HELP_BACKUP is missing; local help files cannot be restored." >&2
+fi
 
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|«ArcaneChat»|«Delta Chat»|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|of ArcaneChat developers|of Delta Chat developers|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|Older ArcaneChat versions|Older Delta Chat versions|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|your ArcaneChat contact|your Delta Chat contact|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|/ ArcaneChat»|/ Delta Chat»|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|>ArcaneChat V2<|>Delta Chat V2<|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|/ ArcaneChat /|/ Delta Chat /|g'
-find ./src/main/assets/help/fa -type f -name '*.html' | xargs sed -i 's|ArcaneChat|دلتاچت|g'
+find ./src/ -type f -name 'strings.xml' -exec sed -i \
+  -e 's|arcanechat.me/#download|get.delta.chat|g' \
+  -e 's|arcanechat.me/#contribute|delta.chat/donate|g' \
+  -e 's|ArcaneChat-Version|Delta-Chat-Version|g' \
+  -e 's|ArcaneChat-Installation|Delta-Chat-Installation|g' \
+  -e 's|ArcaneChat|Delta Chat|g' \
+  -e 's|💜|❤️|g' {} +
 
-find ./src/main/assets/help/ -type f -name '*.html' | xargs sed -i 's|ArcaneChat|Delta Chat|g'
+find ./src/main/res/values-fa ./src/main/res/values-bqi -type f -name 'strings.xml' -exec sed -i 's|Delta Chat|دلتا چت|g' {} +
 
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|arcanechat.me/#download|get.delta.chat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|arcanechat.me/#contribute|delta.chat/donate|g'
-
-find ./src/main/res/values-fa -type f -name 'strings.xml' | xargs sed -i 's|ArcaneChat|دلتا چت|g'
-find ./src/main/res/values-bqi -type f -name 'strings.xml' | xargs sed -i 's|ArcaneChat|دلتا چت|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|ArcaneChat-Version|Delta-Chat-Version|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|ArcaneChat-Installation|Delta-Chat-Installation|g'
-
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|ArcaneChat|Delta Chat|g'
-find ./src/ -type f -name 'strings.xml' | xargs sed -i 's|💜|❤️|g'
-
-# don't revert the app name
+# Don't revert the app name.
 sed -i 's|>Delta Chat<|>ArcaneChat<|g' ./src/main/res/values/strings.xml
