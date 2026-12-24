@@ -378,6 +378,12 @@
         </activity>
 
         <activity
+            android:name=".CommunityBadgesActivity"
+            android:exported="false"
+            android:theme="@style/TextSecure.DynamicTheme"
+            android:windowSoftInputMode="stateHidden|adjustResize" />
+
+        <activity
             android:name=".CreateProfileActivity"
             android:theme="@style/TextSecure.DynamicTheme"
             android:windowSoftInputMode="stateHidden|adjustResize"

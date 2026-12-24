@@ -44,6 +44,17 @@ ArcaneChat has some extended support for WebXDC (in-chat mini-apps):
   * `"video"`
   * `"file"` (default if `type` field is not present)
 
+## Community badges (experimental)
+
+This distribution includes an opt-in community accreditation prototype with automatic
+reception, optional persistent recipient delivery, linked-device state synchronization
+and authorized issuer handover,
+separate from ArcaneChat official verification. Other clients need explicit support.
+See the [usage guide](docs/community-badges-quickstart.md) and
+[interoperability proposal](docs/community-badges-interoperability.md).
+APK update requirements and automation limits are covered in the
+[compatibility guide](docs/community-apk-compatibility.md).
+
 # Contributing
 
 AI tools must not be used to submit AI-generated code or content without review or understanding.

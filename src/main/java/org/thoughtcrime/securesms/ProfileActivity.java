@@ -104,6 +104,11 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
   public boolean onCreateOptionsMenu(Menu menu) {
     if (!isSelfProfile()) {
       getMenuInflater().inflate(R.menu.profile_common, menu);
+      menu.findItem(R.id.community_badges)
+          .setVisible(
+              isContactProfile()
+                  && !chatIsDeviceTalk
+                  && contactId > DcContact.DC_CONTACT_ID_LAST_SPECIAL);
       MenuItem giveBadge = menu.findItem(R.id.give_badge);
       giveBadge.setVisible(
           isContactProfile()
@@ -242,6 +247,12 @@ public class ProfileActivity extends PassphraseRequiredActionBarActivity
     int itemId = item.getItemId();
     if (itemId == android.R.id.home) {
       finish();
+      return true;
+    } else if (itemId == R.id.community_badges) {
+      Intent community = new Intent(this, CommunityBadgesActivity.class);
+      community.putExtra(CommunityBadgesActivity.ACCOUNT_ID, dcContext.getAccountId());
+      community.putExtra(CommunityBadgesActivity.CONTACT_ID, contactId);
+      startActivity(community);
       return true;
     } else if (itemId == R.id.give_badge) {
       SupporterBadgeUtil.onGiveBadge(this, contactId);

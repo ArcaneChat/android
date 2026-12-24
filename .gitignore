@@ -49,3 +49,10 @@ jni/arm64-v8a
 artwork/drawable*/
 artwork/mipmap-*/
 *~
+
+# Keep repository-tooling tests despite the legacy "tests" ignore rule.
+!/scripts/tests/
+!/scripts/tests/*.py
+
+# Python tooling caches
+__pycache__/

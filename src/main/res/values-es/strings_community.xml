@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cb_title">Insignias de comunidad</string>
+    <string name="cb_preference_summary">Experimental · comunidades en las que eliges confiar</string>
+    <string name="cb_requires_android">Las insignias de comunidad requieren Android 8 o posterior.</string>
+    <string name="cb_experimental">Protocolo experimental · recepción automática en clientes compatibles tras aceptación local. Otros clientes necesitan soporte explícito.</string>
+    <string name="cb_scope">Son acreditaciones de comunidad, no verificaciones oficiales de ArcaneChat. No conceden permisos en la aplicación. La confianza es local a este perfil y dispositivo.</string>
+    <string name="cb_import_authority">Importar identidad de comunidad</string>
+    <string name="cb_import_statement">Importar insignia o retirada</string>
+    <string name="cb_trusted_title">Comunidades aceptadas por ti</string>
+    <string name="cb_no_authorities">No hay comunidades aceptadas. Importa una identidad pública y compara su identificador mediante otro canal de confianza.</string>
+    <string name="cb_accepted_community">Comunidad: %1$s · aceptada por ti</string>
+    <string name="cb_no_statement">No hay una credencial importada para este perfil.</string>
+    <string name="cb_active">Acreditación de comunidad activa</string>
+    <string name="cb_inactive">Caducada o todavía no activa</string>
+    <string name="cb_revoked">Retirada por la comunidad</string>
+    <string name="cb_badge_details">Insignia: %1$s\nCaduca: %2$s</string>
+    <string name="cb_share_statement">Ver o compartir credencial guardada</string>
+    <string name="cb_export_authority">Ver o compartir identidad pública de comunidad</string>
+    <string name="cb_distrust">Dejar de confiar en esta comunidad</string>
+    <string name="cb_distrust_warning">¿Ocultar las acreditaciones de %1$s en este perfil y dispositivo? Se conservan las versiones recibidas para mantener el orden de actualización. Esto no elimina las copias compartidas con otros.</string>
+    <string name="cb_issuer_title">Emisor dedicado en este dispositivo</string>
+    <string name="cb_configure_issuer">Configurar este perfil como emisor de comunidad</string>
+    <string name="cb_setup_warning">Usa un perfil de chat separado que controles. Escribe el nombre de la comunidad (1–60 caracteres). Se crea una clave independiente no exportable en Android Keystore, no la clave emisora de ArcaneChat. No se incluye en copias de chats. El traslado requiere autorización del dispositivo antiguo mientras conserve su clave. Perderla exige una identidad nueva y renovar el consentimiento. Crear una comunidad no implica aceptarla.</string>
+    <string name="cb_grant">Crear insignia para el perfil mostrado</string>
+    <string name="cb_revoke">Crear retirada para el perfil mostrado</string>
+    <string name="cb_revoke_warning">Crea una retirada firmada, no un borrado remoto. Envíala al destinatario y a los demás observadores. Los clientes desconectados conservan su último estado hasta recibir la retirada o hasta la caducidad.</string>
+    <string name="cb_last_issued">Ver o compartir última emisión para este perfil</string>
+    <string name="cb_paste_authority">Pega solamente el JSON público de la comunidad. Nunca pegues claves privadas ni copias de cuentas.</string>
+    <string name="cb_paste_statement">Pega la credencial completa recibida en un mensaje. Acepta primero su comunidad. Debe corresponder a la huella mostrada en esta pantalla. Se conservan las credenciales caducadas y retiradas para que una versión anterior no las sustituya.</string>
+    <string name="cb_accept_authority">Aceptar esta comunidad</string>
+    <string name="cb_trust_warning">Nombre de comunidad (autodeclarado): %1$s\n\nIdentificador público:\n%2$s\n\nPerfil de chat declarado:\n%3$s\n\nUn nombre no demuestra identidad. Compara el identificador por otro canal de confianza antes de aceptar. El emisor aceptado podrá autorizar un relevo firmado a otra clave: heredará tu aceptación y se retirarán sus credenciales anteriores. Esto no convierte a la comunidad en oficial para otros clientes.</string>
+    <string name="cb_compared">He comparado el identificador de la comunidad mediante un canal de confianza.</string>
+    <string name="cb_comparison_required">Compara el identificador antes de aceptar.</string>
+    <string name="cb_grant_warning">Crear una acreditación de %1$s para la huella mostrada en la pantalla anterior. Los roles son descriptivos, no permisos de la aplicación. Después puedes enviarla en el chat de este contacto o compartirla manualmente. Si está activada, la sincronización también la envía a tus dispositivos vinculados.</string>
+    <string name="cb_days">Duración en días (1–365)</string>
+    <string name="cb_authorize">Confirma configurar este dispositivo como emisor o emitir una credencial de comunidad. No se compartirá ninguna clave privada.</string>
+    <string name="cb_export_title">Identidad pública o credencial</string>
+    <string name="cb_share_warning">Estos datos públicos pueden revelar pertenencia comunitaria. Compártelos con los destinatarios previstos. Los clientes compatibles pueden importar automáticamente mensajes con prefijo tras aceptar la comunidad. Las credenciales sin prefijo se pueden importar manualmente. Si activaste sincronización, las actualizaciones guardadas también se envían a los dispositivos vinculados.</string>
+    <string name="cb_share">Compartir</string>
+    <string name="cb_operation_failed">No se pudo completar la operación. Comprueba los datos pegados, el perfil mostrado, la comunidad aceptada, la clave del dispositivo, el almacenamiento y el reloj. La aceptación inicial de una comunidad nunca es automática.</string>
+    <string-array name="community_badge_labels">
+        <item>Miembro</item>
+        <item>Colaborador</item>
+        <item>Moderador (solo descriptivo)</item>
+    </string-array>
+    <string name="cb_auto_updates">Las actualizaciones compatibles recibidas por chat se importan automáticamente solo para comunidades aceptadas en este dispositivo. No se sincronizan claves privadas ni decisiones de aceptación.</string>
+    <string name="cb_rescan">Revisar mensajes sincronizados</string>
+    <string name="cb_scan_queued">Revisión de mensajes en cola. Vuelve en unos segundos para consultar el resultado.</string>
+    <string name="cb_sync_enable">Activar sincronización comunitaria</string>
+    <string name="cb_sync_disable">Desactivar sincronización comunitaria</string>
+    <string name="cb_sync_warning">Vincula primero el otro dispositivo mediante el QR existente de Añadir segundo dispositivo. Al activar se envían credenciales y relevos firmados a Mensajes guardados; esto revela pertenencias a tus dispositivos vinculados. Actívalo y acepta cada comunidad por separado allí. Desactivar detiene envíos e importaciones de sincronización futuros en este dispositivo, no las copias ya enviadas. La confianza y las claves privadas del emisor siguen siendo locales.</string>
+    <string name="cb_migration_prepare">Preparar traslado del emisor a este dispositivo</string>
+    <string name="cb_migration_prepare_warning">Usa una copia vinculada del perfil dedicado, sin configurar otra comunidad aquí. Pega la tarjeta pública actual. Se crearán una clave nueva no exportable y una solicitud válida 24 horas. Compara su identificador sucesor en persona con el dispositivo antiguo antes de aprobar. Todavía no se activa el emisor. Repite aquí para recuperar o renovar la solicitud.</string>
+    <string name="cb_migration_approve">Autorizar relevo en el dispositivo antiguo</string>
+    <string name="cb_migration_approve_warning">Pega la solicitud del dispositivo nuevo previsto. Autorizar detiene permanentemente las emisiones en este dispositivo antiguo. Cambia el identificador comunitario y retira todas las credenciales antiguas al recibirse; emite nuevas desde el sucesor. Los observadores desconectados conservan el estado anterior hasta recibir el relevo. Conserva ambos dispositivos hasta terminar.</string>
+    <string name="cb_migration_compare">Compara este identificador sucesor completo directamente con el dispositivo nuevo antes de autorizar:\n\n%1$s\n\nAutoriza solo una solicitud que hayas iniciado. Este dispositivo dejará de emitir y el relevo podrá propagarse a los observadores que aceptaron la comunidad.</string>
+    <string name="cb_import_rotation">Importar relevo autorizado</string>
+    <string name="cb_rotation_warning">Pega el relevo firmado. Solo se acepta desde un predecesor ya aceptado o para tu solicitud preparada localmente. El sucesor hereda esa aceptación de comunidad, pero las credenciales anteriores se retiran, no se vuelven a firmar. Un relevo no recupera una clave antigua perdida.</string>
+    <string name="cb_export_rotation">Ver o compartir relevo autorizado</string>
+    <string name="cb_issuer_frozen">Este emisor ya autorizó el relevo. Ya no puede emitir credenciales en este dispositivo.</string>
+    <string name="cb_send_update">Enviar actualización a este contacto</string>
+    <string name="cb_send_warning">¿Poner esta credencial firmada en la cola del chat del contacto mostrado? Revela su pertenencia comunitaria. Los clientes compatibles que aceptaron la comunidad la importarán automáticamente. Los demás observadores también deben recibirla; no es una difusión global. Cerrar sin enviar conserva la credencial localmente.</string>
+    <string name="cb_delivery_enable">Activar envío automático a destinatarios</string>
+    <string name="cb_delivery_disable">Desactivar envío automático a destinatarios</string>
+    <string name="cb_delivery_warning">Al activarlo, cada credencial nueva que emitas expresamente (incluidas renovaciones y retiradas) se guarda en una bandeja local y se envía al destinatario mostrado sin una segunda confirmación de envío. Revela la pertenencia comunitaria a ese contacto, no a todos los observadores. Se comprueba de nuevo la huella antes de enviar. Desactivar cancela solo las entradas de esta bandeja aún no enviadas, no los mensajes ya encolados por el chat. No se envían credenciales antiguas retroactivamente. Emitir sigue requiriendo tu confirmación.</string>
+    <string name="cb_delivery_pending">Pendientes en la bandeja comunitaria: %1$d</string>
+    <string name="cb_delivery_queued">Credencial guardada para envío automático. Consulta el contador de pendientes y el estado del chat; esto no confirma la recepción remota.</string>
+</resources>

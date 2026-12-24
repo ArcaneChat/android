@@ -47,6 +47,13 @@
         android:icon="@drawable/ic_advanced_24dp"
         android:layout="@layout/preference_item" />
 
+    <Preference
+        android:key="preference_category_community"
+        android:title="@string/cb_title"
+        android:summary="@string/cb_preference_summary"
+        android:icon="@drawable/ic_forum_24dp"
+        android:layout="@layout/preference_item" />
+
     <PreferenceCategory>
 
         <Preference

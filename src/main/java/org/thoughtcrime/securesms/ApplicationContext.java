@@ -29,6 +29,7 @@ import com.b44t.messenger.FFITransport;
 import java.io.File;
 import java.util.concurrent.TimeUnit;
 import org.thoughtcrime.securesms.calls.CallCoordinator;
+import org.thoughtcrime.securesms.community.CommunityBadgeDelivery;
 import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
@@ -248,6 +249,7 @@ public class ApplicationContext extends Application {
               // #2288)
               DcHelper.setStockTranslations(this);
 
+              CommunityBadgeDelivery.install(this, dcAccounts, eventCenter);
               dcAccounts.startIo();
             } catch (Exception e) {
               Log.e(TAG, "Fatal error during DcAccounts initialization", e);

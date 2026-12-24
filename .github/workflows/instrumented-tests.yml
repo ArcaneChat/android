@@ -5,6 +5,12 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      community_network_e2e:
+        description: 'Create two disposable profiles on the existing CI test relay and verify community delivery'
+        required: false
+        default: false
+        type: boolean
 
 permissions: {}
 
@@ -77,6 +83,7 @@ jobs:
       EMU_ARCH: x86_64
       EMU_PROFILE: pixel_10
       EMU_CORES: '4'
+      COMMUNITY_NETWORK_E2E: ${{ github.event_name == 'workflow_dispatch' && inputs.community_network_e2e || 'false' }}
     outputs:
       results-url: ${{ steps.upload-results.outputs.artifact-url }}
     steps:
@@ -93,7 +100,7 @@ jobs:
 
       - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
         with:
-          java-version: 17
+          java-version: 21
           distribution: 'temurin'
 
       - uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
@@ -206,7 +213,9 @@ jobs:
           disable-animations: true
           script: |
             bash scripts/ci-emulator-settle.sh
-             ./gradlew --no-daemon -PABI_FILTER=x86_64 -PnoMinify connectedFossDebugAndroidTest
+            ./gradlew --no-daemon -PABI_FILTER=x86_64 -PnoMinify \
+              -Pandroid.testInstrumentationRunnerArguments.communityNetworkE2e="$COMMUNITY_NETWORK_E2E" \
+              connectedFossDebugAndroidTest
 
       - name: Collect screenshots and reports
         if: always()

@@ -5,6 +5,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/community_badges"
+        android:title="@string/cb_title"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
         android:title="Give badge"
         android:id="@+id/give_badge"
         android:visible="false"

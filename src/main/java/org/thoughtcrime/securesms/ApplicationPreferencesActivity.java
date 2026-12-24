@@ -68,6 +68,7 @@ public class ApplicationPreferencesActivity extends PassphraseRequiredActionBarA
   private static final String PREFERENCE_CATEGORY_CONNECTIVITY = "preference_category_connectivity";
   private static final String PREFERENCE_CATEGORY_DONATE = "preference_category_donate";
   private static final String PREFERENCE_CATEGORY_HELP = "preference_category_help";
+  private static final String PREFERENCE_CATEGORY_COMMUNITY = "preference_category_community";
 
   public static final int REQUEST_CODE_SET_BACKGROUND = 11;
 
@@ -174,6 +175,9 @@ public class ApplicationPreferencesActivity extends PassphraseRequiredActionBarA
       this.findPreference(PREFERENCE_CATEGORY_ADVANCED)
           .setOnPreferenceClickListener(new CategoryClickListener(PREFERENCE_CATEGORY_ADVANCED));
 
+      this.findPreference(PREFERENCE_CATEGORY_COMMUNITY)
+          .setOnPreferenceClickListener(new CategoryClickListener(PREFERENCE_CATEGORY_COMMUNITY));
+
       this.findPreference(PREFERENCE_CATEGORY_DONATE)
           .setOnPreferenceClickListener(new CategoryClickListener(PREFERENCE_CATEGORY_DONATE));
 
@@ -265,6 +269,9 @@ public class ApplicationPreferencesActivity extends PassphraseRequiredActionBarA
                   .setNegativeButton(android.R.string.cancel, null)
                   .show();
             }
+            break;
+          case PREFERENCE_CATEGORY_COMMUNITY:
+            startActivity(new Intent(getActivity(), CommunityBadgesActivity.class));
             break;
           case PREFERENCE_CATEGORY_CONNECTIVITY:
             startActivity(new Intent(getActivity(), ConnectivityActivity.class));

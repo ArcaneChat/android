@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cb_title">Community badges</string>
+    <string name="cb_preference_summary">Experimental · communities you choose to trust</string>
+    <string name="cb_requires_android">Community badges require Android 8 or later.</string>
+    <string name="cb_experimental">Experimental protocol · automatic reception in compatible clients after local acceptance. Other clients require explicit support.</string>
+    <string name="cb_scope">These are community accreditations, not official ArcaneChat verification. They grant no app permissions. Trust is local to this profile and device.</string>
+    <string name="cb_import_authority">Import community identity</string>
+    <string name="cb_import_statement">Import badge or withdrawal</string>
+    <string name="cb_trusted_title">Communities accepted by you</string>
+    <string name="cb_no_authorities">No accepted communities. Import a public identity and compare its identifier through a separate trusted channel.</string>
+    <string name="cb_accepted_community">Community: %1$s · accepted by you</string>
+    <string name="cb_no_statement">No credential imported for this profile.</string>
+    <string name="cb_active">Active community accreditation</string>
+    <string name="cb_inactive">Expired or not yet active</string>
+    <string name="cb_revoked">Withdrawn by the community</string>
+    <string name="cb_badge_details">Badge: %1$s\nExpires: %2$s</string>
+    <string name="cb_share_statement">View or share stored credential</string>
+    <string name="cb_export_authority">View or share public community identity</string>
+    <string name="cb_distrust">Stop trusting this community</string>
+    <string name="cb_distrust_warning">Hide accreditations from %1$s on this profile and device? Previously received versions are retained to preserve update ordering. This does not delete copies shared elsewhere.</string>
+    <string name="cb_issuer_title">Dedicated issuer on this device</string>
+    <string name="cb_configure_issuer">Configure this profile as community issuer</string>
+    <string name="cb_setup_warning">Use a separate chat profile you control. Enter a community name (1–60 characters). An independent non-exportable signing key is created in Android Keystore, not the ArcaneChat issuer key. It is not included in chat backups. Migration requires approval using the old device while its key is available. Losing it requires a new identity and renewed acceptance. Creating a community does not automatically accept it.</string>
+    <string name="cb_grant">Create badge for the displayed profile</string>
+    <string name="cb_revoke">Create withdrawal for the displayed profile</string>
+    <string name="cb_revoke_warning">Creates a signed withdrawal, not remote deletion. Send it to the recipient and other observers. Offline clients keep their last state until receiving the withdrawal or expiry.</string>
+    <string name="cb_last_issued">View or share last issuance for this profile</string>
+    <string name="cb_paste_authority">Paste only the public community identity JSON. Never paste private keys or account backups.</string>
+    <string name="cb_paste_statement">Paste the complete credential from a message. Accept its community first. It must refer to the fingerprint displayed on this screen. Expired and withdrawn credentials are retained so older versions cannot replace them.</string>
+    <string name="cb_accept_authority">Accept this community</string>
+    <string name="cb_trust_warning">Community name (self-declared): %1$s\n\nPublic identifier:\n%2$s\n\nDeclared chat profile:\n%3$s\n\nA name is not proof of identity. Compare the public identifier through a separate trusted channel before accepting. The accepted issuer may authorize a signed handover to another key: it inherits your acceptance and retires previous credentials. This does not make the community official in other clients.</string>
+    <string name="cb_compared">I compared this community identifier through a trusted channel.</string>
+    <string name="cb_comparison_required">Compare the identifier before accepting.</string>
+    <string name="cb_grant_warning">Create a credential from %1$s for the fingerprint displayed on the previous screen. Roles are descriptive, not application permissions. Afterwards you can send it in this contact’s chat or share it manually. If enabled, synchronization sends it to your linked devices too.</string>
+    <string name="cb_days">Duration in days (1–365)</string>
+    <string name="cb_authorize">Confirm configuring this device as issuer or issuing a community credential. No private key will be shared.</string>
+    <string name="cb_export_title">Public identity or credential</string>
+    <string name="cb_share_warning">These public data may reveal community membership. Share with the intended recipients. Compatible clients can import prefixed messages automatically after acceptance. Raw credentials can still be imported manually. If synchronization is enabled, stored updates are also sent to linked devices.</string>
+    <string name="cb_share">Share</string>
+    <string name="cb_operation_failed">Operation failed. Check the pasted data, displayed profile, accepted community, device key, storage and clock. Initial community acceptance is never automatic.</string>
+    <string-array name="community_badge_labels">
+        <item>Member</item>
+        <item>Supporter</item>
+        <item>Moderator (descriptive only)</item>
+    </string-array>
+    <string name="cb_auto_updates">Compatible updates received in chat are imported automatically only for communities accepted on this device. Private keys and acceptance choices are never synchronized.</string>
+    <string name="cb_rescan">Check synchronized messages again</string>
+    <string name="cb_scan_queued">Message review queued. Return shortly to check the result.</string>
+    <string name="cb_sync_enable">Enable community state synchronization</string>
+    <string name="cb_sync_disable">Disable community state synchronization</string>
+    <string name="cb_sync_warning">First link your other device using the existing Add second device QR flow. Enabling this sends signed credentials and handovers to Saved Messages, revealing community membership to your linked devices. Enable it and accept each community separately there. Disabling stops future sends and sync imports on this device, not copies already sent. Trust choices and issuer private keys remain local.</string>
+    <string name="cb_migration_prepare">Prepare issuer migration on this device</string>
+    <string name="cb_migration_prepare_warning">Use a linked copy of the dedicated issuer chat profile, without configuring a new community here. Paste the current public community card. A new non-exportable key and a request valid for 24 hours will be created. Compare its successor ID in person with the old device before approval. No issuer is activated yet. Repeat here to retrieve or renew the request.</string>
+    <string name="cb_migration_approve">Approve issuer handover on the old device</string>
+    <string name="cb_migration_approve_warning">Paste the request from the intended new device. Approval permanently stops issuance on this old device. It replaces the public community ID and retires all old credentials once received; issue new credentials from the successor. Offline observers keep their old state until receiving the handover. Keep both devices until completion.</string>
+    <string name="cb_migration_compare">Compare this complete successor ID directly with the new device before approving:\n\n%1$s\n\nOnly approve a request you initiated. This device will stop issuing and the handover can propagate to accepted observers.</string>
+    <string name="cb_import_rotation">Import authorized handover</string>
+    <string name="cb_rotation_warning">Paste the signed handover. It is accepted only from an already accepted predecessor or for your locally prepared request. The successor inherits that community acceptance, but previous credentials are retired, not re-signed. A handover cannot recover a lost old key.</string>
+    <string name="cb_export_rotation">View or share approved handover</string>
+    <string name="cb_issuer_frozen">This issuer has handed over. It can no longer issue credentials on this device.</string>
+    <string name="cb_send_update">Send update to this contact</string>
+    <string name="cb_send_warning">Queue this signed credential in the displayed contact’s chat? This reveals its community membership. Compatible clients that accepted the community will import it automatically. Other observers must receive it too; this is not a global broadcast. Closing without sending leaves the credential stored locally.</string>
+    <string name="cb_delivery_enable">Enable automatic delivery to recipients</string>
+    <string name="cb_delivery_disable">Disable automatic delivery to recipients</string>
+    <string name="cb_delivery_warning">When enabled, every new credential you explicitly issue (including renewals and withdrawals) is saved in a local outbox and sent to the displayed recipient without a second send confirmation. This reveals community membership to that contact, not to all observers. The fingerprint is checked again before sending. Disabling cancels only unsent community outbox entries, not messages already queued by the chat. Existing credentials are not sent retroactively. Issuance still requires your confirmation.</string>
+    <string name="cb_delivery_pending">Pending in community outbox: %1$d</string>
+    <string name="cb_delivery_queued">Credential saved for automatic delivery. Check the outbox count and chat status; this does not confirm remote receipt.</string>
+</resources>
