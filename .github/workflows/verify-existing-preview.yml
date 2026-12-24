@@ -1,0 +1,53 @@
+name: Verify existing preview APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: 'Successful preview build run to verify without rebuilding'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@be666c2fcd27ec809703dec50e508c2fdc7f6654 # v5.2.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v3.2.2
+      - name: Download and verify existing beta artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN_ID: ${{ inputs.source_run_id }}
+        run: |
+          [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]] || exit 2
+          gh run view "$SOURCE_RUN_ID" --json conclusion,headSha > "$RUNNER_TEMP/source.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["conclusion"] == "success"' "$RUNNER_TEMP/source.json"
+          gh run download "$SOURCE_RUN_ID" --name app-preview.apk --dir build/verified-preview
+          mapfile -t apks < <(find build/verified-preview -name '*.apk' -type f)
+          [ "${#apks[@]}" -eq 1 ] || exit 1
+          signer="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          "$signer" verify --verbose --print-certs --min-sdk-version 26 --max-sdk-version 26 "${apks[0]}" > "$RUNNER_TEMP/signer.txt"
+          python3 - <<'PY'
+          import os, pathlib
+          text = (pathlib.Path(os.environ['RUNNER_TEMP']) / 'signer.txt').read_text()
+          print('::notice title=Android signer output::' + text.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          PY
+          source_commit="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["headSha"])' "$RUNNER_TEMP/source.json")"
+          python3 scripts/verify-preview-apk.py "${apks[0]}" --apksigner "$signer" --apkanalyzer "$(command -v apkanalyzer)" --source-commit "$source_commit"
+      - name: Upload verified APK and metadata
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: verified-beta-preview
+          path: build/verified-preview/
+          if-no-files-found: error
