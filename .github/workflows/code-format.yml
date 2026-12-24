@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions: {}
 
@@ -41,3 +42,28 @@ jobs:
         uses: gradle/actions/wrapper-validation@50e97c2cd7a37755bbfafc9c5b7cafaece252f6e # v6.1.0
       - name: Check formatting
         run: ./gradlew spotlessCheck
+      - name: Expose formatting diagnostics through check annotations
+        if: failure()
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon spotlessApply > "$RUNNER_TEMP/spotless-apply.log" 2>&1
+          apply_status=$?
+          set -e
+          git diff --binary > "$RUNNER_TEMP/spotless.patch"
+          export APPLY_STATUS="$apply_status"
+          python3 - <<'PYCODE'
+          import base64, os, pathlib
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          patch = (root / "spotless.patch").read_bytes()
+          if os.environ["APPLY_STATUS"] != "0" or not patch:
+              text = (root / "spotless-apply.log").read_text(errors="replace")[-10000:]
+              text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print("::error title=Spotless diagnostics::" + text)
+          elif len(patch) > 60000:
+              print("::error title=Spotless diagnostics::Formatting patch exceeds annotation limit; inspect workflow logs.")
+          else:
+              chunks = [patch[i:i + 7500] for i in range(0, len(patch), 7500)]
+              for i, chunk in enumerate(chunks, 1):
+                  print(f"::notice title=Spotless patch {i}/{len(chunks)}::" + base64.b64encode(chunk).decode("ascii"))
+          PYCODE
