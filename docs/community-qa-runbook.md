@@ -10,6 +10,10 @@
 
 No se afirma que se haya verificado «todo»: instalación, interfaz, transporte real, sincronización entre dispositivos y actualización sobre una APK existente requieren ejecución real y evidencias separadas.
 
+## Publicación e intentos de ejecución
+
+El código de implementación y pruebas se publicó únicamente en `arena/062229d2-android`, commit `60c82bbafedc17d2b9c0d425b5b075b74d3515e5`. No se abrió una PR ni se publicó una release. Después del push se intentaron ambos `workflow run` indicados más abajo: los dos devolvieron HTTP404. La consulta posterior siguió mostrando cero workflows/ejecuciones accesibles. Por ello no hay identificador de ejecución, APK ni cuentas remotas creadas como resultado de esos intentos. Es necesario habilitar/acceder a Actions antes de retomarlos.
+
 ## Vía 1 — GitHub Actions
 
 Es necesario habilitar Actions en el fork, en:
