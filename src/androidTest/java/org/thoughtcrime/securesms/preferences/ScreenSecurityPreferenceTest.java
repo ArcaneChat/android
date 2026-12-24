@@ -19,7 +19,7 @@ import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.util.Prefs;
 
 /**
- * Test that on a new installation, the "Screen Security" toggle in "Settings / Advanced" shows the
+ * Test that on a new installation, the "Screen Security" toggle in "Settings / Privacy" shows the
  * state that is actually enforced.
  */
 @RunWith(AndroidJUnit4.class)
@@ -52,7 +52,7 @@ public class ScreenSecurityPreferenceTest {
   private TwoStatePreference inflateScreenSecurityPreference() {
     PreferenceManager preferenceManager = new PreferenceManager(context);
     PreferenceScreen screen =
-        preferenceManager.inflateFromResource(context, R.xml.preferences_advanced, null);
+        preferenceManager.inflateFromResource(context, R.xml.preferences_privacy, null);
     Preference preference = screen.findPreference(Prefs.SCREEN_SECURITY_PREF);
     assertNotNull(preference);
     return (TwoStatePreference) preference;
