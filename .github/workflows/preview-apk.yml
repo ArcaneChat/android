@@ -80,13 +80,26 @@ jobs:
       - name: Build APK
         run: ./gradlew --no-daemon -PABI_FILTER=arm64-v8a assembleFossDebug
 
+      - name: Verify preview signature, identity and checksum
+        shell: bash
+        run: |
+          mapfile -t apks < <(find build/outputs/apk/foss/debug -maxdepth 1 -name '*.apk')
+          [ "${#apks[@]}" -eq 1 ] || { echo 'Expected exactly one preview APK' >&2; exit 1; }
+          apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          [ -n "$apksigner" ] || { echo 'apksigner missing' >&2; exit 1; }
+          python3 scripts/verify-preview-apk.py "${apks[0]}" \
+            --apksigner "$apksigner" --apkanalyzer "$(command -v apkanalyzer)"
+
       - name: Upload APK
         id: upload
         if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: app-preview.apk
-          path: 'build/outputs/apk/foss/debug/*.apk'
+          path: |
+            build/outputs/apk/foss/debug/*.apk
+            build/outputs/apk/foss/debug/preview-metadata.json
+            build/outputs/apk/foss/debug/SHA256SUMS
           if-no-files-found: error
 
       - name: Add artifact links to PR
