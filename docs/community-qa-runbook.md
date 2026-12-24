@@ -1,26 +1,55 @@
 # Generación de APK y pruebas con cuentas desechables
 
-## Estado comprobado
+## Estado comprobado — 24 de diciembre de 2026
 
-- No hay APK nueva generada en el sandbox ni cuentas remotas de prueba creadas desde él.
-- El entorno local no tiene Android SDK, NDK, `adb`, emulador ni una distribución Gradle instalada. La distribución Gradle tampoco se pudo descargar anteriormente por un error SSL.
-- GitHub devuelve cero workflows y cero ejecuciones visibles en este fork. El intento de lanzar `preview-apk.yml` devolvió HTTP404; consultar la administración de permisos de Actions devolvió HTTP403 (`Resource not accessible by integration`). La presencia de los YAML en el repositorio no demuestra que Actions esté habilitado o accesible para esta conexión.
-- Las comprobaciones locales pasan: 35 tests JVM puros, 24 del almacén mediante preferencias simuladas, 12 tests Python y vectores Node. No son pruebas de una APK instalada.
-- Hay 27 pruebas comunitarias instrumentadas sin red y una nueva prueba de red opt-in. La nueva prueba solo se comprobó mediante compilación parcial con firmas Android/stubs; no se ejecutó.
+**APK beta generada y verificada; suite Android completa y prueba comunitaria de red satisfactorias en GitHub Actions.** No se publicó una release.
 
-No se afirma que se haya verificado «todo»: instalación, interfaz, transporte real, sincronización entre dispositivos y actualización sobre una APK existente requieren ejecución real y evidencias separadas.
+| Evidencia | Resultado |
+| --- | --- |
+| [APK final — ejecución 51660531437](https://github.com/arcane15248-lang/android/actions/runs/51660531437) | Build, firma, identidad, ABI, checksum y subida correctos. Commit `c3b609e8e857591a6921f3b04cb7eef706d9929f`. |
+| [Descargar artefacto `app-preview.apk`](https://github.com/arcane15248-lang/android/actions/runs/51660531437/artifacts/17798078404) | ZIP con APK, `preview-metadata.json` y `SHA256SUMS`; puede requerir iniciar sesión en GitHub. |
+| [Instrumentación — ejecución 51659602112](https://github.com/arcane15248-lang/android/actions/runs/51659602112) | Suite completa satisfactoria en emulador x86_64 API37. Commit `e55beb2`; red comunitaria habilitada. |
+| [Resumen independiente de sus JUnit — ejecución 51660906900](https://github.com/arcane15248-lang/android/actions/runs/51660906900) | **31 casos pasados, 0 omitidos, 0 fallidos, 0 errores**. Incluye **28 comunitarios**, de ellos uno de red realmente ejecutado. Descarga y analiza los resultados anteriores, sin crear otras cuentas. |
+| [Reportes de instrumentación](https://github.com/arcane15248-lang/android/actions/runs/51659602112/artifacts/17797373800) | Artefacto `instrumented-test-results`, con JUnit y reportes de esa ejecución. |
+| [Tests JVM del proyecto — ejecución 51654163782](https://github.com/arcane15248-lang/android/actions/runs/51654163782) | Satisfactorios. |
+| [Spotless — ejecución 51655772499](https://github.com/arcane15248-lang/android/actions/runs/51655772499) | Satisfactorio tras corregir formato. |
+| [Comprobaciones offline — ejecución 51660067710](https://github.com/arcane15248-lang/android/actions/runs/51660067710) | Vectores públicos Node y tests Python satisfactorios; localmente **20 tests Python** pasan. |
 
-## Publicación e intentos de ejecución
+Entre el commit instrumentado y el de la APK final solo cambiaron herramientas de QA/workflows, no el código ni los recursos de la aplicación.
 
-El código de implementación y pruebas se publicó únicamente en `arena/062229d2-android`, commit `60c82bbafedc17d2b9c0d425b5b075b74d3515e5`. No se abrió una PR ni se publicó una release. Después del push se intentaron ambos `workflow run` indicados más abajo: los dos devolvieron HTTP404. La consulta posterior siguió mostrando cero workflows/ejecuciones accesibles. Por ello no hay identificador de ejecución, APK ni cuentas remotas creadas como resultado de esos intentos. Es necesario habilitar/acceder a Actions antes de retomarlos.
+### Identidad de la APK final
+
+- Archivo: `ArcaneChat-foss-debug-arm64-v8a-2.73.0.apk`.
+- Paquete: `chat.delta.lite.beta`; versión `2.73.0`, `versionCode=300007592`.
+- ABI: `arm64-v8a`; Android mínimo de la APK: API21. La función comunitaria requiere API26+.
+- Firma verificada con el `apksigner` oficial para API26. Certificado debug SHA-256: `ca1c5a11cbb1cedd672866285af7d184982c7a768062f9e585f384113bd809e4`.
+- **SHA-256 del archivo APK**: `69fb626e01ac8c711d15b4efb021965656201a80dbe47585d735fcb3103911eb`.
+- El digest del ZIP del artefacto es distinto: `28f99a2215f2adddcb63250436f321bfb0b5c7b010c08493f873b758e200525e`.
+
+Es una **preview debug desechable**, no una actualización de la release instalada. La clave debug puede cambiar entre runners/compilaciones; no se garantiza actualización sobre otra beta. No desinstales tu aplicación cotidiana ni borres sus datos para probarla.
+
+### Cuentas y alcance real
+
+La prueba de red creó dos perfiles nuevos (emisor y receptor) en `ci-chatmail.testrun.org` y pasó concesión, aceptación explícita, importación automática, renovación, retirada, persistencia y rechazo de replay/destinatario incorrecto. No usa cuentas personales ni entrega sus contraseñas por chat. La limpieza elimina los perfiles locales y su clave temporal; **no elimina las cuentas remotas del relay**. Son cuentas automáticas desechables, no cuentas persistentes para acceso manual del usuario.
+
+No se afirma que se haya verificado «todo»: la instrumentación se ejecutó en emulador, no en un teléfono físico. Quedan fuera la inspección visual integral, sincronización real entre dos dispositivos, relevo físico entre Keystores y actualización sobre la APK del usuario. La APK arm64 se compiló/verificó; la variante ejecutada en el emulador es x86_64.
+
+### Entorno local y bloqueos resueltos
+
+- Actions ya está accesible. Los errores404/403 de intentos anteriores quedaron superados; no es necesario volver a habilitarlo para estas ejecuciones.
+- El sandbox no dispone de una cadena Android local completa y las descargas Gradle anteriores fallaron por SSL. **La compilación y las pruebas Android reales se hicieron en Actions**, no localmente.
+- Los primeros instrumentados fallaron porque emulator-runner separa su entrada por líneas y rompía la continuación de comandos. Se movió el comando a `scripts/ci-community-instrumented.sh`.
+- La primera ejecución real pasó los28 casos comunitarios pero falló un test preexistente de protección de pantalla: buscaba el ajuste en `preferences_advanced`, aunque vive en `preferences_privacy`. Se corrigió únicamente la referencia del test; la protección no se desactivó. La repetición pasó los31 casos.
+- La comprobación inicial de metadatos rechazó el nuevo formato textual `V2 Signer:` de build-tools37, no la firma. Se añadió soporte estricto para ese formato de un solo firmante, con test de regresión; la APK final pasó la verificación completa.
+- La descarga directa de artefactos/logs desde el sandbox falla por EOF al acceder al almacenamiento externo de GitHub. Los artefactos sí están publicados en Actions; no se incluye una copia binaria local ficticia. Los resúmenes se contrastaron mediante annotations de la API y un job que descargó los JUnit en GitHub.
+
+## Publicación
+
+Los cambios se publicaron únicamente en `arena/062229d2-android`. Se abrió la [PR1](https://github.com/arcane15248-lang/android/pull/1); las correcciones posteriores de QA permanecen en esta rama. No se publicó una release.
 
 ## Vía 1 — GitHub Actions
 
-Es necesario habilitar Actions en el fork, en:
-
-https://github.com/arcane15248-lang/android/actions
-
-Si ya está habilitado y siguen apareciendo errores de acceso, revisa los permisos de la conexión GitHub de Arena y reconéctala con acceso a Actions. No compartas tokens, contraseñas ni claves privadas en la conversación.
+Actions está disponible en https://github.com/arcane15248-lang/android/actions. No compartas tokens, contraseñas ni claves privadas en la conversación.
 
 Los cambios deben estar publicados en `arena/062229d2-android`. Desde un equipo con `gh` autorizado:
 
@@ -41,7 +70,16 @@ El primer workflow genera una preview Foss debug arm64-v8a si compila correctame
 
 No se necesita firma release. La preview usa `chat.delta.lite.beta`, no reemplaza una instalación release y no se publica en tiendas.
 
-Tras una ejecución satisfactoria, consulta sus artefactos:
+Para descargar la APK final ya comprobada:
+
+```sh
+gh run download 51660531437 --repo arcane15248-lang/android \
+  --name app-preview.apk --dir build/community-preview
+# Desde esa carpeta, comprobar el hash del archivo APK:
+(cd build/community-preview && sha256sum -c SHA256SUMS)
+```
+
+Para otras ejecuciones satisfactorias, consulta sus artefactos:
 
 ```sh
 gh run view <ID_REAL> --repo arcane15248-lang/android

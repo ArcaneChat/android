@@ -236,6 +236,8 @@ jobs:
           if [ "$COMMUNITY_NETWORK_E2E" = true ]; then network_args+=(--require-network); fi
           python3 scripts/summarize-community-results.py \
             build/outputs/androidTest-results/connected "${network_args[@]}"
+          python3 scripts/summarize-community-results.py \
+            build/outputs/androidTest-results/connected --all-tests
 
       - name: Upload screenshots and reports
         id: upload-results
