@@ -62,7 +62,7 @@ jobs:
 
       - name: Restore compiled core
         id: core-cache
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
         with:
           path: |
             jni/arm64-v8a
@@ -77,18 +77,40 @@ jobs:
           export PATH="${PATH}:${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/"
           scripts/install-toolchains.sh && scripts/ndk-make.sh arm64-v8a
 
+      - name: Cache successfully compiled native core
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: |
+            jni/arm64-v8a
+            libs/arm64-v8a
+          key: ${{ steps.core-cache.outputs.cache-primary-key }}
+
       - name: Build APK
         run: ./gradlew --no-daemon -PABI_FILTER=arm64-v8a assembleFossDebug
 
       - name: Verify preview signature, identity and checksum
+        id: verify-preview
         shell: bash
         run: |
+          exec > >(tee "$RUNNER_TEMP/preview-verification.log") 2>&1
           mapfile -t apks < <(find build/outputs/apk/foss/debug -maxdepth 1 -name '*.apk')
           [ "${#apks[@]}" -eq 1 ] || { echo 'Expected exactly one preview APK' >&2; exit 1; }
           apksigner="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
           [ -n "$apksigner" ] || { echo 'apksigner missing' >&2; exit 1; }
           python3 scripts/verify-preview-apk.py "${apks[0]}" \
             --apksigner "$apksigner" --apkanalyzer "$(command -v apkanalyzer)"
+
+      - name: Expose preview verification failure
+        if: failure() && steps.verify-preview.outcome == 'failure'
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import os, pathlib
+          text = (pathlib.Path(os.environ["RUNNER_TEMP"]) / "preview-verification.log").read_text(errors="replace")[-10000:]
+          text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+          print("::error title=Preview verification failure::" + text)
+          PYCODE
 
       - name: Upload APK
         id: upload

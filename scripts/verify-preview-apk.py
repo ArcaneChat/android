@@ -21,9 +21,9 @@ def main():
     spec.loader.exec_module(module)
     info = module.read_apk(args.apk, args.apkanalyzer, args.apksigner, 26)
     if info.package != "chat.delta.lite.beta" or "arm64-v8a" not in info.abis:
-        raise SystemExit("Unexpected preview package or ABI; artifact verification failed")
+        raise ValueError(f"Unexpected preview package {info.package} or ABIs {sorted(info.abis)}")
     if info.min_sdk != 21:
-        raise SystemExit("Unexpected minimum SDK; review compatibility before distributing")
+        raise ValueError(f"Unexpected minimum SDK {info.min_sdk}; review compatibility")
     digest = hashlib.sha256()
     with args.apk.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
