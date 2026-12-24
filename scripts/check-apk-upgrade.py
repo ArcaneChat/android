@@ -41,6 +41,13 @@ def command(args):
 def signer_digests(output):
     matches = re.findall(r"^Signer #(\d+) certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$", output, re.M)
     counts = re.findall(r"^Number of signers: (\d+)\s*$", output, re.M)
+    # Build-tools 37 labels a single v2 signer by scheme instead of index.
+    # Accept that observed format only for exactly one signer and one certificate.
+    scheme_matches = re.findall(r"^V[1-4](?:\.[0-9]+)? Signer: certificate SHA-256 digest: ([0-9a-fA-F]{64})\s*$", output, re.M)
+    if scheme_matches:
+        if counts == ["1"] and len(scheme_matches) == 1 and not matches:
+            return frozenset({scheme_matches[0].lower()})
+        raise CheckError("Salida de firmantes por esquema ambigua o no admitida.")
     # Fail closed if the tool's output format is unsupported or ambiguous.
     if len(counts) != 1 or not matches or len(matches) != int(counts[0]):
         raise CheckError("No se pudieron identificar todos los firmantes con apksigner.")

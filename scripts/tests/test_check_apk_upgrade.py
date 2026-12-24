@@ -58,6 +58,15 @@ class UpgradeTest(unittest.TestCase):
             with self.assertRaises(MODULE.CheckError):
                 MODULE.signer_digests(invalid)
 
+    def test_build_tools_37_single_v2_signer_output(self):
+        output = "Number of signers: 1\nV2 Signer: certificate SHA-256 digest: " + "a" * 64
+        self.assertEqual(frozenset({"a" * 64}), MODULE.signer_digests(output))
+        for invalid in [output.replace("signers: 1", "signers: 2"),
+                        output + "\nV3 Signer: certificate SHA-256 digest: " + "b" * 64,
+                        output + "\nSigner #1 certificate SHA-256 digest: " + "a" * 64]:
+            with self.assertRaises(MODULE.CheckError):
+                MODULE.signer_digests(invalid)
+
     def test_tool_failure_does_not_pass(self):
         with patch.object(MODULE.subprocess, "run", return_value=subprocess.CompletedProcess([], 1, "", "failure")):
             with self.assertRaises(MODULE.CheckError):
