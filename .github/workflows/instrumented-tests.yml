@@ -149,6 +149,15 @@ jobs:
           export PATH="${PATH}:${ANDROID_NDK_ROOT}/toolchains/llvm/prebuilt/linux-x86_64/bin/"
           scripts/install-toolchains.sh && scripts/ndk-make.sh x86_64
 
+      - name: Cache successfully compiled native core
+        if: steps.core-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: |
+            jni/x86_64
+            libs/x86_64
+          key: ${{ steps.core-cache.outputs.cache-primary-key }}
+
       # Build before booting the emulator, so compile time doesn't count in test time
       - name: Build app and test APKs
         run: ./gradlew --no-daemon -PABI_FILTER=x86_64 -PnoMinify assembleFossDebug assembleFossDebugAndroidTest
@@ -211,11 +220,7 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: |
-            bash scripts/ci-emulator-settle.sh
-            ./gradlew --no-daemon -PABI_FILTER=x86_64 -PnoMinify \
-              -Pandroid.testInstrumentationRunnerArguments.communityNetworkE2e="$COMMUNITY_NETWORK_E2E" \
-              connectedFossDebugAndroidTest
+          script: bash scripts/ci-community-instrumented.sh
 
       - name: Collect screenshots and reports
         if: always()
@@ -227,6 +232,10 @@ jobs:
           copy build/outputs/connected_android_test_additional_output/fossDebugAndroidTest/connected build/ci-results/screenshots
           copy build/reports/androidTests/connected build/ci-results/report
           copy build/outputs/androidTest-results/connected build/ci-results/raw-results
+          network_args=()
+          if [ "$COMMUNITY_NETWORK_E2E" = true ]; then network_args+=(--require-network); fi
+          python3 scripts/summarize-community-results.py \
+            build/outputs/androidTest-results/connected "${network_args[@]}"
 
       - name: Upload screenshots and reports
         id: upload-results

@@ -8,6 +8,8 @@ on:
       - 'scripts/check-community-badge-vectors.mjs'
       - 'scripts/check-apk-upgrade.py'
       - 'scripts/tests/**'
+      - 'scripts/summarize-community-results.py'
+      - 'scripts/verify-preview-apk.py'
       - '.github/workflows/community-checks.yml'
   push:
     paths:
@@ -16,6 +18,8 @@ on:
       - 'scripts/check-community-badge-vectors.mjs'
       - 'scripts/check-apk-upgrade.py'
       - 'scripts/tests/**'
+      - 'scripts/summarize-community-results.py'
+      - 'scripts/verify-preview-apk.py'
       - '.github/workflows/community-checks.yml'
   workflow_dispatch:
 
