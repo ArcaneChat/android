@@ -2,6 +2,7 @@
 """Summarize actual community JUnit results without account data or test logs."""
 import argparse
 import json
+import re
 from pathlib import Path
 import sys
 import xml.etree.ElementTree as ET
@@ -11,7 +12,7 @@ NETWORK = PREFIX + "CommunityNetworkE2eTest"
 PRIORITY = {"passed": 0, "skipped": 1, "failed": 2, "error": 3}
 
 
-def summarize(root, require_network=False):
+def summarize(root, require_network=False, all_tests=False):
     cases = {}
     parse_errors = 0
     for path in sorted(Path(root).rglob("*.xml")):
@@ -22,10 +23,10 @@ def summarize(root, require_network=False):
             continue
         for case in document.iter("testcase"):
             cls, name = case.get("classname", ""), case.get("name", "")
-            if not cls.startswith(PREFIX):
+            if not all_tests and not cls.startswith(PREFIX):
                 continue
             # Use source-defined identifiers only; never copy exception messages or system-out.
-            if len(cls) > 200 or len(name) > 240:
+            if not re.fullmatch(r"[A-Za-z0-9_.$]{1,200}", cls) or not re.fullmatch(r"[A-Za-z0-9_.$\[\] -]{1,240}", name):
                 continue
             status = "passed"
             for tag in ("skipped", "failure", "error"):
@@ -41,7 +42,9 @@ def summarize(root, require_network=False):
     if require_network and network_status != "passed":
         valid = False
     return {
-        "community_test_cases": len(cases),
+        "community_test_cases": sum(cls.startswith(PREFIX) for cls, _ in cases),
+        "test_cases": len(cases),
+        "scope": "all" if all_tests else "community",
         **totals,
         "network_required": require_network,
         "network_status": network_status,
@@ -56,8 +59,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("results", type=Path)
     parser.add_argument("--require-network", action="store_true")
+    parser.add_argument("--all-tests", action="store_true")
     args = parser.parse_args()
-    result = summarize(args.results, args.require_network)
+    result = summarize(args.results, args.require_network, args.all_tests)
     output = json.dumps(result, separators=(",", ":"))
     # Annotations remain readable through GitHub's API where log/artifact downloads are blocked.
     output = output.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")

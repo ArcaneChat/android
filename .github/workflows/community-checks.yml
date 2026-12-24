@@ -22,9 +22,15 @@ on:
       - 'scripts/verify-preview-apk.py'
       - '.github/workflows/community-checks.yml'
   workflow_dispatch:
+    inputs:
+      results_run_id:
+        description: 'Optional run ID: diagnose existing instrumentation artifact without rerunning accounts'
+        required: false
+        type: string
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   preflight:
@@ -34,6 +40,16 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Summarize existing instrumentation artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.results_run_id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULTS_RUN_ID: ${{ inputs.results_run_id }}
+        run: |
+          [[ "$RESULTS_RUN_ID" =~ ^[0-9]+$ ]] || exit 2
+          gh run download "$RESULTS_RUN_ID" --name instrumented-test-results --dir "$RUNNER_TEMP/results"
+          python3 scripts/summarize-community-results.py "$RUNNER_TEMP/results/raw-results" --require-network
+          python3 scripts/summarize-community-results.py "$RUNNER_TEMP/results/raw-results" --all-tests
       - name: Verify public interoperability vectors
         run: node scripts/check-community-badge-vectors.mjs
       - name: Test APK preflight logic (no real APK verification)

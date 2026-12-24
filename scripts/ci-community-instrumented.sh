@@ -16,7 +16,7 @@ set -e
 if [ "$result" -ne 0 ]; then
   python3 - "$log_file" <<'PY'
 import pathlib, re, sys
-text = pathlib.Path(sys.argv[1]).read_text(errors="replace")[-8000:]
+text = pathlib.Path(sys.argv[1]).read_text(errors="replace")[-3000:]
 text = re.sub(r"[\w.+-]+@[\w.-]+", "[redacted-address]", text)
 text = re.sub(r"(?i)(password|token|secret)([\"\s:=]+)[^\s,}\"]+", r"\1\2[redacted]", text)
 text = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")

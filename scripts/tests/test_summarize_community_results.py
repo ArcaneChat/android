@@ -46,6 +46,15 @@ class ResultsTest(unittest.TestCase):
         self.assertNotIn("sensitive", str(result))
         self.assertNotIn("private log", str(result))
 
+    def test_all_tests_includes_noncommunity_failures_without_messages(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "results.xml").write_text('<testsuite><testcase classname="org.example.OtherTest" name="example"><failure message="private">private</failure></testcase></testsuite>')
+            self.assertEqual(0, MODULE.summarize(folder)["test_cases"])
+            result = MODULE.summarize(folder, all_tests=True)
+            self.assertEqual(1, result["failed"])
+            self.assertEqual(0, result["community_test_cases"])
+            self.assertNotIn("private", str(result))
+
     def test_malformed_report_fails_closed(self):
         self.assertFalse(self.run_report("<unclosed>")["successful"])
 
