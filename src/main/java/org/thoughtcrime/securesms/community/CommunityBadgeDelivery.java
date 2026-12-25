@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -65,6 +66,40 @@ public final class CommunityBadgeDelivery implements DcEventCenter.DcEventDelega
             delivery.scheduleScan(accountId);
           });
     }
+  }
+
+  /** Retry outboxes after reconnecting, without scanning every chat again. */
+  public static synchronized void networkAvailable() {
+    if (instance == null) return;
+    CommunityBadgeDelivery delivery = instance;
+    delivery.worker.execute(
+        () -> {
+          for (int id : delivery.accounts.getAll()) {
+            delivery.resetRetry(id);
+            delivery.schedule(id, -1);
+          }
+        });
+  }
+
+  /** Runs on the same serial executor as foreground delivery: no competing outbox drain. */
+  static synchronized Future<Boolean> drainPending(int accountId, String expectedViewer) {
+    if (instance == null) throw new IllegalStateException("Delivery is not initialized");
+    CommunityBadgeDelivery delivery = instance;
+    return delivery.worker.submit(
+        () -> {
+          // Account IDs can be reused after deletion. Never route a stale job to another profile.
+          if (!contains(delivery.accounts.getAll(), accountId)) return true;
+          DcContext account = delivery.accounts.getAccount(accountId);
+          if (!account.isEnabled()) return true;
+          String actual =
+              CommunityBadgeProtocol.fingerprint(
+                  account.getContact(DcContact.DC_CONTACT_ID_SELF).getFingerprint());
+          if (!expectedViewer.equals(actual)) return true;
+          CommunityBadgeStore store = new CommunityBadgeStore(delivery.context, actual);
+          if (!store.autoDeliveryEnabled() || store.issuerFrozen()) return true;
+          boolean failed = delivery.flush(account, store, actual);
+          return !failed && store.pendingUpdates().isEmpty();
+        });
   }
 
   @Override
@@ -125,6 +160,12 @@ public final class CommunityBadgeDelivery implements DcEventCenter.DcEventDelega
         boolean rotated = false;
         for (int id : pending.ids) rotated |= receive(account, store, viewer, id);
         if (rotated) scheduleScan(accountId);
+      }
+      // Persist a wake-up before trying the native queue; it survives this process dying.
+      try {
+        CommunityBadgeWorker.reconcile(context, accountId, viewer, store);
+      } catch (RuntimeException ignored) {
+        Log.w("CommunityBadges", "Background scheduling unavailable; outbox remains stored");
       }
       boolean failed = flush(account, store, viewer);
       try {

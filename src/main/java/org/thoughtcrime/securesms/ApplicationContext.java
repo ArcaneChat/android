@@ -278,6 +278,7 @@ public class ApplicationContext extends Application {
               Log.i(
                   "DeltaChat",
                   "++++++++++++++++++ NetworkCallback.onAvailable() #" + debugOnAvailableCount++);
+              CommunityBadgeDelivery.networkAvailable();
               // onBlockedStatusChanged is only available on API 29+
               if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                 getDcAccounts().maybeNetwork();

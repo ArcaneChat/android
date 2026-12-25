@@ -63,7 +63,7 @@ jobs:
           elif len(patch) > 60000:
               print("::error title=Spotless diagnostics::Formatting patch exceeds annotation limit; inspect workflow logs.")
           else:
-              chunks = [patch[i:i + 7500] for i in range(0, len(patch), 7500)]
+              chunks = [patch[i:i + 2250] for i in range(0, len(patch), 2250)]
               for i, chunk in enumerate(chunks, 1):
                   print(f"::notice title=Spotless patch {i}/{len(chunks)}::" + base64.b64encode(chunk).decode("ascii"))
           PYCODE

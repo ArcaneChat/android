@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
+      community_upgrade_baseline:
+        description: 'Optional full ancestor SHA: install-over test of previous beta with same runner debug key'
+        required: false
+        type: string
       community_network_e2e:
         description: 'Create two disposable profiles on the existing CI test relay and verify community delivery'
         required: false
@@ -83,6 +87,7 @@ jobs:
       EMU_ARCH: x86_64
       EMU_PROFILE: pixel_10
       EMU_CORES: '4'
+      COMMUNITY_UPGRADE_BASELINE: ${{ inputs.community_upgrade_baseline }}
       COMMUNITY_NETWORK_E2E: ${{ github.event_name == 'workflow_dispatch' && inputs.community_network_e2e || 'false' }}
     outputs:
       results-url: ${{ steps.upload-results.outputs.artifact-url }}
@@ -162,6 +167,10 @@ jobs:
       - name: Build app and test APKs
         run: ./gradlew --no-daemon -PABI_FILTER=x86_64 -PnoMinify assembleFossDebug assembleFossDebugAndroidTest
 
+      - name: Build previous beta for install-over compatibility
+        if: github.event_name == 'workflow_dispatch' && inputs.community_upgrade_baseline != ''
+        run: bash scripts/prepare-community-upgrade-baseline.sh "$COMMUNITY_UPGRADE_BASELINE"
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -232,6 +241,9 @@ jobs:
           copy build/outputs/connected_android_test_additional_output/fossDebugAndroidTest/connected build/ci-results/screenshots
           copy build/reports/androidTests/connected build/ci-results/report
           copy build/outputs/androidTest-results/connected build/ci-results/raw-results
+          if [ -d build/community-upgrade-results ]; then
+            copy build/community-upgrade-results build/ci-results/upgrade
+          fi
           network_args=()
           if [ "$COMMUNITY_NETWORK_E2E" = true ]; then network_args+=(--require-network); fi
           python3 scripts/summarize-community-results.py \
