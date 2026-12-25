@@ -1,6 +1,48 @@
 # Generación de APK y pruebas con cuentas desechables
 
-## Estado comprobado — 24 de diciembre de 2026
+## Continuación: reintentos persistentes y compatibilidad instalada
+
+**Ampliación comprobada el24 de diciembre de2026**, código `285a8c85526f05745a2966ddba31cb094fd97c12`:
+
+| Evidencia nueva | Resultado |
+| --- | --- |
+| [APK con reintentos persistentes — 51696483222](https://github.com/arcane15248-lang/android/actions/runs/51696483222) | Compilación arm64, firma API26, paquete, mínimo Android y checksum satisfactorios. |
+| [Descargar nueva beta](https://github.com/arcane15248-lang/android/actions/runs/51696483222/artifacts/17813062144) | Artefacto `app-preview.apk`: APK, metadatos y `SHA256SUMS`. |
+| [Actualización instalada + suite Android + red — 51696480126](https://github.com/arcane15248-lang/android/actions/runs/51696480126) | **Satisfactorio**. Baseline `c3b609e8e857591a6921f3b04cb7eef706d9929f`, candidata `285a8c8`, emulador x86_64 API37. |
+| [Reportes nuevos](https://github.com/arcane15248-lang/android/actions/runs/51696480126/artifacts/17812784615) | `instrumented-test-results`: incluye carpeta `upgrade` con preflight, salida de cada fase y `result.json`. |
+| [Formato — 51696185125](https://github.com/arcane15248-lang/android/actions/runs/51696185125) | Spotless satisfactorio. |
+| [Lógica y vectores — 51695900557](https://github.com/arcane15248-lang/android/actions/runs/51695900557) | Tests Python/vectores satisfactorios. Localmente24 tests Python y vectores Node pasan. |
+
+### Qué se ejecutó realmente
+
+- **Actualización instalada:** dos fases ejecutadas directamente sin Orchestrator (`prepareBaseline` y `verifyAfterUpgrade`), ambas satisfactorias. Instala sobre la beta anterior sin `uninstall`, `pm clear`, downgrade ni re-firma. Ambas APK se construyeron en el mismo runner con la misma clave debug.
+- Conservación comprobada: preferencias ordinarias de ensayo, namespace comunitario v1, identidad emisora, aceptación local existente, credencial guardada, orden de secuencia y disponibilidad de la clave Keystore original. Una renovación de ensayo se firma con esa clave. Campos opcionales ausentes siguen apagados; campos desconocidos se conservan.
+- **Suite normal:**36 casos encontrados, **34 pasados, 2 omitidos intencionadamente, 0 fallos y 0 errores**. Las dos omisiones son exactamente los métodos fixture anteriores: exigen opt-in y ya se ejecutaron en sus fases separadas. No se presentan como pasados dentro de esa suite.
+- **Comunidad:**31 pasados y2 fixtures omitidos en la suite normal; incluye3 tests nuevos de trabajos únicos persistentes, cancelación al desactivar y trabajo obsoleto de una cuenta eliminada. La prueba de red vuelve a crear dos perfiles desechables y pasa.
+- Se corrigió un primer intento de QA que no podía comprobar el antecesor con el checkout superficial: ahora la ejecución de actualización obtiene la historia antes de verificarla. El primer fallo fue de preparación, no una actualización instalada fallida.
+
+### Nueva APK y límite de firma
+
+- `ArcaneChat-foss-debug-arm64-v8a-2.73.0.apk`, paquete `chat.delta.lite.beta`, código300007592, minSdk21, ABIarm64-v8a.
+- SHA-256 **APK**: `46dd786ea649d7bccd50aba9e7078161c1e98b44f8b3339de1dae5a307273972`.
+- Certificado debug SHA-256: `dc14bc4b2de58331b12753bdc451f88f324712c094f365ffacb2c02df9ca8dd4`.
+- El certificado difiere del de la preview anterior. **No se afirma que esta descarga actualice esa preview instalada**. No se dispone de su clave privada y no se elude la comprobación de firma de Android.
+- El ensayo de instalación usa APKs **x86_64 con firma de ensayo común**; no prueba esta APK arm64 sobre la instalación del usuario. Por ello `installed_upgrade_tested=false` permanece correcto en los metadatos de la descarga.
+- Se conserva el mínimo de la app API21 y la función comunitaria API26+. Esta ejecución fue API37; no demuestra funcionamiento de este cambio en API21–26.
+
+La automatización incorpora WorkManager sobre la bandeja consentida, con requisito de red y cinco intentos por trabajo, además de los reintentos en memoria. No automatiza decisiones de confianza, emisión, renovación ni relevos. No se cambian el protocolo v1 ni el esquema del núcleo de chat. Se documentan las restricciones de Android y la ventana entre guardado y registro del trabajo en la [guía de compatibilidad](community-apk-compatibility.md).
+
+Siguen pendientes la actualización con la APK concreta del usuario, prueba sobre teléfono físico, reanudación tras reinicio real del sistema, sincronización entre dispositivos e inspección integral de datos de chat/adjuntos. No se publicó ninguna release.
+
+Para descargar esta beta comprobada (en una carpeta nueva):
+
+```sh
+gh run download 51696483222 --repo arcane15248-lang/android \
+  --name app-preview.apk --dir build/community-preview-persistent
+(cd build/community-preview-persistent && sha256sum -c SHA256SUMS)
+```
+
+## Evidencia histórica de la beta anterior — 24 de diciembre de 2026
 
 **APK beta generada y verificada; suite Android completa y prueba comunitaria de red satisfactorias en GitHub Actions.** No se publicó una release.
 

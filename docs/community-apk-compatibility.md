@@ -1,6 +1,6 @@
 # Compatibilidad con la APK actual y automatización
 
-Estado: la beta anterior y sus pruebas Android/red están documentadas en el [runbook de QA](community-qa-runbook.md). Esta ampliación añade reintentos persistentes y un ensayo automatizado de instalación sobre una beta anterior. Sus resultados se registran por separado: la evidencia de la beta anterior no valida automáticamente estos cambios. No hay APK del usuario adjunta para contrastar; no se garantiza una actualización sobre su instalación.
+Estado: la beta anterior y sus pruebas Android/red están documentadas en el [runbook de QA](community-qa-runbook.md). Esta ampliación añade reintentos persistentes y un ensayo automatizado de instalación sobre una beta anterior. La [ejecución51696480126](https://github.com/arcane15248-lang/android/actions/runs/51696480126) pasó ambas fases de instalación y la suite Android/red:34 casos pasados,2 fixtures omitidos en la suite normal por ejecutarse aparte y0 fallos. Su baseline/candidata x86_64 comparten una clave debug de ensayo; no se extrapola a las firmas de las APK distribuidas por otros runners. No hay APK del usuario adjunta para contrastar; no se garantiza una actualización sobre su instalación.
 
 ## Qué se conserva en el proyecto
 
