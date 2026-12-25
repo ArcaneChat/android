@@ -24,9 +24,12 @@ public class CommunityUpgradeFixtureTest {
   private static final String MARKER = "community_upgrade_fixture";
 
   private Context context() {
-    assumeTrue("Explicit upgrade-fixture opt-in required", "true".equals(InstrumentationRegistry.getArguments().getString("communityUpgradeFixture")));
+    assumeTrue(
+        "Explicit upgrade-fixture opt-in required",
+        "true".equals(InstrumentationRegistry.getArguments().getString("communityUpgradeFixture")));
     Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-    assertEquals("Only the disposable Foss debug beta", "chat.delta.lite.beta", context.getPackageName());
+    assertEquals(
+        "Only the disposable Foss debug beta", "chat.delta.lite.beta", context.getPackageName());
     return context;
   }
 
@@ -37,7 +40,9 @@ public class CommunityUpgradeFixtureTest {
   @Test
   public void prepareBaseline() throws Exception {
     Context context = context();
-    assertFalse("Use a fresh fixture; do not overwrite existing keys", fixture(context).contains("authority"));
+    assertFalse(
+        "Use a fresh fixture; do not overwrite existing keys",
+        fixture(context).contains("authority"));
     Authority authority = CommunityIssuerKeys.create("Upgrade fixture", PROFILE);
     CommunityBadgeStore store = new CommunityBadgeStore(context, PROFILE);
     store.configureIssuer(authority);
@@ -46,10 +51,25 @@ public class CommunityUpgradeFixtureTest {
     String token = store.issueForContact(SUBJECT, 10, "member", false, now, now + 86400);
     store.accept(token, now);
     // Simulate the v1 schema before optional automation/sync fields existed.
-    assertTrue(context.getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE).edit()
-        .remove("delivery.enabled").remove("sync.enabled").putString("future.fixture", "preserve").commit());
-    assertTrue(PreferenceManager.getDefaultSharedPreferences(context).edit().putString(MARKER, "keep-existing-settings").commit());
-    assertTrue(fixture(context).edit().putString("authority", authority.exportCard()).putString("token", token).commit());
+    assertTrue(
+        context
+            .getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE)
+            .edit()
+            .remove("delivery.enabled")
+            .remove("sync.enabled")
+            .putString("future.fixture", "preserve")
+            .commit());
+    assertTrue(
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .edit()
+            .putString(MARKER, "keep-existing-settings")
+            .commit());
+    assertTrue(
+        fixture(context)
+            .edit()
+            .putString("authority", authority.exportCard())
+            .putString("token", token)
+            .commit());
   }
 
   @Test
@@ -60,7 +80,9 @@ public class CommunityUpgradeFixtureTest {
     Authority authority = CommunityBadgeProtocol.importAuthority(card);
     CommunityBadgeStore store = new CommunityBadgeStore(context, PROFILE);
     long now = System.currentTimeMillis() / 1000L;
-    assertEquals("keep-existing-settings", PreferenceManager.getDefaultSharedPreferences(context).getString(MARKER, null));
+    assertEquals(
+        "keep-existing-settings",
+        PreferenceManager.getDefaultSharedPreferences(context).getString(MARKER, null));
     assertEquals(card, store.issuer().exportCard());
     assertTrue(store.isTrusted(authority.id));
     assertFalse("Missing legacy option must not opt in", store.autoDeliveryEnabled());
@@ -69,7 +91,11 @@ public class CommunityUpgradeFixtureTest {
     Statement previous = store.statement(authority, SUBJECT, now);
     assertNotNull(previous);
     assertEquals(fixture(context).getString("token", null), previous.token);
-    assertEquals("preserve", context.getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE).getString("future.fixture", null));
+    assertEquals(
+        "preserve",
+        context
+            .getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE)
+            .getString("future.fixture", null));
     // Signing a new statement proves the original nonexportable key and sequence survived.
     String renewed = store.issueForContact(SUBJECT, 10, "supporter", false, now, now + 86400);
     Statement next = CommunityBadgeProtocol.verify(renewed, authority, now);
@@ -77,7 +103,11 @@ public class CommunityUpgradeFixtureTest {
     assertEquals("supporter", store.accept(renewed, now).badge);
     assertTrue(store.pendingUpdates().isEmpty());
     // Remove only these synthetic fixture records, after all assertions succeeded.
-    context.getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE).edit().clear().commit();
+    context
+        .getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE)
+        .edit()
+        .clear()
+        .commit();
     fixture(context).edit().clear().commit();
     PreferenceManager.getDefaultSharedPreferences(context).edit().remove(MARKER).commit();
     KeyStore keys = KeyStore.getInstance("AndroidKeyStore");

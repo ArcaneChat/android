@@ -37,11 +37,14 @@ public class CommunityBadgeWorkerTest {
     KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
     generator.initialize(2048);
     KeyPair keys = generator.generateKeyPair();
-    Authority authority = CommunityBadgeProtocol.authority("Worker fixture", PROFILE, keys.getPublic());
+    Authority authority =
+        CommunityBadgeProtocol.authority("Worker fixture", PROFILE, keys.getPublic());
     store.configureIssuer(authority);
     store.enableAutoDelivery(true);
     long now = System.currentTimeMillis() / 1000L;
-    String token = CommunityBadgeProtocol.issue(authority, keys.getPrivate(), SUBJECT, "member", false, 1, now, now + 3600);
+    String token =
+        CommunityBadgeProtocol.issue(
+            authority, keys.getPrivate(), SUBJECT, "member", false, 1, now, now + 3600);
     store.rememberIssuedForContact(CommunityBadgeProtocol.verify(token, authority, now), 10);
   }
 
@@ -49,14 +52,24 @@ public class CommunityBadgeWorkerTest {
   public void clean() throws Exception {
     if (context == null) return;
     WorkManager.getInstance(context).cancelUniqueWork(WORK).getResult().get(15, TimeUnit.SECONDS);
-    context.getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE).edit().clear().commit();
+    context
+        .getSharedPreferences("community_badges_v1_" + PROFILE, Context.MODE_PRIVATE)
+        .edit()
+        .clear()
+        .commit();
   }
 
   @Test
   public void repeatedSchedulingKeepsOneDurableRequestAndStoredOutbox() throws Exception {
-    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store).getResult().get(15, TimeUnit.SECONDS);
-    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, new CommunityBadgeStore(context, PROFILE)).getResult().get(15, TimeUnit.SECONDS);
-    List<WorkInfo> work = WorkManager.getInstance(context).getWorkInfosForUniqueWork(WORK).get(15, TimeUnit.SECONDS);
+    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store)
+        .getResult()
+        .get(15, TimeUnit.SECONDS);
+    CommunityBadgeWorker.reconcile(
+            context, ABSENT_ACCOUNT, PROFILE, new CommunityBadgeStore(context, PROFILE))
+        .getResult()
+        .get(15, TimeUnit.SECONDS);
+    List<WorkInfo> work =
+        WorkManager.getInstance(context).getWorkInfosForUniqueWork(WORK).get(15, TimeUnit.SECONDS);
     assertEquals(1, work.size());
     assertEquals(WorkInfo.State.ENQUEUED, work.get(0).getState());
     assertEquals(1, new CommunityBadgeStore(context, PROFILE).pendingUpdates().size());
@@ -64,10 +77,15 @@ public class CommunityBadgeWorkerTest {
 
   @Test
   public void disablingCancelsDurableWakeupWithoutReenablingConsent() throws Exception {
-    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store).getResult().get(15, TimeUnit.SECONDS);
+    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store)
+        .getResult()
+        .get(15, TimeUnit.SECONDS);
     store.enableAutoDelivery(false);
-    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store).getResult().get(15, TimeUnit.SECONDS);
-    for (WorkInfo work : WorkManager.getInstance(context).getWorkInfosForUniqueWork(WORK).get(15, TimeUnit.SECONDS))
+    CommunityBadgeWorker.reconcile(context, ABSENT_ACCOUNT, PROFILE, store)
+        .getResult()
+        .get(15, TimeUnit.SECONDS);
+    for (WorkInfo work :
+        WorkManager.getInstance(context).getWorkInfosForUniqueWork(WORK).get(15, TimeUnit.SECONDS))
       assertTrue(work.getState().isFinished());
     assertFalse(new CommunityBadgeStore(context, PROFILE).autoDeliveryEnabled());
     assertTrue(store.pendingUpdates().isEmpty());
@@ -75,8 +93,10 @@ public class CommunityBadgeWorkerTest {
 
   @Test
   public void staleJobForDeletedAccountDoesNotDrainAnotherProfile() throws Exception {
-    CommunityBadgeDelivery.install(context, DcHelper.getAccounts(context), DcHelper.getEventCenter(context));
-    assertTrue(CommunityBadgeDelivery.drainPending(ABSENT_ACCOUNT, PROFILE).get(15, TimeUnit.SECONDS));
+    CommunityBadgeDelivery.install(
+        context, DcHelper.getAccounts(context), DcHelper.getEventCenter(context));
+    assertTrue(
+        CommunityBadgeDelivery.drainPending(ABSENT_ACCOUNT, PROFILE).get(15, TimeUnit.SECONDS));
     assertEquals(1, store.pendingUpdates().size());
   }
 }

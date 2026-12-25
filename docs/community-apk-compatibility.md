@@ -1,6 +1,6 @@
 # Compatibilidad con la APK actual y automatización
 
-Estado: prototipo en la rama de trabajo, sin APK nueva generada ni prueba de actualización instalada. No hay APK del usuario adjunta para contrastar. Las verificaciones descritas aquí no equivalen a una garantía de compatibilidad binaria o de datos.
+Estado: la beta anterior y sus pruebas Android/red están documentadas en el [runbook de QA](community-qa-runbook.md). Esta ampliación añade reintentos persistentes y un ensayo automatizado de instalación sobre una beta anterior. Sus resultados se registran por separado: la evidencia de la beta anterior no valida automáticamente estos cambios. No hay APK del usuario adjunta para contrastar; no se garantiza una actualización sobre su instalación.
 
 ## Qué se conserva en el proyecto
 
@@ -62,7 +62,11 @@ En la pantalla comunitaria de un perfil emisor activo:
 4. El worker de la aplicación comprueba la identidad del perfil y la huella actual del destinatario antes de poner el mensaje con prefijo en la cola nativa del chat. Si cambió la huella, no lo redirige al contacto equivocado.
 5. El contador **Pendientes en la bandeja comunitaria** informa de lo que todavía no se puso en la cola nativa. Cero **no confirma recepción ni aplicación por el destinatario**; consulta el estado del chat.
 
-Si falla la puesta en cola o publicación, se programan hasta cinco reintentos en este proceso: 5s, 30s, 2min, 5min y 15min, más el agrupamiento de eventos de dos segundos. La aplicación no se mantiene viva artificialmente: tras cerrar el proceso, la bandeja sobrevive y se vuelve a intentar al iniciar; los eventos posteriores también vuelven a revisar trabajo pendiente. **Revisar mensajes sincronizados** o una nueva emisión/configuración reinicia el presupuesto de reintentos. Una vez aceptado por la cola nativa, los reintentos de red corresponden al núcleo existente.
+Si falla la puesta en cola o publicación, se programan hasta cinco reintentos en este proceso: 5s, 30s, 2min, 5min y 15min, más el agrupamiento de eventos de dos segundos. Además, antes de intentar vaciar una bandeja activa no vacía se registra un trabajo único de **WorkManager**, con requisito de red, retraso mínimo inicial de10s, backoff exponencial desde30s y hasta cinco intentos por trabajo. Este trabajo sobrevive al cierre del proceso y reinicio del dispositivo según las restricciones de Android. Solo reintenta la bandeja; no emite, renueva, importa confianza ni publica historiales automáticamente.
+
+El trabajo y el procesador normal usan el mismo ejecutor serial. Solo se guardan ID de cuenta y huella del perfil en sus parámetros: cada ejecución vuelve a comprobar que la cuenta existe, sigue habilitada, conserva esa identidad y tiene consentimiento activo. Un ID reutilizado no puede redirigir pendientes a otro perfil. Desactivar cancela el trabajo al reconciliar; aunque se ejecute antes de esa cancelación, la comprobación actual impide enviar. Los trabajos no contienen tokens, claves, contactos ni decisiones de confianza.
+
+La aplicación no se mantiene viva artificialmente. Android puede demorar los trabajos y no los ejecuta mientras la app esté forzada a detenerse. Hay una ventana entre guardar la emisión y registrar el trabajo: si el proceso muere ahí, el arranque siguiente recupera la bandeja. Alcanzar cinco intentos no borra pendientes. La reconexión de red, reiniciar la aplicación o una nueva acción vuelve a revisar pendientes sin depender del temporizador anterior. La reconexión no fuerza una lectura de todo el historial. **Revisar mensajes sincronizados** o una nueva emisión/configuración reinicia el presupuesto de reintentos. Una vez aceptado por la cola nativa, los reintentos de red corresponden al núcleo existente.
 
 Desactivar cancela las entradas de la bandeja comunitaria no enviadas, pero no mensajes ya encolados por el chat ni copias remotas. El relevo de autoridad desactiva el envío automático y elimina pendientes del emisor anterior; el sucesor empieza con esta opción apagada. La opción, IDs locales de contacto y la bandeja no se sincronizan. Sí se pueden sincronizar las credenciales públicas emitidas, si se activó esa función por separado.
 
@@ -74,7 +78,7 @@ Una interrupción después del encolado nativo y antes de confirmar el guardado 
 - Workflow existente **Upload Preview APK**: ahora admite `workflow_dispatch` además de PR y usa Java21, igual que el workflow de pruebas unitarias. La ejecución manual publica el artefacto de preview si termina correctamente. La preview sigue siendo Foss debug arm64-v8a, no una release firmada para actualizar la instalada.
 - Los tests JVM comunitarios se incorporan al conjunto existente de `testFossDebugUnitTest`. Las pruebas instrumentadas de almacén/Keystore se incorporan a `connectedFossDebugAndroidTest`.
 
-La compilación remota requiere Actions habilitado y permisos en la conexión GitHub. Los intentos y el procedimiento local se documentan en el [runbook de QA](community-qa-runbook.md); no hay todavía una ejecución Android satisfactoria ni una release.
+La compilación remota funciona en Actions; las ejecuciones reales y el procedimiento local se documentan en el [runbook de QA](community-qa-runbook.md). No se publicó una release.
 
 Pruebas locales disponibles:
 
@@ -86,7 +90,35 @@ node scripts/check-community-badge-vectors.mjs
   -Pandroid.testInstrumentationRunnerArguments.package=org.thoughtcrime.securesms.community
 ```
 
-En el sandbox pasan 35 tests JVM puros y 24 tests de almacén ejecutados con Context/SharedPreferences simulados, además de 12 tests Python de lógica/orquestación. Node verifica los vectores públicos. La compilación de Activity/Delivery contra firmas y stubs solo es una comprobación parcial. No se ejecutaron las 27 pruebas instrumentadas sin red ni la nueva prueba de red opt-in, el build Gradle completo ni una actualización de APK; siguen faltando herramientas Android completas y la descarga Gradle está bloqueada por el entorno. No se ejecutó el verificador contra APKs reales porque faltan herramientas y archivos APK.
+La beta anterior pasó31 pruebas Android (28 comunitarias, incluida red real). Para la ampliación actual hay24 tests Python de lógica/orquestación y vectores públicos Node comprobables localmente; las pruebas nuevas de WorkManager y actualización requieren el emulador. No confundir los mocks de Python con una instalación Android real.
+
+## Ensayo automático sobre una beta anterior
+
+Solo se admite **un emulador desechable API26+**, paquete beta exacto y APKs con firmas compatibles. El harness no borra datos, desinstala, hace downgrade ni vuelve a firmar APKs:
+
+```sh
+bash scripts/test-community-apk-upgrade.sh anterior.apk candidata.apk candidata-test.apk
+```
+
+1. Verifica paquete, firmas, versión, API y ABI **antes** de instalar.
+2. Instala la beta anterior y la instrumentación de la candidata.
+3. Ejecuta únicamente `CommunityUpgradeFixtureTest#prepareBaseline`, sin Orchestrator: genera una identidad sintética Keystore, una credencial aceptada, secuencia y ajustes v1 sin campos opcionales.
+4. Detiene el proceso e instala la candidata con `adb install -r`.
+5. Ejecuta `verifyAfterUpgrade`: comprueba ajustes, identidad, credencial, aceptación, secuencia y clave Keystore conservados. La falta de campos opcionales no activa envío automático ni sync. Un campo desconocido se conserva. Emite una renovación de ensayo con la misma clave para verificar su disponibilidad.
+6. Exige que ambas fases hayan ejecutado exactamente un test satisfactorio; un código cero de `adb` no basta. Solo después escribe `result.json`.
+
+Los métodos fixture están omitidos en las suites normales: requieren `communityUpgradeFixture=true` y nunca se habilitan para una cuenta real. Los registros de ensayo se limpian después de verificar; ante un fallo se conservan en el emulador desechable para diagnóstico. Este ensayo no prueba por sí mismo todos los datos de chat, adjuntos, permisos ni splits.
+
+El workflow existente permite construir una versión antecesora y candidata **con la misma clave debug del runner**, sin re-firmar archivos distribuidos:
+
+```sh
+gh workflow run instrumented-tests.yml \
+  --repo arcane15248-lang/android --ref arena/062229d2-android \
+  -f community_network_e2e=true \
+  -f community_upgrade_baseline=c3b609e8e857591a6921f3b04cb7eef706d9929f
+```
+
+Exige un SHA completo antecesor y el mismo núcleo y entradas de compilación nativa para reutilizar sus bibliotecas. No cambia de rama. Es una instalación sobre código anterior con firma de ensayo compartida: **no demuestra** que una release, otra beta firmada por otro runner o la APK del usuario admita la actualización. El mismo `versionCode` prueba reinstalación sobre código anterior, no una nueva versión de distribución. El reporte se incorpora al artefacto `instrumented-test-results/upgrade`.
 
 ## Aceptación antes de distribuir
 
