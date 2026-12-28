@@ -29,8 +29,10 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Locale;
 import org.thoughtcrime.securesms.ApplicationContext;
 import org.thoughtcrime.securesms.BuildConfig;
 import org.thoughtcrime.securesms.LocalHelpActivity;
@@ -49,6 +51,15 @@ import org.thoughtcrime.securesms.util.Util;
 public class DcHelper {
 
   private static final String TAG = "DcHelper";
+  private static final String ARCANECHAT_CHANNEL_INVITE_URL =
+      "https://i.delta.chat/#0A45953086F0C166D3BAF1D4BB2025496E4C2704&x=MVPi07rQBEmHO4FRb3brpwDe&j=n8mkKqu42WAKKUCx1bQOVh23&s=AM1YCd_2hKuiSiTEb-2177On&a=arcanechat%40arcanechat.me&n=ArcaneChat&b=ArcaneChat+Channel";
+  private static final String[] CHANNEL_INVITE_COUNTRIES = {
+    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV",
+    "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "US", "CA", "AD", "AE", "AU",
+    "BB", "BH", "BM", "BN", "BS", "CH", "CL", "CR", "FO", "GB", "GI", "HK", "IL", "IM", "IS", "JP",
+    "KR", "KW", "KY", "LI", "MC", "MO", "NO", "NZ", "OM", "PA", "PR", "QA", "SA", "SG", "SM", "TT",
+    "TW", "UY"
+  };
 
   public static final String CONFIG_DISPLAY_NAME = "displayname";
   public static final String CONFIG_SELF_STATUS = "selfstatus";
@@ -102,6 +113,19 @@ public class DcHelper {
     dcContext.setConfig(key, value);
   }
 
+  private static boolean isWelcomeChannelInviteAllowed(Context context) {
+    Locale locale;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+      android.os.LocaleList locales = context.getResources().getConfiguration().getLocales();
+      locale = locales.isEmpty() ? null : locales.get(0);
+    } else {
+      locale = context.getResources().getConfiguration().locale;
+    }
+
+    String country = locale == null ? "" : locale.getCountry().toUpperCase(Locale.ROOT);
+    return Arrays.asList(CHANNEL_INVITE_COUNTRIES).contains(country);
+  }
+
   public static void setStockTranslations(Context context) {
     DcContext dcContext = getContext(context);
     // the integers are defined in the core and used only here, an enum or sth. like that won't have
@@ -122,11 +146,11 @@ public class DcHelper {
     dcContext.setStockTranslation(68, context.getString(R.string.device_talk));
     dcContext.setStockTranslation(69, context.getString(R.string.saved_messages));
     dcContext.setStockTranslation(70, context.getString(R.string.device_talk_explain));
-    dcContext.setStockTranslation(
-        71,
-        context.getString(
-            R.string.device_welcome_message,
-            "https://i.delta.chat/#0A45953086F0C166D3BAF1D4BB2025496E4C2704&x=MVPi07rQBEmHO4FRb3brpwDe&j=n8mkKqu42WAKKUCx1bQOVh23&s=AM1YCd_2hKuiSiTEb-2177On&a=arcanechat%40arcanechat.me&n=ArcaneChat&b=ArcaneChat+Channel"));
+    String deviceWelcomeMessage =
+        isWelcomeChannelInviteAllowed(context)
+            ? context.getString(R.string.device_welcome_message, ARCANECHAT_CHANNEL_INVITE_URL)
+            : context.getString(R.string.device_talk_welcome_message2);
+    dcContext.setStockTranslation(71, deviceWelcomeMessage);
     dcContext.setStockTranslation(
         73, context.getString(R.string.systemmsg_subject_for_new_contact));
     dcContext.setStockTranslation(74, context.getString(R.string.systemmsg_failed_sending_to));
