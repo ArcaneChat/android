@@ -57,6 +57,7 @@ import org.thoughtcrime.securesms.util.TextUtil;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 import org.thoughtcrime.securesms.util.views.ProgressDialog;
+import org.thoughtcrime.securesms.webxdc.InitialWebxdcApps;
 
 public class InstantOnboardingActivity extends BaseActionBarActivity
     implements DcEventCenter.DcEventDelegate {
@@ -82,6 +83,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
   private DcLot parsedQrData;
   private boolean isContactInvitation;
   private boolean isJoinInvitation;
+  private boolean profileCreationInProgress;
 
   private AttachmentManager attachmentManager;
   private Bitmap avatarBmp;
@@ -453,6 +455,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
   }
 
   private void progressError(String data2) {
+    profileCreationInProgress = false;
     if (progressDialog != null) {
       try {
         progressDialog.dismiss();
@@ -480,10 +483,14 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
   }
 
   private void createProfile() {
+    if (profileCreationInProgress) {
+      return;
+    }
     if (TextUtils.isEmpty(this.name.getText())) {
       Toast.makeText(this, R.string.please_enter_name, Toast.LENGTH_LONG).show();
       return;
     }
+    profileCreationInProgress = true;
     final String name = this.name.getText().toString();
 
     executor.execute(
@@ -510,6 +517,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
                   attachmentManager.cleanup();
                   startQrAccountCreation();
                 } else {
+                  profileCreationInProgress = false;
                   Toast.makeText(InstantOnboardingActivity.this, R.string.error, Toast.LENGTH_LONG)
                       .show();
                 }
@@ -534,6 +542,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
         getResources().getString(android.R.string.cancel),
         (dialog, which) -> {
           cancelled = true;
+          profileCreationInProgress = false;
           dcContext.stopOngoingProcess();
         });
     progressDialog.show();
@@ -546,6 +555,7 @@ public class InstantOnboardingActivity extends BaseActionBarActivity
               Rpc rpc = DcHelper.getRpc(this);
               try {
                 rpc.initTransports(dcContext.getAccountId(), qrCode);
+                InitialWebxdcApps.addAppsToSavedMessages(this);
                 DcHelper.getEventCenter(this).endCaptureNextError();
                 progressSuccess();
               } catch (RpcException e) {
