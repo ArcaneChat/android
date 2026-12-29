@@ -83,6 +83,7 @@ import org.thoughtcrime.securesms.util.LongClickCopySpan;
 import org.thoughtcrime.securesms.util.LongClickMovementMethod;
 import org.thoughtcrime.securesms.util.MarkdownUtil;
 import org.thoughtcrime.securesms.util.MediaUtil;
+import org.thoughtcrime.securesms.util.MentionRenderer;
 import org.thoughtcrime.securesms.util.Util;
 import org.thoughtcrime.securesms.util.ViewUtil;
 import org.thoughtcrime.securesms.util.views.Stub;
@@ -456,6 +457,7 @@ public class ConversationItem extends BaseConversationItem {
           Linkifier.linkify(
               new SpannableStringBuilder(MarkdownUtil.toMarkdown(context, text)),
               batchSelected.isEmpty());
+      MentionRenderer.apply(bodyText.getContext(), dcContext, spannable, batchSelected.isEmpty());
       bodyText.setText(spannable);
       bodyText.setVisibility(View.VISIBLE);
 

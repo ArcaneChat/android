@@ -7,6 +7,7 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
@@ -15,8 +16,10 @@ import android.text.TextUtils.TruncateAt;
 import android.text.style.RelativeSizeSpan;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputConnectionWrapper;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatEditText;
@@ -29,6 +32,7 @@ import androidx.core.view.inputmethod.InputContentInfoCompat;
 import org.thoughtcrime.securesms.R;
 import org.thoughtcrime.securesms.TransportOption;
 import org.thoughtcrime.securesms.util.MediaUtil;
+import org.thoughtcrime.securesms.util.MentionSpanMarker;
 import org.thoughtcrime.securesms.util.Prefs;
 
 public class ComposeText extends AppCompatEditText {
@@ -180,8 +184,10 @@ public class ComposeText extends AppCompatEditText {
       editorInfo.imeOptions &= ~EditorInfo.IME_FLAG_NO_ENTER_ACTION;
     }
 
-    if (mediaListener == null) return inputConnection;
     if (inputConnection == null) return null;
+    InputConnection mentionAwareInputConnection =
+        new MentionDeletingInputConnection(inputConnection);
+    if (mediaListener == null) return mentionAwareInputConnection;
 
     // media with mime-types defined by setContentMimeTypes() may be selected in the system keyboard
     // and are passed to onCommitContent() then;
@@ -190,7 +196,77 @@ public class ComposeText extends AppCompatEditText {
         editorInfo, new String[] {"image/jpeg", "image/png", "image/gif", "image/webp"});
 
     return InputConnectionCompat.createWrapper(
-        inputConnection, editorInfo, new CommitContentListener(mediaListener));
+        mentionAwareInputConnection, editorInfo, new CommitContentListener(mediaListener));
+  }
+
+  @Override
+  public boolean onKeyDown(int keyCode, KeyEvent event) {
+    if (keyCode == KeyEvent.KEYCODE_DEL && deleteAdjacentMention(true)) return true;
+    if (keyCode == KeyEvent.KEYCODE_FORWARD_DEL && deleteAdjacentMention(false)) return true;
+    return super.onKeyDown(keyCode, event);
+  }
+
+  private boolean deleteAdjacentMention(boolean backwards) {
+    Editable editable = getText();
+    int selectionStart = getSelectionStart();
+    int selectionEnd = getSelectionEnd();
+    if (selectionStart < 0 || selectionEnd < 0) return false;
+
+    int selectedStart = Math.min(selectionStart, selectionEnd);
+    int selectedEnd = Math.max(selectionStart, selectionEnd);
+    boolean hasSelection = selectedStart != selectedEnd;
+    int deleteStart = -1;
+    int deleteEnd = -1;
+    boolean foundMention = false;
+    MentionSpanMarker[] mentionSpans =
+        editable.getSpans(0, editable.length(), MentionSpanMarker.class);
+
+    for (MentionSpanMarker span : mentionSpans) {
+      int spanStart = editable.getSpanStart(span);
+      int spanEnd = editable.getSpanEnd(span);
+      if (spanStart < 0 || spanEnd <= spanStart) continue;
+
+      boolean touchesMention =
+          hasSelection
+              ? selectedStart < spanEnd && selectedEnd > spanStart
+              : (selectionStart > spanStart && selectionStart < spanEnd)
+                  || (backwards && selectionStart == spanEnd)
+                  || (!backwards && selectionStart == spanStart);
+      if (touchesMention) {
+        if (!foundMention) {
+          deleteStart = hasSelection ? selectedStart : spanStart;
+          deleteEnd = hasSelection ? selectedEnd : spanEnd;
+          foundMention = true;
+        }
+        deleteStart = Math.min(deleteStart, spanStart);
+        deleteEnd = Math.max(deleteEnd, spanEnd);
+      }
+    }
+
+    if (!foundMention || deleteEnd < deleteStart) return false;
+    editable.delete(deleteStart, deleteEnd);
+    setSelection(deleteStart);
+    return true;
+  }
+
+  private final class MentionDeletingInputConnection extends InputConnectionWrapper {
+    private MentionDeletingInputConnection(InputConnection target) {
+      super(target, true);
+    }
+
+    @Override
+    public boolean deleteSurroundingText(int beforeLength, int afterLength) {
+      if (beforeLength == 1 && afterLength == 0 && deleteAdjacentMention(true)) return true;
+      if (beforeLength == 0 && afterLength == 1 && deleteAdjacentMention(false)) return true;
+      return super.deleteSurroundingText(beforeLength, afterLength);
+    }
+
+    @Override
+    public boolean deleteSurroundingTextInCodePoints(int beforeLength, int afterLength) {
+      if (beforeLength == 1 && afterLength == 0 && deleteAdjacentMention(true)) return true;
+      if (beforeLength == 0 && afterLength == 1 && deleteAdjacentMention(false)) return true;
+      return super.deleteSurroundingTextInCodePoints(beforeLength, afterLength);
+    }
   }
 
   public void setMediaListener(@Nullable InputPanel.MediaListener mediaListener) {

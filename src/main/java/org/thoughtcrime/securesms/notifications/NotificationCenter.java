@@ -61,6 +61,7 @@ import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.util.BitmapUtil;
 import org.thoughtcrime.securesms.util.IntentUtils;
 import org.thoughtcrime.securesms.util.JsonUtils;
+import org.thoughtcrime.securesms.util.MentionRenderer;
 import org.thoughtcrime.securesms.util.Pair;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.Util;
@@ -509,7 +510,12 @@ public class NotificationCenter {
           }
 
           DcMsg quotedMsg = dcMsg.getQuotedMsg();
-          boolean isMention = dcChat.isMultiUser() && quotedMsg != null && quotedMsg.isOutgoing();
+          boolean isMention =
+              dcChat.isMultiUser()
+                  && ((quotedMsg != null && quotedMsg.isOutgoing())
+                      || MentionRenderer.containsMention(
+                          dcMsg.getText(),
+                          dcContext.getContact(DcContact.DC_CONTACT_ID_SELF).getFingerprint()));
 
           maybeAddNotification(accountId, dcChat, msgId, notifData, tickerLine, true, isMention);
         });

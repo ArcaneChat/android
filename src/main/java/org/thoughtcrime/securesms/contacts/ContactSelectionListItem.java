@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -59,8 +60,17 @@ public class ContactSelectionListItem extends LinearLayout {
 
   public void setContact(
       @NonNull GlideRequests glideRequests, @NonNull DcContact contact, boolean multiSelect) {
+    setContact(glideRequests, contact, multiSelect, null, false);
+  }
+
+  public void setContact(
+      @NonNull GlideRequests glideRequests,
+      @NonNull DcContact contact,
+      boolean multiSelect,
+      @Nullable String displayNameOverride,
+      boolean compactMode) {
     this.specialId = contact.getId();
-    String name = contact.getDisplayName();
+    String name = displayNameOverride == null ? contact.getDisplayName() : displayNameOverride;
 
     this.recipient = new Recipient(getContext(), contact);
     this.recipientListener =
@@ -69,19 +79,23 @@ public class ContactSelectionListItem extends LinearLayout {
             Util.runOnMain(
                 () -> {
                   avatar.setAvatar(glideRequests, recipient, false);
-                  nameView.setText(recipient.toShortString());
+                  nameView.setText(
+                      displayNameOverride == null
+                          ? recipient.toShortString()
+                          : displayNameOverride);
                 });
           }
         };
     this.recipient.addListener(recipientListener);
-    if (this.recipient.getName() != null) {
+    if (displayNameOverride == null && this.recipient.getName() != null) {
       name = this.recipient.getName();
     }
 
+    if (compactMode) setCompactMode();
     this.avatar.setAvatar(glideRequests, recipient, false);
 
     this.nameView.setTypeface(null, Typeface.NORMAL);
-    String subtitle = DateUtils.getStatusLine(getContext(), contact, true);
+    String subtitle = compactMode ? null : DateUtils.getStatusLine(getContext(), contact, true);
     setText(name, subtitle);
     nameView.setCompoundDrawablesWithIntrinsicBounds(
         0, 0, contact.isVerified() ? R.drawable.ic_verified : 0, 0);
@@ -142,6 +156,21 @@ public class ContactSelectionListItem extends LinearLayout {
     }
 
     avatar.clear(glideRequests);
+  }
+
+  private void setCompactMode() {
+    ViewGroup.LayoutParams itemLayoutParams = getLayoutParams();
+    if (itemLayoutParams != null) {
+      itemLayoutParams.height =
+          getResources().getDimensionPixelSize(R.dimen.compact_contact_item_height);
+      setLayoutParams(itemLayoutParams);
+    }
+
+    int avatarSize = getResources().getDimensionPixelSize(R.dimen.compact_contact_avatar_size);
+    ViewGroup.LayoutParams avatarLayoutParams = avatar.getLayoutParams();
+    avatarLayoutParams.width = avatarSize;
+    avatarLayoutParams.height = avatarSize;
+    avatar.setLayoutParams(avatarLayoutParams);
   }
 
   private void setText(String name, String subtitle) {
