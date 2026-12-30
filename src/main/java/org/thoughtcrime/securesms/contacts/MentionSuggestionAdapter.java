@@ -13,10 +13,8 @@ import com.b44t.messenger.DcContact;
 import com.b44t.messenger.DcContext;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
@@ -41,7 +39,6 @@ public final class MentionSuggestionAdapter extends BaseAdapter {
   private final AtomicInteger filterGeneration = new AtomicInteger();
   private final Object searchLock = new Object();
   private final List<Integer> shownContactIds = new ArrayList<>();
-  private final Map<Integer, Boolean> mentionableContactCache = new HashMap<>();
 
   private int[] memberContactIds = new int[0];
   private Set<Integer> memberContactIdSet = new HashSet<>();
@@ -57,7 +54,6 @@ public final class MentionSuggestionAdapter extends BaseAdapter {
   public void setMemberContactIds(int[] contactIds, @NonNull DcContext dcContext) {
     this.dcContext = dcContext;
     memberContactIds = Arrays.copyOf(contactIds, contactIds.length);
-    mentionableContactCache.clear();
     memberContactIdSet = new HashSet<>();
     for (int id : memberContactIds) {
       if (id > 0) memberContactIdSet.add(id);
@@ -149,25 +145,6 @@ public final class MentionSuggestionAdapter extends BaseAdapter {
   }
 
   @Override
-  public boolean areAllItemsEnabled() {
-    return false;
-  }
-
-  @Override
-  public boolean isEnabled(int position) {
-    return isMentionable(getContactId(position));
-  }
-
-  private boolean isMentionable(int contactId) {
-    Boolean cachedValue = mentionableContactCache.get(contactId);
-    if (cachedValue != null) return cachedValue;
-    String fingerprint = dcContext.getContact(contactId).getFingerprint();
-    boolean mentionable = fingerprint != null && !fingerprint.isEmpty();
-    mentionableContactCache.put(contactId, mentionable);
-    return mentionable;
-  }
-
-  @Override
   public View getView(int position, View convertView, ViewGroup parent) {
     ContactSelectionListItem row;
     if (convertView instanceof ContactSelectionListItem) {
@@ -187,10 +164,6 @@ public final class MentionSuggestionAdapter extends BaseAdapter {
         false,
         MentionRenderer.getContactDisplayName(dcContext, contactId),
         true);
-    String fingerprint = contact.getFingerprint();
-    boolean mentionable = fingerprint != null && !fingerprint.isEmpty();
-    mentionableContactCache.put(contactId, mentionable);
-    row.setEnabled(mentionable);
     row.setClickable(false);
     row.setFocusable(false);
     return row;
