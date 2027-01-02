@@ -16,8 +16,7 @@ import org.thoughtcrime.securesms.connect.DcHelper;
 /** Renders raw @fingerprint tokens as local @contact-name. */
 public final class MentionRenderer {
   private static final Pattern MENTION_PATTERN =
-      Pattern.compile(
-          "(?<![A-Za-z0-9])@([0-9A-Fa-f]{40}(?:[0-9A-Fa-f]{24})?)(?![0-9A-Fa-f])");
+      Pattern.compile("(?<![A-Za-z0-9])@([0-9A-Fa-f]{40}(?:[0-9A-Fa-f]{24})?)(?![0-9A-Fa-f])");
 
   private MentionRenderer() {}
 
