@@ -495,6 +495,15 @@ JNIEXPORT jint Java_com_b44t_messenger_DcContext_lookupContactIdByAddr(JNIEnv *e
 }
 
 
+JNIEXPORT jint Java_com_b44t_messenger_DcContext_lookupContactIdByFingerprint(JNIEnv *env, jobject obj, jstring fingerprint)
+{
+    CHAR_REF(fingerprint);
+        jint ret = dc_lookup_contact_id_by_fingerprint(get_dc_context(env, obj), fingerprintPtr);
+    CHAR_UNREF(fingerprint);
+    return ret;
+}
+
+
 JNIEXPORT jintArray Java_com_b44t_messenger_DcContext_getContacts(JNIEnv *env, jobject obj, jint flags, jstring query)
 {
     CHAR_REF(query);

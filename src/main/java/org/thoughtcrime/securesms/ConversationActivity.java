@@ -65,6 +65,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.ListPopupWindow;
 import androidx.appcompat.widget.SearchView;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
@@ -87,6 +88,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.thoughtcrime.securesms.attachments.Attachment;
 import org.thoughtcrime.securesms.attachments.UriAttachment;
 import org.thoughtcrime.securesms.audio.AudioRecorder;
@@ -108,6 +111,7 @@ import org.thoughtcrime.securesms.connect.AccountManager;
 import org.thoughtcrime.securesms.connect.DcEventCenter;
 import org.thoughtcrime.securesms.connect.DcHelper;
 import org.thoughtcrime.securesms.connect.DirectShareUtil;
+import org.thoughtcrime.securesms.contacts.MentionSuggestionAdapter;
 import org.thoughtcrime.securesms.database.AttachmentDatabase;
 import org.thoughtcrime.securesms.messagerequests.MessageRequestsBottomView;
 import org.thoughtcrime.securesms.mms.AttachmentManager;
@@ -123,6 +127,7 @@ import org.thoughtcrime.securesms.recipients.Recipient;
 import org.thoughtcrime.securesms.scribbles.ScribbleActivity;
 import org.thoughtcrime.securesms.service.AudioPlaybackService;
 import org.thoughtcrime.securesms.util.MediaUtil;
+import org.thoughtcrime.securesms.util.MentionRenderer;
 import org.thoughtcrime.securesms.util.Prefs;
 import org.thoughtcrime.securesms.util.SendRelayedMessageUtil;
 import org.thoughtcrime.securesms.util.ServiceUtil;
@@ -170,8 +175,15 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
   private static final int PICK_WEBXDC = 9;
 
   private static final Object searchLock = new Object();
+  private static final Pattern MENTION_QUERY_PATTERN =
+      Pattern.compile("(?<![\\p{L}\\p{N}])@([^\\r\\n@]*)$");
 
   private GlideRequests glideRequests;
+  private ListPopupWindow mentionPopup;
+  private MentionSuggestionAdapter mentionSuggestionAdapter;
+  private int mentionStart = -1;
+  private int mentionEnd = -1;
+  private boolean insertingMention;
   protected ComposeText composeText;
   private AnimatingToggle buttonToggle;
   private SendButton sendButton;
@@ -453,6 +465,7 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
 
   @Override
   protected void onDestroy() {
+    if (mentionSuggestionAdapter != null) mentionSuggestionAdapter.shutdown();
     DcHelper.getEventCenter(this).removeObservers(this);
     if (mediaController != null) {
       MediaController.releaseFuture(mediaControllerFuture);
@@ -1047,6 +1060,112 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
     return future;
   }
 
+  private void initializeMentionAutocomplete() {
+    if (!dcChat.isMultiUser() || dcChat.isOutBroadcast()) {
+      if (mentionSuggestionAdapter != null) {
+        mentionSuggestionAdapter.setMemberContactIds(new int[0], DcHelper.getContext(this));
+      }
+      dismissMentionSuggestions();
+      return;
+    }
+
+    dismissMentionSuggestions();
+    DcContext dcContext = DcHelper.getContext(this);
+    int[] memberContactIds = dcContext.getChatContacts(chatId);
+
+    if (mentionSuggestionAdapter == null) {
+      mentionSuggestionAdapter = new MentionSuggestionAdapter(this, GlideApp.with(this));
+      mentionPopup = new ListPopupWindow(this);
+      mentionPopup.setAnchorView(composeText);
+      mentionPopup.setAdapter(mentionSuggestionAdapter);
+      mentionPopup.setModal(false);
+      mentionPopup.setOnItemClickListener(
+          (parent, view, position, id) ->
+              insertMention(mentionSuggestionAdapter.getContactId(position)));
+
+      composeText.addTextChangedListener(
+          new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+              MentionRenderer.apply(
+                  ConversationActivity.this,
+                  DcHelper.getContext(ConversationActivity.this),
+                  editable,
+                  false);
+              if (!insertingMention) updateMentionSuggestions(editable);
+            }
+          });
+    }
+    mentionSuggestionAdapter.setMemberContactIds(memberContactIds, dcContext);
+  }
+
+  private void updateMentionSuggestions(Editable text) {
+    int cursor = composeText.getSelectionStart();
+    if (cursor < 0
+        || cursor > text.length()
+        || (cursor < text.length() && (text.charAt(cursor) == '\n' || text.charAt(cursor) == '\r'))
+        || (cursor < text.length() && Character.isLetterOrDigit(text.charAt(cursor)))) {
+      dismissMentionSuggestions();
+      return;
+    }
+
+    Matcher matcher = MENTION_QUERY_PATTERN.matcher(text.subSequence(0, cursor));
+    if (!matcher.find()) {
+      dismissMentionSuggestions();
+      return;
+    }
+
+    mentionStart = matcher.start();
+    mentionEnd = cursor;
+    if (mentionPopup.isShowing()) mentionPopup.dismiss();
+    mentionSuggestionAdapter.filter(matcher.group(1), this::showMentionSuggestions);
+  }
+
+  private void showMentionSuggestions() {
+    if (mentionStart < 0 || mentionSuggestionAdapter.getCount() == 0) {
+      dismissMentionSuggestions();
+      return;
+    }
+
+    int rowHeight = getResources().getDimensionPixelSize(R.dimen.compact_contact_item_height);
+    int popupHeight = Math.min(4, mentionSuggestionAdapter.getCount()) * rowHeight;
+    mentionPopup.setWidth(Math.max(composeText.getWidth(), 4 * rowHeight));
+    mentionPopup.setHeight(popupHeight);
+    mentionPopup.setVerticalOffset(-popupHeight - composeText.getHeight());
+    mentionPopup.show();
+  }
+
+  private void insertMention(int contactId) {
+    if (mentionStart < 0 || mentionEnd < mentionStart) return;
+    DcContact contact = DcHelper.getContext(this).getContact(contactId);
+    String fingerprint = contact.getFingerprint();
+    if (TextUtils.isEmpty(fingerprint)) return;
+
+    Editable text = composeText.getText();
+    int end = Math.min(mentionEnd, text.length());
+    String replacement = "@" + fingerprint;
+    if (end == text.length() || Character.isLetterOrDigit(text.charAt(end))) replacement += " ";
+
+    insertingMention = true;
+    text.replace(mentionStart, end, replacement);
+    insertingMention = false;
+    composeText.setSelection(mentionStart + replacement.length());
+    dismissMentionSuggestions();
+  }
+
+  private void dismissMentionSuggestions() {
+    mentionStart = -1;
+    mentionEnd = -1;
+    if (mentionSuggestionAdapter != null) mentionSuggestionAdapter.cancelPendingFilter();
+    if (mentionPopup != null && mentionPopup.isShowing()) mentionPopup.dismiss();
+  }
+
   private void initializeViews() {
     ActionBar supportActionBar = getSupportActionBar();
     if (supportActionBar == null) throw new AssertionError();
@@ -1168,6 +1287,7 @@ public class ConversationActivity extends PassphraseRequiredActionBarActivity
     if (chatId == DcChat.DC_CHAT_NO_CHAT)
       throw new IllegalStateException("can't display a conversation for no chat.");
     dcChat = DcHelper.getContext(context).getChat(chatId);
+    initializeMentionAutocomplete();
     try {
       Integer adminId = rpc.getFullChatById(accountId, chatId).groupAdminId;
       isAdmin = adminId == null || adminId == DcContact.DC_CONTACT_ID_SELF;

@@ -188,6 +188,8 @@ public class DcContext {
 
   public native int lookupContactIdByAddr(String addr);
 
+  public native int lookupContactIdByFingerprint(String fingerprint);
+
   public native int[] getContacts(int flags, String query);
 
   public native int[] getBlockedContacts();

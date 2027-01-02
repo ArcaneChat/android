@@ -130,6 +130,7 @@ public class DcHelper {
     DcContext dcContext = getContext(context);
     // the integers are defined in the core and used only here, an enum or sth. like that won't have
     // a big benefit
+    dcContext.setStockTranslation(99999, context.getString(R.string.unknown));
     dcContext.setStockTranslation(1, context.getString(R.string.chat_no_messages));
     dcContext.setStockTranslation(2, context.getString(R.string.self));
     dcContext.setStockTranslation(3, context.getString(R.string.draft));
